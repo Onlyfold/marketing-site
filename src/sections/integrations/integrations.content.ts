@@ -1,140 +1,70 @@
-import type { ImageAsset, SectionHeadingContent } from "@/types/content";
+import type { SectionHeadingContent } from "@/types/content";
 
 export interface IntegrationBenefitContent {
   readonly title: string;
   readonly description: string;
 }
 
-export type SatellitePosition = "top" | "bottom" | "left" | "right";
-
-export interface OrbitSatellite {
-  readonly position: SatellitePosition;
-  readonly icon: ImageAsset;
-  readonly rounded?: boolean;
-}
-
-export interface OrbitRingContent {
-  readonly id: "inner" | "middle" | "outer";
-  readonly satellites: readonly OrbitSatellite[];
+export interface MetaCapiLoopContent {
+  readonly ariaLabel: string;
+  readonly topBadge: string;
+  readonly leftNodeLabel: string;
+  readonly rightNodeLabel: string;
+  readonly outboundPill: string;
+  readonly inboundPill: string;
+  readonly headline: {
+    readonly prefix: string;
+    readonly heartSymbol: string;
+    readonly heartAlt: string;
+    readonly suffix: string;
+  };
+  readonly trustSignals: readonly [string, string];
 }
 
 export const integrationsContent = {
   heading: {
     badge: "INTEGRATION",
-    title: "Connects with the lead sources your business runs on.",
+    title: "Enhance your Meta Ads lead quality automatically.",
     description:
-      "Every inquiry flows straight into Onlyfold - unified, cleaned, and actioned automatically.",
+      "Stop letting Meta optimize for low-intent clicks and junk forms. Onlyfold sends verified WhatsApp qualification and conversion signals straight back to Meta Conversions API—teaching your ad campaigns to attract higher-intent buyers.",
   } satisfies SectionHeadingContent,
   benefitIcon: "✅",
   benefits: [
     {
-      title: "Zero integration headaches:",
+      title: "Same-day CAPI activation:",
       description:
-        "We custom-configure your ad accounts, webhooks, and forms during onboarding so your pipeline is bulletproof.",
+        "Connect your Meta Pixel and Ad Account during onboarding with zero code or engineering setup.",
     },
     {
-      title: "Always in sync:",
+      title: "Closed-loop conversion signals:",
       description:
-        "Incoming leads trigger instant workflows in true real time, not slow scheduled batches.",
+        "Feed qualified leads, booked appointments, and closed deals back to Meta CAPI in real time.",
     },
     {
-      title: "Phone dedup everywhere:",
+      title: "Smarter ad optimization:",
       description:
-        "Normalizes every contact by phone number so reps never cross wires or pitch the same buyer twice.",
+        "Shift Meta's delivery algorithm away from window-shoppers toward lookalike audiences ready to buy.",
     },
     {
-      title: "AI picks up immediately:",
+      title: "Lower cost per qualified lead:",
       description:
-        "Lead qualified on WhatsApp instantly, regardless of where the prospect clicked.",
+        "Cut wasted ad spend on unreachable inquiries while steadily boosting campaign ROAS.",
     },
   ] satisfies readonly IntegrationBenefitContent[],
-  orbit: {
-    centerLogo: {
-      src: "/images/brand-logo.svg",
-      alt: "Onlyfold",
-      width: 90,
-      height: 17,
-    } satisfies ImageAsset,
-    rings: [
-      {
-        id: "inner",
-        satellites: [
-          {
-            position: "top",
-            icon: {
-              src: "/images/lead-sources/google.svg",
-              alt: "Google",
-              width: 24,
-              height: 24,
-            },
-          },
-        ],
-      },
-      {
-        id: "middle",
-        satellites: [
-          {
-            position: "left",
-            icon: {
-              src: "/images/lead-sources/phone-call.svg",
-              alt: "Phone calls",
-              width: 22,
-              height: 22,
-            },
-          },
-          {
-            position: "right",
-            icon: {
-              src: "/images/lead-sources/web-form.svg",
-              alt: "Web forms",
-              width: 22,
-              height: 22,
-            },
-          },
-        ],
-      },
-      {
-        id: "outer",
-        satellites: [
-          {
-            position: "top",
-            icon: {
-              src: "/images/lead-sources/instagram.png",
-              alt: "Instagram",
-              width: 22,
-              height: 22,
-            },
-          },
-          {
-            position: "bottom",
-            icon: {
-              src: "/images/lead-sources/justdial.png",
-              alt: "Justdial",
-              width: 24,
-              height: 24,
-            },
-            rounded: true,
-          },
-          {
-            position: "left",
-            icon: {
-              src: "/images/lead-sources/facebook.svg",
-              alt: "Facebook",
-              width: 22,
-              height: 22,
-            },
-          },
-          {
-            position: "right",
-            icon: {
-              src: "/images/lead-sources/website.svg",
-              alt: "Website",
-              width: 22,
-              height: 22,
-            },
-          },
-        ],
-      },
-    ] satisfies readonly OrbitRingContent[],
-  },
+  capiLoop: {
+    ariaLabel:
+      "Closed-loop diagram showing leads flowing from Meta to Onlyfold AI and verified conversion data syncing back to Meta Conversions API.",
+    topBadge: "Same day CAPI activation",
+    leftNodeLabel: "Meta",
+    rightNodeLabel: "Onlyfold AI",
+    outboundPill: "Leads",
+    inboundPill: "Conversion Data",
+    headline: {
+      prefix: "Onlyfold AI",
+      heartSymbol: "❤️",
+      heartAlt: "loves",
+      suffix: "Meta Conversions API",
+    },
+    trustSignals: ["No Code", "No Gimmicks"],
+  } satisfies MetaCapiLoopContent,
 } as const;

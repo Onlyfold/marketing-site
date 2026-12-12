@@ -3,16 +3,16 @@ import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { IntegrationBenefits } from "./IntegrationBenefits";
-import { LeadSourceOrbit } from "./LeadSourceOrbit";
+import { MetaCapiLoop } from "./MetaCapiLoop";
 import { integrationsContent } from "./integrations.content";
 
 export function Integrations() {
-  const { heading, benefitIcon, benefits, orbit } = integrationsContent;
+  const { heading, benefitIcon, benefits, capiLoop } = integrationsContent;
 
   return (
     <Section
       id="integrations"
-      className="overflow-hidden bg-gradient-integrations py-32 text-white"
+      className="overflow-hidden bg-gradient-integrations py-32 text-white below-md:py-24"
     >
       <Container className="grid grid-cols-2 items-center gap-16 below-lg:grid-cols-1 below-lg:text-center">
         <div className="flex flex-col gap-12">
@@ -29,9 +29,9 @@ export function Integrations() {
 
         <RevealOnScroll
           variant="scale-up"
-          className="relative flex min-h-[500px] items-center justify-center"
+          className="relative flex items-center justify-center"
         >
-          <LeadSourceOrbit {...orbit} />
+          <MetaCapiLoop {...capiLoop} />
         </RevealOnScroll>
       </Container>
     </Section>
