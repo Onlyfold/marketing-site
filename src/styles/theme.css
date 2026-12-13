@@ -135,7 +135,12 @@
   --tracking-display: -0.03em;
   --tracking-h2: -1.44px;
   --tracking-h3: -0.01em;
-  --tracking-label: 0.08em;
+  --tracking-label: 0.08em; /* legal pages' document tag */
+  /* Uppercase labels, fixed px as on the boards (12px mobile eyebrows keep 1.04px too) */
+  --tracking-eyebrow: 1.04px;
+  --tracking-eyebrow-wide: 1.4px; /* Industries eyebrow */
+  --tracking-caps: 1px; /* panel labels: Meta compare, why-speed cards, story "Booked" */
+  --tracking-caps-wide: 1.2px; /* hero journey station tags */
   --tracking-beat: -1.2px;
   --tracking-lock-clock: -2px;
   --tracking-stat: -1.6px;

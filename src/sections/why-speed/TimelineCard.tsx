@@ -34,7 +34,7 @@ export function TimelineCard({
       <div className="flex items-center justify-between gap-3">
         <h3
           className={cn(
-            "text-label/4 font-semibold tracking-[1px] uppercase",
+            "text-label/4 font-semibold tracking-caps uppercase",
             night ? "text-sage" : "text-forest/68",
           )}
         >

@@ -32,7 +32,7 @@ export function JourneyStation({
       )}
     >
       <div className="flex items-center justify-between">
-        <span className="text-xs font-semibold tracking-[1.2px] text-sage uppercase">
+        <span className="text-xs font-semibold tracking-caps-wide text-sage uppercase">
           {tag}
         </span>
         <span className="text-xs text-white/62">{time}</span>

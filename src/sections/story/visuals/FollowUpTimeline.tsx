@@ -50,7 +50,7 @@ export function FollowUpTimeline() {
           <CheckIcon className="size-[18px]" />
         </span>
         <div>
-          <div className="text-xs font-semibold tracking-label text-sage uppercase">
+          <div className="text-xs font-semibold tracking-caps text-sage uppercase">
             {booked.label}
           </div>
           <div className="text-lg font-semibold">{booked.deal}</div>

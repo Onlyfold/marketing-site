@@ -29,6 +29,7 @@ export function Industries() {
           title={title}
           description={description}
           tone="day"
+          eyebrowClassName="tracking-eyebrow-wide"
           titleClassName="max-w-[720px]"
           descriptionClassName="max-w-[600px] text-body-lg/[27px] below-md:text-body"
         />

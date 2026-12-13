@@ -13,6 +13,7 @@ interface SectionHeadingProps {
   readonly align?: "center" | "start";
   /** Wrapper classes (max-width, margins). */
   readonly className?: string;
+  readonly eyebrowClassName?: string;
   readonly titleClassName?: string;
   readonly descriptionClassName?: string;
 }
@@ -30,6 +31,7 @@ export function SectionHeading({
   tone = "day",
   align = "start",
   className,
+  eyebrowClassName,
   titleClassName,
   descriptionClassName,
 }: SectionHeadingProps) {
@@ -43,7 +45,11 @@ export function SectionHeading({
         className,
       )}
     >
-      {eyebrow && <Eyebrow tone={tone}>{eyebrow}</Eyebrow>}
+      {eyebrow && (
+        <Eyebrow tone={tone} className={eyebrowClassName}>
+          {eyebrow}
+        </Eyebrow>
+      )}
       <h2
         className={cn(
           "text-h2 font-medium tracking-h2 text-balance below-md:text-h2-sm",

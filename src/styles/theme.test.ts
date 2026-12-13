@@ -27,6 +27,15 @@ describe("brand tokens", () => {
     ["color-story-4", "#dce6e0"],
   ])("%s is %s", (name, value) => expect(token(name)).toBe(value));
 
+  it.each([
+    ["tracking-eyebrow", "1.04px"],
+    ["tracking-eyebrow-wide", "1.4px"],
+    ["tracking-caps", "1px"],
+    ["tracking-caps-wide", "1.2px"],
+  ])("label tracking %s is %s (v2 boards)", (name, value) =>
+    expect(token(name)).toBe(value),
+  );
+
   it("frosts the mobile header pill over day grounds (MobileNav board)", () => {
     expect(token("shadow-header-pill-day")?.replace(/\s+/g, " ")).toBe(
       "0 8px 24px rgb(21 30 28 / 0.1), inset 0 0 0 1px rgb(34 51 46 / 0.08)",

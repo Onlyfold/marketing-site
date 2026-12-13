@@ -100,7 +100,7 @@ export function MetaCompare({ compare }: MetaCompareProps) {
 
       <div className="mt-[22px] grid grid-cols-1 gap-4 sm:grid-cols-2 below-md:gap-3">
         <div className="min-h-[260px] rounded-card bg-white p-[18px] below-md:min-h-0">
-          <h3 className="text-xs font-semibold tracking-label text-forest/68 uppercase">
+          <h3 className="text-xs font-semibold tracking-caps text-forest/68 uppercase">
             {compare.hearsTitle}
           </h3>
           <ul className="mt-3.5 flex flex-col gap-2">
@@ -134,7 +134,7 @@ export function MetaCompare({ compare }: MetaCompareProps) {
         </div>
 
         <div className="rounded-card bg-white p-[18px]">
-          <h3 className="text-xs font-semibold tracking-label text-forest/68 uppercase">
+          <h3 className="text-xs font-semibold tracking-caps text-forest/68 uppercase">
             {compare.findsTitle}
           </h3>
           <div aria-hidden="true" className="mt-3.5 grid grid-cols-4 gap-2.5">

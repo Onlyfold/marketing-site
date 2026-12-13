@@ -29,7 +29,7 @@ export function Eyebrow({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-2 text-label font-semibold tracking-label uppercase",
+        "inline-flex items-center gap-2 text-label font-semibold tracking-eyebrow uppercase",
         TONES[tone],
         className,
       )}

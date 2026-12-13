@@ -23,6 +23,7 @@ export function WhySpeed() {
           title={heading.title}
           description={heading.description}
           tone="day"
+          className="max-w-[820px]"
           titleClassName="max-w-[820px]"
           descriptionClassName="text-body-lg/[27px] below-md:text-body"
         />
@@ -63,7 +64,7 @@ export function WhySpeed() {
                   className="size-[18px] text-wa-green"
                 />
               }
-              className="below-md:flex-[1_1_100%]"
+              className="flex-none gap-2.5 px-6 text-base below-md:flex-[1_1_100%]"
             >
               {cta.label}
             </Button>
