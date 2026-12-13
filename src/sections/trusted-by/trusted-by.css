@@ -1,6 +1,7 @@
 @theme {
-  /* Two identical rows sit side by side, so half the track is exactly one row. */
-  --animate-marquee: marquee 72s linear infinite;
+  /* Two identical rows sit side by side, so half the track is exactly one row (5 × 208 = 1040px).
+     39s is the board's pace: 0.8px every 30ms, about 26.7px/s. */
+  --animate-marquee: marquee 39s linear infinite;
 
   @keyframes marquee {
     to {

@@ -119,7 +119,8 @@ export function StoryBeat({ beat, heading, visual }: StoryBeatProps) {
       <div className="relative mx-auto grid max-w-[1200px] grid-cols-1 gap-9 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-center lg:gap-16 story-pin:contents">
         <div className="story-pin:contents">
           {heading && (
-            <h2 className="mb-5 story-pin:col-start-1 story-pin:row-start-2">
+            // The h2 is the label's own 13/19 box (its default 24px line would push the dots down).
+            <h2 className="mb-5 flex text-label/[19px] story-pin:col-start-1 story-pin:row-start-2">
               <Eyebrow className="leading-[19px] transition-colors duration-450 story-pin:group-data-[ground=4]/story:text-green-deep">
                 {heading}
               </Eyebrow>

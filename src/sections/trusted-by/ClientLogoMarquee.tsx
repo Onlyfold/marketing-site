@@ -39,11 +39,7 @@ function WordmarkRow({
   return (
     <ul
       aria-hidden={hidden || undefined}
-      className={cn(
-        "flex flex-none",
-        "motion-reduce:w-full motion-reduce:flex-initial motion-reduce:flex-wrap motion-reduce:justify-center",
-        hidden && "motion-reduce:hidden",
-      )}
+      className={cn("flex flex-none", hidden && "motion-reduce:hidden")}
     >
       {clients.map((client) => (
         <li
@@ -67,15 +63,18 @@ function WordmarkRow({
   );
 }
 
-/** Infinite CSS marquee: the row is rendered twice (the copy is hidden from assistive tech) so the loop is seamless. */
+/**
+ * Infinite CSS marquee: the row is rendered twice (the copy is hidden from assistive tech) so the
+ * loop is seamless. With reduced motion it rests as one static row, clipped by the same edge fade.
+ */
 export function ClientLogoMarquee({
   clients,
 }: {
   readonly clients: readonly ClientWordmark[];
 }) {
   return (
-    <div className="w-[936px] max-w-full overflow-hidden mask-fade-x motion-reduce:mask-none">
-      <div className="flex w-max text-white will-change-transform hover:[animation-play-state:paused] motion-safe:animate-marquee motion-reduce:w-full">
+    <div className="w-[936px] max-w-full overflow-hidden mask-fade-x">
+      <div className="flex w-max text-white will-change-transform hover:[animation-play-state:paused] motion-safe:animate-marquee">
         <WordmarkRow clients={clients} />
         <WordmarkRow clients={clients} hidden />
       </div>
