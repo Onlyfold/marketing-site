@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
-const css = readFileSync("src/styles/theme.css", "utf8");
+const css = readFileSync(new URL("./theme.css", import.meta.url), "utf8");
 const token = (name: string) =>
   css
     .match(new RegExp(`--${name}:\\s*([^;]+);`))?.[1]

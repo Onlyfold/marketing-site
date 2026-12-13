@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import type { ThemeName } from "@/types/links";
-import { Badge } from "./Badge";
 import { Eyebrow } from "./Eyebrow";
 import { RevealOnScroll } from "./RevealOnScroll";
 
@@ -9,11 +8,9 @@ interface SectionHeadingProps {
   readonly eyebrow?: string;
   readonly title: ReactNode;
   readonly description?: ReactNode;
-  /** Ground the heading sits on; sets the text colours. Defaults to "day" for sections not yet rebuilt. */
+  /** Ground the heading sits on; sets the text colours. Defaults to "day". */
   readonly tone?: ThemeName;
   readonly align?: "center" | "start";
-  /** Legacy pill label. Removed in Task 12. */
-  readonly badge?: string;
   /** Wrapper classes (max-width, margins). */
   readonly className?: string;
   readonly titleClassName?: string;
@@ -32,7 +29,6 @@ export function SectionHeading({
   description,
   tone = "day",
   align = "start",
-  badge,
   className,
   titleClassName,
   descriptionClassName,
@@ -47,7 +43,6 @@ export function SectionHeading({
         className,
       )}
     >
-      {badge && <Badge>{badge}</Badge>}
       {eyebrow && <Eyebrow tone={tone}>{eyebrow}</Eyebrow>}
       <h2
         className={cn(

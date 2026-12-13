@@ -23,7 +23,7 @@ export function LegalLayout({ content }: LegalLayoutProps) {
 
         {/* Header */}
         <header className="mb-8 border-b border-line pb-6">
-          <Badge className="mb-3 bg-mist text-forest">{content.badge}</Badge>
+          <Badge className="mb-3">{content.badge}</Badge>
           <h1 className="text-3xl font-medium tracking-display text-forest md:text-5xl">
             {content.title}
           </h1>

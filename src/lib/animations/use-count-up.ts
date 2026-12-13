@@ -3,7 +3,7 @@ import { gsap, useGSAP, ScrollTrigger } from "./gsap";
 import { MOTION_OK } from "./reveal-presets";
 
 interface CountUpOptions {
-  /** Formats the tweened value for display, e.g. formatInrCompact. Must be referentially stable. */
+  /** Formats the tweened value for display, e.g. formatInrCompact. The latest function is always used. */
   readonly format: (value: number) => string;
   readonly duration?: number;
 }
@@ -26,7 +26,7 @@ export function useCountUp<T extends HTMLElement>(
   const entered = useRef(false);
   const latest = useRef({ target, format, duration });
 
-  // Declared first so the effects below always read the current values.
+  // Keep the refs current; the effects below read them instead of closing over props.
   useEffect(() => {
     latest.current = { target, format, duration };
   });

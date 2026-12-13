@@ -14,7 +14,6 @@ export interface CtaContent {
 }
 
 export interface SectionHeadingContent {
-  readonly badge?: string;
   readonly eyebrow?: string;
   readonly title: string;
   readonly description?: string;

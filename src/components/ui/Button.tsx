@@ -4,18 +4,7 @@ import { ArrowRightIcon } from "@/components/icons/ArrowRightIcon";
 import { cn } from "@/lib/cn";
 import type { Href, ThemeName } from "@/types/links";
 
-/** Variant names kept until Task 12 so sections not yet rebuilt still compile. */
-type LegacyButtonVariant =
-  | "outline"
-  | "outlineWhite"
-  | "secondaryBlue"
-  | "white"
-  | "indigo"
-  | "gradientPremium"
-  | "gradientAction";
-
-export type ButtonVariant =
-  "primary" | "secondary" | "link" | LegacyButtonVariant;
+export type ButtonVariant = "primary" | "secondary" | "link";
 export type ButtonSize = "sm" | "md" | "lg";
 
 const BASE =
@@ -32,10 +21,7 @@ const FOCUS: Record<ThemeName, string> = {
   day: "focus-visible:outline-green-deep",
 };
 
-const TONE_VARIANTS: Record<
-  "primary" | "secondary" | "link",
-  Record<ThemeName, string>
-> = {
+const VARIANTS: Record<ButtonVariant, Record<ThemeName, string>> = {
   primary: {
     night: "bg-white text-forest hover:bg-mist-hover",
     day: "bg-forest text-white hover:bg-forest-hover",
@@ -49,29 +35,6 @@ const TONE_VARIANTS: Record<
     day: "text-forest hover:text-green-deep",
   },
 };
-
-const LEGACY_VARIANTS: Record<LegacyButtonVariant, string> = {
-  outline:
-    "border-[1.5px] border-core-navy bg-transparent text-core-navy hover:bg-core-navy hover:text-white",
-  outlineWhite:
-    "border-[1.5px] border-white bg-transparent text-white hover:bg-white hover:text-core-navy",
-  secondaryBlue:
-    "border-2 border-electric-blue bg-transparent text-electric-blue hover:bg-electric-blue hover:text-white",
-  white:
-    "bg-white text-core-navy hover:-translate-y-0.5 hover:shadow-btn-white",
-  indigo:
-    "bg-indigo-cta text-white shadow-btn-indigo hover:-translate-y-0.5 hover:shadow-btn-indigo-hover",
-  gradientPremium:
-    "bg-gradient-cta-premium text-white shadow-md hover:-translate-y-0.5 hover:shadow-lg",
-  gradientAction:
-    "bg-gradient-cta-action text-white shadow-md hover:-translate-y-0.5 hover:shadow-lg",
-};
-
-function variantClasses(variant: ButtonVariant, tone: ThemeName): string {
-  return variant in TONE_VARIANTS
-    ? TONE_VARIANTS[variant as keyof typeof TONE_VARIANTS][tone]
-    : LEGACY_VARIANTS[variant as LegacyButtonVariant];
-}
 
 interface CommonProps {
   readonly variant?: ButtonVariant;
@@ -113,7 +76,7 @@ export function Button({
     BASE,
     FOCUS[tone],
     isLink ? "group h-auto p-0" : SIZES[size],
-    variantClasses(variant, tone),
+    VARIANTS[variant][tone],
     className,
   );
   const content = (

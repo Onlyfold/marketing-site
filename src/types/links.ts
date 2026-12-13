@@ -5,17 +5,7 @@ export type Href = Route;
 
 /** Ids of the on-page sections. */
 export type SectionId =
-  | "hero"
-  | "story"
-  | "industries"
-  | "meta-loop"
-  | "roi"
-  | "faq"
-  | "closing-cta"
-  | LegacySectionId;
-
-/** Ids still used by sections that have not been rebuilt yet. Removed in Task 12. */
-type LegacySectionId = "integrations" | "pricing";
+  "hero" | "story" | "industries" | "meta-loop" | "roi" | "faq" | "closing-cta";
 
 /** Colour theme of a surface: dark (night) or light (day). */
 export type ThemeName = "night" | "day";
