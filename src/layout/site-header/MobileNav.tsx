@@ -8,7 +8,7 @@ import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { Button } from "@/components/ui/Button";
 import { TrustBadge } from "@/components/ui/TrustBadge";
 import { cn } from "@/lib/cn";
-import { headerLabels, menuNote } from "./site-header.content";
+import { headerLabels } from "./site-header.content";
 import type { NavAction, NavItem } from "./site-header.types";
 
 interface MobileNavProps {
@@ -87,7 +87,6 @@ export function MobileNav({
         >
           {action.label}
         </Button>
-        <p className="text-center text-[13px] text-white/62">{menuNote}</p>
       </div>
     </motion.div>
   );

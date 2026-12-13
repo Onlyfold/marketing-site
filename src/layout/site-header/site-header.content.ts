@@ -20,8 +20,6 @@ export const menuAction: NavAction = {
   href: siteConfig.links.demo,
 };
 
-export const menuNote = "Live in 12–24 hours · No code";
-
 export const headerLabels = {
   primaryNav: "Primary",
   mobileNav: "Mobile",

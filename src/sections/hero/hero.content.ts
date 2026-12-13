@@ -18,7 +18,6 @@ export const heroContent = {
     arrow: "→",
     href: siteConfig.links.story,
   } satisfies CtaContent,
-  micro: "Live in 12–24 hours · No code",
 } as const;
 
 /** The lead-journey stage under the hero: one lead, three stations, one clock. */

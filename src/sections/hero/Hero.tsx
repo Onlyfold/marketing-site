@@ -19,7 +19,7 @@ const BODIES = {
 
 /** Night hero: credentials, H1, CTAs and the live lead-journey stage. */
 export function Hero() {
-  const { badges, headline, description, primaryCta, secondaryCta, micro } =
+  const { badges, headline, description, primaryCta, secondaryCta } =
     heroContent;
   const { label, live, traveller, intervalMs, clocks, stations } =
     journeyContent;
@@ -80,9 +80,6 @@ export function Hero() {
                 <span aria-hidden="true">{secondaryCta.arrow}</span>
               </Button>
             </div>
-            <p data-reveal="hero" className="mt-4 text-sm text-white/62">
-              {micro}
-            </p>
             <LeadJourney
               label={label}
               live={live}
