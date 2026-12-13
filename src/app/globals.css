@@ -10,7 +10,6 @@
 @import "../styles/utilities.css";
 
 /* Section-owned styles (keyframes and utilities Tailwind cannot express inline) */
-@import "../layout/site-footer/site-footer.css";
 @import "../sections/hero/hero.css";
 @import "../sections/trusted-by/trusted-by.css";
 @import "../sections/story/story.css";

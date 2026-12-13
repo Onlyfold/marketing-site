@@ -34,7 +34,7 @@ before grepping.
 | Reset + globals         | `src/styles/base.css`, `utilities.css`        | Preflight replacement; `below-*` variants; text-gradient utility                                                                                         |
 | Library code            | `src/lib/`                                    | `cn`, `format-number`, `css-vars`, `animations/` (GSAP entry, hooks, motion presets), `seo/` (metadata + JSON-LD builders)                               |
 | Shared types            | `src/types/links.ts`, `content.ts`            | `Href`, `SectionId`, `LinkGroup`, `ImageAsset`, `CtaContent`, …                                                                                          |
-| Static assets           | `public/images/`                              | `brand-logo.png`, `footer-logo.png`, `clients/`, `lead-sources/`                                                                                         |
+| Static assets           | `public/images/`                              | `brand/`, `clients/`, `lead-sources/`                                                                                                                    |
 
 Section folder anatomy (`src/sections/roi-calculator/` is the fullest example):
 

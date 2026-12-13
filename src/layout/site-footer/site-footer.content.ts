@@ -1,23 +1,21 @@
 import { siteConfig } from "@/config/site";
-import type { CtaContent, ImageAsset } from "@/types/content";
 import type { LinkGroup } from "@/types/links";
 
-export const footerLogo: ImageAsset = {
-  src: "/images/footer-logo.svg",
-  alt: "Onlyfold",
-  width: 167,
-  height: 32,
-};
+/** Year is a constant so the footer stays static (no `new Date()` at render). */
+const COPYRIGHT_YEAR = 2026;
+
+/** "+917209609521" -> "+91 72096 09521". */
+function displayPhone(phone: string): string {
+  return phone.replace(/^(\+91)(\d{5})(\d{5})$/, "$1 $2 $3");
+}
 
 export const footerContent = {
-  tagline: "Turn conversations into closed deals.",
-  cta: {
-    label: "BOOK A FREE DEMO",
-    href: siteConfig.links.demo,
-  } satisfies CtaContent,
+  tagline:
+    "AI sales and support on WhatsApp, for businesses that close deals in chat.",
+  badge: "meta",
   contact: {
     phone: {
-      label: siteConfig.contact.phone,
+      label: displayPhone(siteConfig.contact.phone),
       href: `tel:${siteConfig.contact.phone}`,
     },
     email: {
@@ -25,52 +23,42 @@ export const footerContent = {
       href: `mailto:${siteConfig.contact.email}`,
     },
   },
-  followLabel: "Follow Us:",
-  copyrightOwner: "Onlyfold AI",
-  rightsNotice: "All rights reserved worldwide.",
+  copyright: `© ${COPYRIGHT_YEAR} Onlyfold AI. All rights reserved.`,
+  madeIn: "Made in India for teams that sell on WhatsApp.",
+  navLabel: "Footer",
 } as const;
 
-/** Footer link columns. Destinations are placeholders until the pages exist. */
+/**
+ * Footer link columns. Anchors use the `/#…` form so they reach the home sections from the
+ * legal pages too. "About" and "Customer stories" are placeholders until those pages exist.
+ */
 export const footerLinkGroups: readonly LinkGroup[] = [
   {
-    id: "features",
-    heading: "FEATURES",
+    id: "product",
+    heading: "Product",
     links: [
-      { label: "Lead Management", href: "#" },
-      { label: "WhatsApp AI Bot", href: "#" },
-      { label: "Broadcast Lists", href: "#" },
-      { label: "Auto Triggers", href: "#" },
-    ],
-  },
-  {
-    id: "comparisons",
-    heading: "COMPARISONS",
-    links: [
-      { label: "Onlyfold vs Wati", href: "#" },
-      { label: "Onlyfold vs AISensy", href: "#" },
-    ],
-  },
-  {
-    id: "industries",
-    heading: "INDUSTRIES",
-    links: [
-      { label: "Coaching & EdTech", href: "#" },
-      { label: "Real Estate", href: "#" },
-      { label: "Fintech", href: "#" },
-      { label: "B2B Services", href: "#" },
-      { label: "Events & Ticketing", href: "#" },
+      { label: "How it works", href: "/#story" },
+      { label: "Meta Conversions API", href: "/#meta-loop" },
+      { label: "ROI calculator", href: "/#roi" },
+      { label: "FAQ", href: "/#faq" },
     ],
   },
   {
     id: "company",
-    heading: "COMPANY",
+    heading: "Company",
     links: [
-      { label: "About Us", href: "#" },
-      { label: "Contact Us", href: "#" },
-      { label: "Privacy Policy", href: siteConfig.links.privacy },
-      { label: "Terms of Service", href: siteConfig.links.terms },
-      { label: "Careers", href: "#" },
-      { label: "Blog", href: "#" },
+      { label: "About", href: "#" },
+      { label: "Customer stories", href: "#" },
+      { label: "Contact", href: `mailto:${siteConfig.contact.email}` },
+    ],
+  },
+  {
+    id: "legal",
+    heading: "Legal",
+    links: [
+      { label: "Privacy policy", href: siteConfig.links.privacy },
+      { label: "Terms of service", href: siteConfig.links.terms },
+      { label: "Data deletion", href: siteConfig.links.dataDeletion },
     ],
   },
 ];

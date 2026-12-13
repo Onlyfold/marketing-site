@@ -6,7 +6,7 @@ export const termsContent: LegalPageContent = {
   title: "Terms of Service",
   metaTitle: "Terms of Service",
   metaDescription:
-    "Review the Terms of Service governing the use of OnlyFold AI's WhatsApp automation, lead qualification, and CRM integration platform.",
+    "Review the Terms of Service governing the use of Onlyfold AI's WhatsApp automation, lead qualification, and CRM integration platform.",
   effectiveDate: "November 5, 2026",
   lastUpdated: "November 11, 2026",
   backLink: {
@@ -14,7 +14,7 @@ export const termsContent: LegalPageContent = {
     href: siteConfig.links.home,
   },
   operatorNotice:
-    'These Terms of Service ("Terms") constitute a legally binding agreement between OnlyFold AI ("Onlyfold", "we", "us", or "our") and the customer ("Customer", "you", or "your") accessing or using our platform and website.',
+    'These Terms of Service ("Terms") constitute a legally binding agreement between Onlyfold AI ("Onlyfold", "we", "us", or "our") and the customer ("Customer", "you", or "your") accessing or using our platform and website.',
   introduction: [
     'By accessing https://onlyfold.com (the "Website"), booking an expert demonstration, or utilizing our WhatsApp automation and pipeline management software (the "Service"), you confirm that you have read, understood, and agreed to be bound by these Terms.',
     "If you are entering into these Terms on behalf of an enterprise, company, or legal entity, you represent and warrant that you possess the full legal authority to bind that entity to these Terms.",

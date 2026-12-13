@@ -3,16 +3,16 @@ import type { LinkGroup } from "@/types/links";
 
 export function FooterLinkColumn({ heading, links }: LinkGroup) {
   return (
-    <div className="flex min-w-[140px] flex-col gap-6">
-      <h4 className="text-xs font-bold tracking-footer-heading text-white/50 uppercase">
+    <div>
+      <h2 className="mb-4 text-label font-semibold tracking-label text-sage uppercase">
         {heading}
-      </h4>
-      <ul className="flex flex-col gap-4">
+      </h2>
+      <ul className="flex flex-col gap-2.5">
         {links.map((link) => (
           <li key={link.label}>
             <Link
               href={link.href}
-              className="text-sm text-white/80 transition-colors duration-200 ease-base hover:text-white"
+              className="rounded-sm text-sm/5 text-white/78 transition-colors duration-200 ease-base hover:text-white focus-visible:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sage"
             >
               {link.label}
             </Link>

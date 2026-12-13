@@ -6,7 +6,7 @@ export const privacyContent: LegalPageContent = {
   title: "Privacy Policy",
   metaTitle: "Privacy Policy",
   metaDescription:
-    "Learn how OnlyFold AI collects, uses, and protects business and messaging data across Onlyfold's WhatsApp automation and CRM platform.",
+    "Learn how Onlyfold AI collects, uses, and protects business and messaging data across Onlyfold's WhatsApp automation and CRM platform.",
   effectiveDate: "November 5, 2026",
   lastUpdated: "November 5, 2026",
   backLink: {
@@ -14,11 +14,11 @@ export const privacyContent: LegalPageContent = {
     href: siteConfig.links.home,
   },
   operatorNotice:
-    'Onlyfold ("we", "us", or "our") is a conversational AI sales and customer-support platform operated by OnlyFold AI.',
+    'Onlyfold ("we", "us", or "our") is a conversational AI sales and customer-support platform operated by Onlyfold AI.',
   internalLegalComment:
     "TODO: Internal legal review to verify exact controller/processor classification under applicable jurisdictions",
   introduction: [
-    'This Privacy Policy describes how OnlyFold AI collects, processes, stores, and protects personal and business information when you visit https://onlyfold.com (the "Website") or utilize our WhatsApp-based sales qualification, CRM synchronization, and messaging automation platform (the "Service").',
+    'This Privacy Policy describes how Onlyfold AI collects, processes, stores, and protects personal and business information when you visit https://onlyfold.com (the "Website") or utilize our WhatsApp-based sales qualification, CRM synchronization, and messaging automation platform (the "Service").',
     "We are committed to operating transparently, safeguarding customer data, and adhering to applicable data privacy principles. Please read this policy carefully to understand our practices regarding your data and your rights concerning personal information.",
   ],
   sections: [
@@ -92,7 +92,7 @@ export const privacyContent: LegalPageContent = {
       heading: "3. Relationship with Meta and the WhatsApp Business Platform",
       paragraphs: [
         "Onlyfold integrates with Meta's official WhatsApp Business Platform (including WhatsApp Business Cloud API and On-Premises API) to transmit and receive business messages.",
-        "Onlyfold is an independent software application developed by OnlyFold AI. We do not represent ourselves as an official Meta 'verified partner' or endorsed 'Tech Provider' unless and until such designation has been formally vetted, approved, and granted by Meta Platforms, Inc.",
+        "Onlyfold is an independent software application developed by Onlyfold AI. We do not represent ourselves as an official Meta 'verified partner' or endorsed 'Tech Provider' unless and until such designation has been formally vetted, approved, and granted by Meta Platforms, Inc.",
         "Customer businesses own, retain, and control their WhatsApp business assets, phone numbers, and end-customer relationships. Each customer business remains solely responsible for:",
       ],
       listItems: [
@@ -107,7 +107,7 @@ export const privacyContent: LegalPageContent = {
       paragraphs: [
         "To ensure clarity under data protection laws, our legal role depends upon the nature of the data being processed:",
         "Customer Communications & Leads (Processor Role): For prospective lead information, customer phone numbers, and WhatsApp message content processed through our platform on behalf of a customer business, the customer business acts as the Data Controller (determining the legal basis and purposes of messaging). Onlyfold acts strictly as a Data Processor or Service Provider, handling such communications solely under the documented instructions and configurations of the customer business.",
-        "Direct Account & Website Data (Controller Role): For business contact details of our direct customers, administrative user profiles, billing records, and direct inquiries submitted through our Website, OnlyFold AI acts as the Data Controller.",
+        "Direct Account & Website Data (Controller Role): For business contact details of our direct customers, administrative user profiles, billing records, and direct inquiries submitted through our Website, Onlyfold AI acts as the Data Controller.",
       ],
     },
     {
