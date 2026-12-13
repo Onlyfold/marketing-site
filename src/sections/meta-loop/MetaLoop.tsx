@@ -16,7 +16,7 @@ export function MetaLoop() {
       theme="day"
       className="bg-white px-5 py-24 md:px-6 md:py-32"
     >
-      <Container className="grid items-center gap-16 px-0 md:px-0 lg:grid-cols-2">
+      <Container className="grid max-w-[1200px] items-center gap-16 px-0 md:px-0 lg:grid-cols-2">
         <div className="grid gap-10">
           <div className="grid justify-items-start gap-4">
             <TrustBadge kind={badge} tone="day" />
