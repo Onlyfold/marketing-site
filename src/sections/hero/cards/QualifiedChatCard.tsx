@@ -1,4 +1,5 @@
 import { Chip } from "@/components/ui/Chip";
+import { cn } from "@/lib/cn";
 import { HeroProductCard } from "../HeroProductCard";
 import { heroContent, qualifiedChatContent } from "../hero.content";
 
@@ -12,11 +13,11 @@ const META = "mt-0.5 block text-right text-[10.5px]/3 text-wa-muted";
 export function QualifiedChatCard() {
   return (
     <HeroProductCard title={card.title} tag={card.tag}>
-      <div className={`${BUBBLE} self-start rounded-tl-sm bg-white`}>
+      <div className={cn(BUBBLE, "self-start rounded-tl-sm bg-white")}>
         {incoming.text}
         <span className={META}>{incoming.time}</span>
       </div>
-      <div className={`${BUBBLE} self-end rounded-tr-sm bg-wa-bubble-out`}>
+      <div className={cn(BUBBLE, "self-end rounded-tr-sm bg-wa-bubble-out")}>
         {outgoing.text}
         <span className={META}>
           {outgoing.time}{" "}

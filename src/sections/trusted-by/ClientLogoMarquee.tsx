@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { cn } from "@/lib/cn";
 import type { ImageAsset } from "@/types/content";
 
 function LogoRow({
@@ -11,7 +12,11 @@ function LogoRow({
   return (
     <ul
       aria-hidden={hidden || undefined}
-      className={`flex flex-none items-center gap-18 motion-safe:animate-marquee motion-reduce:flex-wrap motion-reduce:justify-center ${hidden ? "motion-reduce:hidden" : ""}`}
+      className={cn(
+        "flex flex-none items-center gap-18 motion-safe:animate-marquee",
+        "motion-reduce:w-full motion-reduce:flex-initial motion-reduce:flex-wrap motion-reduce:justify-center motion-reduce:gap-4",
+        hidden && "motion-reduce:hidden",
+      )}
     >
       {logos.map((logo) => (
         <li key={logo.src}>
@@ -34,7 +39,7 @@ export function ClientLogoMarquee({
   readonly logos: readonly ImageAsset[];
 }) {
   return (
-    <div className="flex w-full gap-18 overflow-hidden mask-fade-x motion-reduce:justify-center">
+    <div className="flex w-full gap-18 overflow-hidden mask-fade-x motion-reduce:mask-none">
       <LogoRow logos={logos} />
       <LogoRow logos={logos} hidden />
     </div>
