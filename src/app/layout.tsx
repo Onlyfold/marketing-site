@@ -12,7 +12,9 @@ import "./globals.css";
 
 const dmSans = DM_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  // Variable with the optical-size axis, as the design system loads it; static
+  // weights render large headings ~12% wider and break lines differently.
+  axes: ["opsz"],
   display: "swap",
   variable: "--font-dm-sans",
 });
