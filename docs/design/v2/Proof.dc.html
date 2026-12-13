@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Onlyfold AI: why speed wins</title>
+    <script src="./support.js"></script>
+  </head>
+  <body>
+    <x-dc>
+      <helmet>
+        <link
+          href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap"
+          rel="stylesheet"
+        />
+        <style>
+          body {
+            margin: 0;
+            background: #f5f5f5;
+          }
+          a {
+            color: #2e6b57;
+          }
+          a:hover {
+            color: #22332e;
+          }
+          @keyframes in {
+            from {
+              opacity: 0;
+              transform: translateY(8px);
+            }
+            to {
+              opacity: 1;
+              transform: none;
+            }
+          }
+          .in {
+            animation: in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+          }
+          @media (prefers-reduced-motion: reduce) {
+            .in {
+              animation: none;
+            }
+          }
+        </style>
+      </helmet>
+      <section
+        id="why-speed"
+        style="font-family:'DM Sans',sans-serif;background:#f5f5f5;color:#22332e;padding:{{secPad}}"
+      >
+        <div style="max-width: 1200px; margin: 0 auto">
+          <p
+            style="
+              margin: 0;
+              font-size: 13px;
+              letter-spacing: 1.04px;
+              text-transform: uppercase;
+              color: #2e6b57;
+              font-weight: 600;
+            "
+          >
+            Why speed wins
+          </p>
+          <h2
+            style="margin:12px 0 0;max-width:820px;font-size:{{h2S}};line-height:{{h2L}};font-weight:500;letter-spacing:-1.44px;text-wrap:balance"
+          >
+            Your ad buys the click. Speed wins the sale.
+          </h2>
+          <p
+            style="margin:16px 0 0;max-width:620px;font-size:{{subS}};line-height:{{subL}};color:rgba(34,51,46,.8)"
+          >
+            Same lead. Same night. Two different endings.
+          </p>
+
+          <div
+            aria-hidden="true"
+            style="margin-top:44px;border-radius:20px;background:#fff;padding:{{raceP}};box-shadow:inset 0 0 0 1px rgba(34,51,46,.1);display:grid;grid-template-columns:{{raceCols}};gap:14px {{raceGap}};align-items:center"
+          >
+            <span
+              style="
+                font-size: 14px;
+                font-weight: 600;
+                color: rgba(34, 51, 46, 0.8);
+              "
+              >Your team</span
+            >
+            <span
+              style="
+                height: 10px;
+                border-radius: 10px;
+                background: rgba(34, 51, 46, 0.08);
+                overflow: hidden;
+              "
+              ><span
+                style="display:block;height:100%;border-radius:10px;background:#f2b66d;width:{{slowW}};transition:width {{slowT}} linear"
+              ></span
+            ></span>
+            <span
+              style="
+                font-size: 14px;
+                font-weight: 600;
+                font-variant-numeric: tabular-nums;
+                text-align: right;
+                color: #8a4f0e;
+              "
+              >{{slowLabel}}</span
+            >
+            <span style="font-size: 14px; font-weight: 600; color: #22332e"
+              >Onlyfold AI</span
+            >
+            <span
+              style="
+                height: 10px;
+                border-radius: 10px;
+                background: rgba(34, 51, 46, 0.08);
+                overflow: hidden;
+              "
+              ><span
+                style="display:block;height:100%;border-radius:10px;background:#2e6b57;width:{{fastW}};transition:width .5s cubic-bezier(.22,1,.36,1)"
+              ></span
+            ></span>
+            <span
+              style="
+                font-size: 14px;
+                font-weight: 600;
+                font-variant-numeric: tabular-nums;
+                text-align: right;
+                color: #2e6b57;
+              "
+              >{{fastLabel}}</span
+            >
+          </div>
+          <div
+            style="margin-top:{{tlM}};display:grid;grid-template-columns:{{tlCols}};gap:{{tlGap}}"
+          >
+            <div
+              style="border-radius:{{cardR}};background:#fff;padding:{{cardP}};box-shadow:inset 0 0 0 1px rgba(34,51,46,.1)"
+            >
+              <div
+                style="
+                  display: flex;
+                  align-items: center;
+                  justify-content: space-between;
+                "
+              >
+                <span
+                  style="
+                    font-size: 13px;
+                    letter-spacing: 1px;
+                    text-transform: uppercase;
+                    font-weight: 600;
+                    color: rgba(34, 51, 46, 0.68);
+                  "
+                  >Without Onlyfold</span
+                ><span
+                  style="
+                    font-size: 13px;
+                    font-weight: 600;
+                    padding: 5px 12px;
+                    border-radius: 999px;
+                    background: rgba(242, 182, 109, 0.22);
+                    color: #8a4f0e;
+                  "
+                  >First reply: 14 hours</span
+                >
+              </div>
+              <div
+                style="margin-top: 22px; display: flex; flex-direction: column"
+              >
+                <sc-for list="{{without}}" as="r" hint-placeholder-count="4">
+                  <div
+                    style="opacity:{{r.op}};transform:translateY({{r.y}});transition:opacity .4s,transform .4s;display:grid;grid-template-columns:{{r.cols}};gap:{{r.gap}};align-items:start;padding-bottom:18px"
+                  >
+                    <span
+                      style="font-size:{{r.ts}};font-weight:600;font-variant-numeric:tabular-nums;color:rgba(34,51,46,.68)"
+                      >{{r.t}}</span
+                    ><span
+                      style="margin-top:4px;width:12px;height:12px;border-radius:50%;background:{{r.dot}}"
+                    ></span
+                    ><span
+                      style="font-size:15px;line-height:22px;color:{{r.ink}}"
+                      >{{r.text}}</span
+                    >
+                  </div>
+                </sc-for>
+              </div>
+              <div
+                style="opacity:{{endOp}};transition:opacity .5s;margin-top:6px;border-radius:16px;background:rgba(34,51,46,.05);padding:14px 16px;font-size:15px;font-weight:600;color:rgba(34,51,46,.8)"
+              >
+                Lead lost. Ad money spent anyway.
+              </div>
+            </div>
+            <div
+              style="border-radius:{{cardR}};background:#22332e;color:#fff;padding:{{cardP}}"
+            >
+              <div
+                style="
+                  display: flex;
+                  align-items: center;
+                  justify-content: space-between;
+                "
+              >
+                <span
+                  style="
+                    font-size: 13px;
+                    letter-spacing: 1px;
+                    text-transform: uppercase;
+                    font-weight: 600;
+                    color: #8fd3b4;
+                  "
+                  >With Onlyfold AI</span
+                ><span
+                  style="
+                    font-size: 13px;
+                    font-weight: 600;
+                    padding: 5px 12px;
+                    border-radius: 999px;
+                    background: rgba(143, 211, 180, 0.16);
+                    color: #8fd3b4;
+                  "
+                  >First reply: 3 seconds</span
+                >
+              </div>
+              <div
+                style="margin-top: 22px; display: flex; flex-direction: column"
+              >
+                <sc-for list="{{withOf}}" as="r" hint-placeholder-count="4">
+                  <div
+                    style="opacity:{{r.op}};transform:translateY({{r.y}});transition:opacity .4s,transform .4s;display:grid;grid-template-columns:{{r.cols}};gap:{{r.gap}};align-items:start;padding-bottom:18px"
+                  >
+                    <span
+                      style="font-size:{{r.ts}};font-weight:600;font-variant-numeric:tabular-nums;color:rgba(255,255,255,.62)"
+                      >{{r.t}}</span
+                    ><span
+                      style="
+                        margin-top: 4px;
+                        width: 12px;
+                        height: 12px;
+                        border-radius: 50%;
+                        background: #8fd3b4;
+                      "
+                    ></span
+                    ><span
+                      style="
+                        font-size: 15px;
+                        line-height: 22px;
+                        color: rgba(255, 255, 255, 0.88);
+                      "
+                      >{{r.text}}</span
+                    >
+                  </div>
+                </sc-for>
+              </div>
+              <div
+                style="opacity:{{endOp}};transition:opacity .5s;margin-top:6px;border-radius:16px;background:#dcfce7;color:#166534;padding:14px 16px;font-size:15px;font-weight:600"
+              >
+                Booked: Goa, 4 nights, ₹48,000.
+              </div>
+            </div>
+          </div>
+
+          <div
+            style="margin-top:{{statM}};display:grid;grid-template-columns:{{statCols}};gap:{{statGap}};border-top:1px solid rgba(34,51,46,.12);padding-top:{{statPT}}"
+          >
+            <sc-for list="{{stats}}" as="s" hint-placeholder-count="3">
+              <div>
+                <div
+                  style="font-size:{{statS}};line-height:{{statL}};font-weight:500;letter-spacing:-1.6px;font-variant-numeric:tabular-nums"
+                >
+                  {{s.n}}
+                </div>
+                <div
+                  style="
+                    margin-top: 10px;
+                    font-size: 16px;
+                    line-height: 23px;
+                    color: rgba(34, 51, 46, 0.8);
+                  "
+                >
+                  {{s.text}}
+                </div>
+              </div>
+            </sc-for>
+          </div>
+
+          <div
+            style="margin-top:{{statM}};display:flex;align-items:center;gap:20px;flex-wrap:wrap;border-radius:{{cardR}};background:#fff;padding:{{ctaP}};box-shadow:inset 0 0 0 1px rgba(34,51,46,.1)"
+          >
+            <div style="flex: 1 1 420px">
+              <div style="font-size: 20px; font-weight: 600">
+                How many leads reach you after 7 PM?
+              </div>
+              <div
+                style="
+                  margin-top: 4px;
+                  font-size: 15px;
+                  color: rgba(34, 51, 46, 0.68);
+                "
+              >
+                Share last month's numbers. We'll show what instant replies are
+                worth.
+              </div>
+            </div>
+            <a
+              href="#demo"
+              style="height:52px;padding:0 24px;border-radius:999px;background:#22332e;color:#fff;font-weight:600;font-size:16px;display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;flex:{{ctaFlex}}"
+              ><svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path
+                  d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"
+                  fill="#25d366"
+                ></path></svg
+              >Get my leak report</a
+            >
+          </div>
+        </div>
+      </section>
+    </x-dc>
+    <script
+      type="text/x-dc"
+      data-dc-script
+      data-props='{"mobile":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":1420}}'
+    >
+      class Component extends DCLogic {
+        componentDidMount() {
+          const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          this.setState({ step: reduce ? 9 : 0, reduce: reduce });
+          if (!reduce) this.timer = setInterval(() => { const n = (this.state.step || 0) + 1; this.setState({ step: n > 7 ? 0 : n }); }, 1400);
+        }
+        componentWillUnmount() { clearInterval(this.timer); }
+        renderVals() {
+          const step = (this.state && this.state.step) || 0;
+          const show = (i) => step > i;
+          const muted = { dot: 'rgba(34,51,46,.25)', ink: 'rgba(34,51,46,.8)' };
+          const bad = { dot: '#f2b66d', ink: '#22332e' };
+          const w = [
+            ['Tue 9:02 PM', 'Rohan taps your ad and messages “price?”', muted],
+            ['Tue 9:10 PM', 'He messages two other travel agents.', bad],
+            ['Tue 9:15 PM', 'A competitor replies first and sends a quote.', bad],
+            ['Wed 11:30 AM', 'Your rep replies. “Already booked, thanks.”', bad]
+          ].map((r, i) => ({ t: r[0], text: r[1], dot: r[2].dot, ink: r[2].ink, op: show(i) ? 1 : 0, y: show(i) ? '0px' : '8px' }));
+          const v = [
+            ['Tue 9:02 PM', 'Rohan messages. Onlyfold AI replies in 3 seconds.'],
+            ['Tue 9:04 PM', 'Budget, dates and group size confirmed.'],
+            ['Tue 9:06 PM', 'Neha gets the hot lead with a summary.'],
+            ['Tue 9:30 PM', 'Neha calls. Dates blocked, payment link sent.']
+          ].map((r, i) => ({ t: r[0], text: r[1], op: show(i) ? 1 : 0, y: show(i) ? '0px' : '8px' }));
+          const slowLabels = ['0 min', '8 min', '13 min', '4 hrs', '9 hrs', '14 hrs', '14 hrs', '14 hrs'];
+          const stats = [
+            { n: '7×', text: 'more likely to qualify a lead when you reply within the hour.', src: 'Harvard Business Review, “The Short Life of Online Sales Leads”, 2011' },
+            { n: '21×', text: 'more likely to qualify when you reply in 5 minutes, not 30.', src: 'InsideSales.com / MIT Lead Response Management study' },
+            { n: '40%', text: 'of meetings are booked after office hours.', src: 'Chili Piper, 2026 Web Conversion Benchmark' }
+          ];
+          const s = Math.min(step, 7);
+          const mob = !!this.props.mobile;
+          const rowL = mob ? { cols: '64px 12px 1fr', gap: '10px', ts: '13px' } : { cols: '96px 20px 1fr', gap: '12px', ts: '14px' };
+          w.forEach(r => Object.assign(r, rowL)); v.forEach(r => Object.assign(r, rowL));
+          const L = mob
+            ? { secPad: '64px 20px 72px', h2S: '32px', h2L: '38px', subS: '16px', subL: '24px', raceP: '16px', raceCols: '84px 1fr 56px', raceGap: '10px', tlM: '14px', tlCols: '1fr', tlGap: '14px', cardR: '24px', cardP: '20px', rowCols: '64px 12px 1fr', rowGap: '10px', timeS: '13px', statM: '36px', statCols: '1fr', statGap: '24px', statPT: '28px', statS: '44px', statL: '48px', ctaP: '20px', ctaFlex: '1 1 100%' }
+            : { secPad: '120px 24px', h2S: '48px', h2L: '54px', subS: '18px', subL: '27px', raceP: '20px 24px', raceCols: '150px 1fr 120px', raceGap: '18px', tlM: '20px', tlCols: 'repeat(2,minmax(0,1fr))', tlGap: '20px', cardR: '28px', cardP: '28px', rowCols: '96px 20px 1fr', rowGap: '12px', timeS: '14px', statM: '48px', statCols: 'repeat(3,minmax(0,1fr))', statGap: '20px', statPT: '36px', statS: '56px', statL: '60px', ctaP: '24px 28px', ctaFlex: '0 0 auto' };
+          return {
+            ...L,
+            without: w, withOf: v, stats: stats,
+            endOp: step >= 5 ? 1 : 0,
+            fastW: step >= 1 ? '100%' : '0%', fastLabel: step >= 1 ? '3 sec' : '…',
+            slowW: Math.min(100, s * 20) + '%', slowT: step === 0 ? '0s' : '1.4s',
+            slowLabel: step === 0 ? '…' : slowLabels[s]
+          };
+        }
+      }
+    </script>
+  </body>
+</html>

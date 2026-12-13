@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Onlyfold AI: mobile story</title>
+    <script src="./support.js"></script>
+  </head>
+  <body>
+    <x-dc>
+      <helmet>
+        <link
+          href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap"
+          rel="stylesheet"
+        />
+        <style>
+          body {
+            margin: 0;
+            background: #151e1c;
+          }
+        </style>
+      </helmet>
+      <div style="width: 390px; display: flex; flex-direction: column">
+        <dc-import
+          name="Beat"
+          step="{{ 1 }}"
+          mobile="{{ true }}"
+          hint-size="390px,880px"
+        ></dc-import>
+        <dc-import
+          name="Beat"
+          step="{{ 2 }}"
+          mobile="{{ true }}"
+          hint-size="390px,980px"
+        ></dc-import>
+        <dc-import
+          name="Beat"
+          step="{{ 3 }}"
+          mobile="{{ true }}"
+          hint-size="390px,960px"
+        ></dc-import>
+        <dc-import
+          name="Beat"
+          step="{{ 4 }}"
+          mobile="{{ true }}"
+          hint-size="390px,860px"
+        ></dc-import>
+      </div>
+    </x-dc>
+    <script
+      type="text/x-dc"
+      data-dc-script
+      data-props='{"$preview":{"width":390,"height":3680}}'
+    >
+      class Component extends DCLogic { renderVals() { return {}; } }
+    </script>
+  </body>
+</html>
