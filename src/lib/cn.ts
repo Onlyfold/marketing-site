@@ -6,7 +6,7 @@ const twMerge = extendTailwindMerge({
   extend: {
     // Custom tokens from theme.css, registered in the theme scales their groups read.
     theme: {
-      tracking: ["display", "h3", "label"],
+      tracking: ["display", "h3", "label", "beat"],
       radius: ["chip", "card", "card-lg", "pill"],
       shadow: ["soft", "float", "dark", "bubble"],
     },
@@ -23,6 +23,8 @@ const twMerge = extendTailwindMerge({
             "body-lg",
             "body",
             "label",
+            "beat",
+            "beat-sm",
           ],
         },
       ],

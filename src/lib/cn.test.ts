@@ -19,5 +19,8 @@ describe("cn", () => {
 
   it("keeps a custom font size and a text colour together", () => {
     expect(cn("text-h2", "text-white")).toBe("text-h2 text-white");
+    expect(cn("text-beat tracking-beat", "text-white")).toBe(
+      "text-beat tracking-beat text-white",
+    );
   });
 });

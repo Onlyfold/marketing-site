@@ -1,5 +1,14 @@
 import type { ThemeName } from "@/types/links";
 
+/** Distance from the viewport top at which the header samples the section under it. */
+export const HEADER_LINE_PX = 40;
+
+/** Whether `element` is the one under the header line, i.e. the one deciding its theme. */
+export function isUnderHeaderLine(element: Element): boolean {
+  const { top, bottom } = element.getBoundingClientRect();
+  return top <= HEADER_LINE_PX && bottom > HEADER_LINE_PX;
+}
+
 let wanted: ThemeName = "night";
 let locked: ThemeName | null = null;
 

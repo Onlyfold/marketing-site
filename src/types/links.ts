@@ -15,7 +15,7 @@ export type SectionId =
   | LegacySectionId;
 
 /** Ids still used by sections that have not been rebuilt yet. Removed in Task 12. */
-type LegacySectionId = "features" | "integrations" | "pricing" | "trial";
+type LegacySectionId = "integrations" | "pricing" | "trial";
 
 /** Colour theme of a surface: dark (night) or light (day). */
 export type ThemeName = "night" | "day";

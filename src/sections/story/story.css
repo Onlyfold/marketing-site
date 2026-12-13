@@ -1,0 +1,25 @@
+/*
+ * The story pins only on wide screens with motion allowed and scripts running.
+ * `story-pin:` is the CSS half of StoryScroller's `gsap.matchMedia` query: it lays the
+ * beats over one another and hides all but the first before GSAP takes over.
+ */
+@custom-variant story-pin (@media (width >= 64rem) and (prefers-reduced-motion: no-preference) and (scripting: enabled));
+
+@theme {
+  --animate-story-dash: story-dash 1.2s linear infinite;
+
+  @keyframes story-dash {
+    to {
+      stroke-dashoffset: -16;
+    }
+  }
+}
+
+/* Soft accent glow behind each visual. */
+@utility bg-gradient-story-stage {
+  background-image: radial-gradient(
+    60% 60% at 50% 50%,
+    color-mix(in srgb, var(--color-sage) 14%, transparent),
+    transparent 70%
+  );
+}

@@ -7,10 +7,10 @@ import { webPageSchema, websiteSchema } from "@/lib/seo/website.schema";
 import { ClosingCta } from "@/sections/closing-cta";
 import { Faq, faqPageSchema } from "@/sections/faq";
 import { Hero } from "@/sections/hero";
-import { HowItWorks } from "@/sections/how-it-works";
 import { Industries } from "@/sections/industries";
 import { Integrations } from "@/sections/integrations";
 import { RoiCalculator } from "@/sections/roi-calculator";
+import { Story } from "@/sections/story";
 import { TrustedBy } from "@/sections/trusted-by";
 
 export default function HomePage() {
@@ -20,7 +20,7 @@ export default function HomePage() {
       <main>
         <Hero />
         <TrustedBy />
-        <HowItWorks />
+        <Story />
         <Industries />
         <Integrations />
         <RoiCalculator />

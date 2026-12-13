@@ -83,6 +83,7 @@
   --color-wa-tick: #53bdeb;
   --color-wa-ink: #111b21;
   --color-wa-muted: #667781;
+  --color-phone-frame: #0b0f0e; /* story phone bezel */
 
   /* --- Radii (replaces Tailwind's scale so rounded-lg = 12px as in the design) --- */
   --radius-*: initial;
@@ -155,6 +156,10 @@
   --text-body--line-height: 24px;
   --text-label: 13px;
   --text-label--line-height: 16px;
+  --text-beat: 32px;
+  --text-beat--line-height: 38px;
+  --text-beat-sm: 26px;
+  --text-beat-sm--line-height: 32px;
 
   --tracking-eyebrow: 2px;
   --tracking-badge: 1.5px;
@@ -163,6 +168,7 @@
   --tracking-display: -0.03em;
   --tracking-h3: -0.01em;
   --tracking-label: 0.08em;
+  --tracking-beat: -0.025em;
 
   /* CSS `ease` (Tailwind's ease-in-out is a different curve) */
   --ease-base: ease;
