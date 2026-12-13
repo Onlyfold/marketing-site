@@ -1,45 +1,34 @@
-import { Button } from "@/components/ui/Button";
+import { Chip } from "@/components/ui/Chip";
 import { Container } from "@/components/ui/Container";
+import { Eyebrow } from "@/components/ui/Eyebrow";
 import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
 import { Section } from "@/components/ui/Section";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { AmbientGlow } from "./AmbientGlow";
-import { IndustryCard } from "./IndustryCard";
 import { industriesContent } from "./industries.content";
 
+/** Centred row of industry chips on the mist ground the story ends on. No h2: the title is a label. */
 export function Industries() {
-  const { heading, industries, cta } = industriesContent;
+  const { title, industries } = industriesContent;
 
   return (
     <Section
       id="industries"
-      className="relative overflow-hidden bg-background py-32"
+      theme="day"
+      className="bg-mist px-5 pt-8 pb-24 md:px-6 md:pb-32"
     >
-      <AmbientGlow />
-
-      <Container className="relative z-[2]">
-        <SectionHeading
-          align="center"
-          eyebrow={heading.eyebrow}
-          title={heading.title}
-          description={heading.description}
-          className="mx-auto mb-20 max-w-[700px]"
-          titleClassName="font-extrabold tracking-normal text-4xl leading-[1.2] text-core-navy below-md:text-3xl"
-          descriptionClassName="text-text-grey"
-        />
-
-        <RevealOnScroll variant="scale-up">
-          <ul className="mx-auto grid max-w-[1000px] grid-cols-4 gap-6 below-lg:grid-cols-3 below-md:grid-cols-2 below-md:gap-4">
+      <Container className="px-0 md:px-0">
+        <RevealOnScroll className="flex flex-col items-center gap-6">
+          <Eyebrow tone="day" className="text-center">
+            {title}
+          </Eyebrow>
+          <ul className="mx-auto flex max-w-[820px] flex-wrap justify-center gap-2">
             {industries.map((industry) => (
-              <IndustryCard key={industry.name} {...industry} />
+              <li key={industry}>
+                <Chip variant="industry" tone="day">
+                  {industry}
+                </Chip>
+              </li>
             ))}
           </ul>
-        </RevealOnScroll>
-
-        <RevealOnScroll className="mt-16 flex justify-center">
-          <Button variant="outline" href={cta.href} className="px-10">
-            {cta.label}
-          </Button>
         </RevealOnScroll>
       </Container>
     </Section>

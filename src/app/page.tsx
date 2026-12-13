@@ -8,7 +8,7 @@ import { ClosingCta } from "@/sections/closing-cta";
 import { Faq, faqPageSchema } from "@/sections/faq";
 import { Hero } from "@/sections/hero";
 import { Industries } from "@/sections/industries";
-import { Integrations } from "@/sections/integrations";
+import { MetaLoop } from "@/sections/meta-loop";
 import { RoiCalculator } from "@/sections/roi-calculator";
 import { Story } from "@/sections/story";
 import { TrustedBy } from "@/sections/trusted-by";
@@ -22,7 +22,7 @@ export default function HomePage() {
         <TrustedBy />
         <Story />
         <Industries />
-        <Integrations />
+        <MetaLoop />
         <RoiCalculator />
         <Faq />
         <ClosingCta />
