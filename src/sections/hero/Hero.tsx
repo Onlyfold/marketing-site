@@ -28,7 +28,7 @@ export function Hero() {
     <Section
       id="hero"
       theme="night"
-      className="relative z-10 overflow-x-clip bg-ink px-5 pt-22 md:px-6 md:pt-28 lg:pt-32"
+      className="relative z-10 overflow-x-clip bg-ink px-5 pt-22 text-white md:px-6 md:pt-28 lg:pt-32"
     >
       <div
         aria-hidden="true"
@@ -42,7 +42,7 @@ export function Hero() {
               className="flex flex-wrap justify-center gap-2.5"
             >
               {badges.map((kind) => (
-                <TrustBadge key={kind} kind={kind} />
+                <TrustBadge key={kind} kind={kind} size="lg" />
               ))}
             </div>
             <h1
@@ -66,7 +66,7 @@ export function Hero() {
                 size="lg"
                 href={primaryCta.href}
                 icon={<WhatsAppIcon variant="color" className="size-[18px]" />}
-                className="px-6 text-base"
+                className="gap-2.5 px-6 text-base"
               >
                 {primaryCta.label}
               </Button>

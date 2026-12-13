@@ -6,6 +6,7 @@ import {
   useSyncExternalStore,
   type ReactNode,
 } from "react";
+import { cn } from "@/lib/cn";
 
 interface LeadJourneyProps {
   readonly label: string;
@@ -53,7 +54,7 @@ export function LeadJourney({
     return () => clearInterval(timer);
   }, [reduced, intervalMs, clocks.length]);
 
-  const clock = clocks[reduced ? clocks.length - 1 : step];
+  const activeClock = reduced ? clocks.length - 1 : step;
 
   return (
     <div
@@ -68,7 +69,21 @@ export function LeadJourney({
           className="size-2 rounded-pill bg-sage motion-safe:animate-pulse-dot"
         />
         {live}
-        <span className="ml-auto tabular-nums">{clock}</span>
+        {/* Every label shares one grid cell, so the row is always as wide as the longest and
+            never re-wraps (and shifts the page) as the clock steps. */}
+        <span className="ml-auto grid text-right tabular-nums">
+          {clocks.map((clock, index) => (
+            <span
+              key={clock}
+              className={cn(
+                "col-start-1 row-start-1",
+                index !== activeClock && "invisible",
+              )}
+            >
+              {clock}
+            </span>
+          ))}
+        </span>
       </div>
       <div className="relative mt-[22px] mb-[26px] h-1 rounded-sm bg-white/10">
         <div className="absolute top-0 left-0 h-1 w-[16.5%] rounded-sm bg-sage transition-[width] duration-[900ms] ease-[cubic-bezier(0.6,0,0.2,1)] group-data-[step=1]/journey:w-1/2 group-data-[step=2]/journey:w-[83.5%] group-data-[step=all]/journey:w-full" />
