@@ -1,10 +1,10 @@
 @theme {
-  --animate-marquee: marquee 28s linear infinite;
+  /* Two identical rows sit side by side, so half the track is exactly one row. */
+  --animate-marquee: marquee 72s linear infinite;
 
-  /* Each row travels its own width plus the 72px (4.5rem) gap to the next row. */
   @keyframes marquee {
     to {
-      transform: translateX(calc(-100% - 4.5rem));
+      transform: translateX(-50%);
     }
   }
 }

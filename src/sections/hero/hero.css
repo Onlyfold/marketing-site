@@ -1,8 +1,35 @@
-/* Night ground with a soft sage glow from the top centre. */
-@utility bg-gradient-hero {
+/* Sage radial glow behind the hero (a 1100x760 element centred on the top edge). */
+@utility bg-gradient-hero-glow {
   background-image: radial-gradient(
-    70% 60% at 50% 0%,
-    color-mix(in srgb, var(--color-sage) 10%, transparent),
-    transparent 70%
+    closest-side,
+    color-mix(in srgb, var(--color-sage) 16%, transparent),
+    transparent
   );
+}
+
+@theme {
+  --animate-rise: rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-pulse-dot: pulse-dot 1.6s ease-in-out infinite;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes pulse-dot {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-sage) 50%, transparent);
+    }
+    50% {
+      box-shadow: 0 0 0 8px
+        color-mix(in srgb, var(--color-sage) 0%, transparent);
+    }
+  }
 }

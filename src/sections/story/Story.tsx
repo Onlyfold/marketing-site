@@ -13,7 +13,7 @@ export function Story() {
     <Section
       id="story"
       theme="night"
-      className="relative overflow-x-clip bg-ink py-32 below-md:py-24 story-pin:pb-0"
+      className="relative overflow-x-clip bg-ink pb-32 below-md:pb-24 story-pin:pb-0"
     >
       <Container className="max-w-[1200px] px-5 md:px-6">
         <SectionHeading

@@ -1,11 +1,5 @@
 import { siteConfig } from "@/config/site";
-import type { ChipVariant } from "@/components/ui/Chip";
 import type { CtaContent, ImageAsset } from "@/types/content";
-
-interface CardStatus {
-  readonly variant: ChipVariant;
-  readonly label: string;
-}
 
 export const heroContent = {
   badges: ["meta", "whatsapp"],
@@ -13,84 +7,68 @@ export const heroContent = {
     highlighted: "Don't lose leads",
     rest: " you've already paid for.",
   },
-  description: siteConfig.description,
+  description:
+    "Onlyfold AI replies in seconds, qualifies in minutes, and follows up until they buy.",
   primaryCta: {
     label: "Book a free demo",
     href: siteConfig.links.demo,
   } satisfies CtaContent,
   secondaryCta: {
-    label: "See what you're losing",
-    href: siteConfig.links.roi,
+    label: "Watch one lead close →",
+    href: siteConfig.links.story,
   } satisfies CtaContent,
-  cards: [
-    { id: "inbox", tag: "CAPTURE", title: "Every lead in one place." },
-    { id: "qualified", tag: "QUALIFY", title: "Qualified on WhatsApp." },
-    { id: "followup", tag: "FOLLOW UP", title: "Never miss a follow-up." },
-  ],
+  micro: "Live in 12–24 hours · No code",
 } as const;
 
-export const leadInboxContent = {
-  leads: [
+/** The lead-journey stage under the hero: one lead, three stations, one clock. */
+export const journeyContent = {
+  label:
+    "One lead travels from an Instagram ad, to a qualifying WhatsApp chat, to a booking",
+  live: "Live: one lead, start to booked",
+  traveller: { initials: "RM", name: "Rohan" },
+  /** Advance interval in ms. */
+  intervalMs: 3200,
+  /** Clock label per station; reduced motion shows the last one. */
+  clocks: ["3 sec to first reply", "2 min to qualified", "30 min to booked"],
+  stations: [
     {
-      source: {
-        src: "/images/lead-sources/instagram.png",
-        alt: "",
-        width: 18,
-        height: 18,
-      } satisfies ImageAsset,
-      name: "Rohan M.",
-      detail: "Instagram ad · 9:02 PM",
-      status: { variant: "accent", label: "New" } satisfies CardStatus,
+      id: "capture",
+      tag: "Capture",
+      time: "Tue 9:02 PM",
+      title: "Rohan taps your ad.",
     },
     {
-      source: {
-        src: "/images/lead-sources/google.svg",
-        alt: "",
-        width: 18,
-        height: 18,
-      } satisfies ImageAsset,
-      name: "Priya S.",
-      detail: "Google Ads · 8:47 PM",
-      status: { variant: "neutral", label: "Replied" } satisfies CardStatus,
+      id: "qualify",
+      tag: "Qualify",
+      time: "Tue 9:04 PM",
+      title: "Qualified in two minutes.",
     },
     {
-      source: {
-        src: "/images/lead-sources/justdial.png",
-        alt: "",
-        width: 18,
-        height: 18,
-      } satisfies ImageAsset,
-      name: "Arjun K.",
-      detail: "JustDial · 8:31 PM",
-      status: { variant: "neutral", label: "Replied" } satisfies CardStatus,
+      id: "close",
+      tag: "Close",
+      time: "Tue 9:32 PM",
+      title: "Booked in 30 minutes.",
     },
   ],
-} as const;
-
-export const qualifiedChatContent = {
-  incoming: { text: "Goa trip for 4, kitne ka padega?", time: "9:03 PM" },
-  outgoing: {
-    text: "4 nights from ₹48,000. Which dates suit you?",
-    time: "9:03 PM",
-    ticks: "✓✓",
+  capture: {
+    source: {
+      src: "/images/lead-sources/instagram.png",
+      alt: "",
+      width: 28,
+      height: 28,
+    } satisfies ImageAsset,
+    name: "Rohan Mehta",
+    detail: "Instagram ad · Goa Winter",
+    status: "New",
+    reply: "WhatsApp reply sent in 3 seconds",
   },
-  chips: [
-    { variant: "hot", label: "Hot lead" },
-    { variant: "done", label: "Budget fits" },
-  ],
-} as const;
-
-export const followUpContent = {
-  steps: [
-    {
-      title: "WhatsApp reminder sent",
-      detail: "Wed · 10:00 AM",
-      status: { variant: "done", label: "Read" } satisfies CardStatus,
-    },
-    {
-      title: "Call Rohan",
-      detail: "Thu · 6:30 PM · Neha",
-      status: { variant: "accent", label: "Due" } satisfies CardStatus,
-    },
-  ],
+  qualify: {
+    incoming: "4 log, January end. Budget 50k",
+    outgoing: "4 nights, North Goa from ₹48,000. Block 24–28 Jan?",
+    chips: [
+      { variant: "hot", label: "Hot lead" },
+      { variant: "done", label: "Budget fits" },
+    ],
+  },
+  close: { amount: "₹48,000", detail: "Paid · Goa, 4 nights" },
 } as const;

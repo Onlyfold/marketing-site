@@ -1,4 +1,3 @@
-import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { ClientLogoMarquee } from "./ClientLogoMarquee";
 import { trustedByContent } from "./trusted-by.content";
@@ -7,17 +6,15 @@ import { trustedByContent } from "./trusted-by.content";
 export function TrustedBy() {
   return (
     <div
+      role="region"
+      aria-label="Customers"
       data-header-theme="night"
-      className="bg-ink px-5 pb-24 md:px-6 md:pb-32"
+      className="flex flex-col items-center gap-10 bg-ink px-5 py-22.5 below-md:gap-7 below-md:px-0 below-md:pt-14 below-md:pb-16"
     >
-      <Container className="max-w-[1200px] px-0 md:px-0">
-        <div className="flex flex-col items-center gap-6">
-          <Eyebrow className="text-center text-white/62">
-            {trustedByContent.label}
-          </Eyebrow>
-          <ClientLogoMarquee logos={trustedByContent.logos} />
-        </div>
-      </Container>
+      <Eyebrow className="text-center leading-[19px] below-md:text-xs">
+        {trustedByContent.label}
+      </Eyebrow>
+      <ClientLogoMarquee clients={trustedByContent.clients} />
     </div>
   );
 }

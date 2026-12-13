@@ -3,29 +3,39 @@ import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
 import { TrustBadge } from "@/components/ui/TrustBadge";
-import { FollowUpCard } from "./cards/FollowUpCard";
-import { LeadInboxCard } from "./cards/LeadInboxCard";
-import { QualifiedChatCard } from "./cards/QualifiedChatCard";
 import { HeroIntro } from "./HeroIntro";
-import { heroContent } from "./hero.content";
+import { JourneyCapture } from "./JourneyCapture";
+import { JourneyClose } from "./JourneyClose";
+import { JourneyQualify } from "./JourneyQualify";
+import { JourneyStation } from "./JourneyStation";
+import { LeadJourney } from "./LeadJourney";
+import { heroContent, journeyContent } from "./hero.content";
 
-/** Problem-first hero on the night ground: credentials, H1, CTAs and three product cards. */
+const BODIES = [JourneyCapture, JourneyQualify, JourneyClose] as const;
+
+/** Night hero: credentials, H1, CTAs and the live lead-journey stage. */
 export function Hero() {
-  const { badges, headline, description, primaryCta, secondaryCta } =
+  const { badges, headline, description, primaryCta, secondaryCta, micro } =
     heroContent;
+  const { label, live, traveller, intervalMs, clocks, stations } =
+    journeyContent;
 
   return (
     <Section
       id="hero"
       theme="night"
-      className="relative overflow-hidden bg-ink bg-gradient-hero px-5 pt-14 pb-24 md:px-6 md:pt-[72px]"
+      className="relative z-10 overflow-x-clip bg-ink px-5 pt-22 md:px-6 md:pt-28 lg:pt-32"
     >
-      <Container className="max-w-[1200px] px-0 md:px-0">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-65 left-1/2 h-[760px] w-[1100px] -translate-x-1/2 bg-gradient-hero-glow"
+      />
+      <Container className="relative max-w-[1200px] px-0 md:px-0">
         <HeroIntro>
-          <div className="mx-auto flex max-w-[880px] flex-col items-center gap-6 text-center">
+          <div className="flex flex-col items-center text-center">
             <div
               data-reveal="hero"
-              className="flex flex-wrap justify-center gap-2"
+              className="flex flex-wrap justify-center gap-2.5"
             >
               {badges.map((kind) => (
                 <TrustBadge key={kind} kind={kind} />
@@ -33,38 +43,63 @@ export function Hero() {
             </div>
             <h1
               data-reveal="hero"
-              className="max-w-[820px] text-display font-medium tracking-display text-balance text-white below-md:text-display-sm"
+              className="mt-7 max-w-[860px] text-hero font-medium tracking-display text-balance text-white below-md:mt-6 below-md:text-display-sm"
             >
               <span className="text-sage">{headline.highlighted}</span>
               {headline.rest}
             </h1>
             <p
               data-reveal="hero"
-              className="max-w-[560px] text-body-lg text-white/85"
+              className="mt-6 max-w-[600px] text-xl/[29px] text-pretty text-white/85 below-md:mt-4 below-md:text-[17px]/[25px]"
             >
               {description}
             </p>
             <div
               data-reveal="hero"
-              className="flex flex-wrap items-center justify-center gap-6"
+              className="mt-9 flex flex-wrap justify-center gap-3 below-md:mt-7 below-md:w-full below-md:flex-col"
             >
               <Button
                 size="lg"
                 href={primaryCta.href}
-                icon={<WhatsAppIcon className="size-4" />}
+                icon={<WhatsAppIcon variant="color" className="size-[18px]" />}
+                className="px-6 text-base"
               >
                 {primaryCta.label}
               </Button>
-              <Button variant="link" href={secondaryCta.href}>
+              <Button
+                size="lg"
+                variant="secondary"
+                href={secondaryCta.href}
+                className="px-6 text-base font-medium"
+              >
                 {secondaryCta.label}
               </Button>
             </div>
-          </div>
-
-          <div className="mt-16 grid grid-cols-3 gap-6 below-lg:grid-cols-2 below-md:grid-cols-1">
-            <LeadInboxCard />
-            <QualifiedChatCard />
-            <FollowUpCard />
+            <p data-reveal="hero" className="mt-4 text-sm text-white/62">
+              {micro}
+            </p>
+            <LeadJourney
+              label={label}
+              live={live}
+              traveller={traveller}
+              intervalMs={intervalMs}
+              clocks={clocks}
+            >
+              {stations.map((station, index) => {
+                const Body = BODIES[index];
+                return (
+                  <JourneyStation
+                    key={station.id}
+                    index={index as 0 | 1 | 2}
+                    tag={station.tag}
+                    time={station.time}
+                    title={station.title}
+                  >
+                    {Body && <Body />}
+                  </JourneyStation>
+                );
+              })}
+            </LeadJourney>
           </div>
         </HeroIntro>
       </Container>
