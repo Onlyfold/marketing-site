@@ -1,6 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { chatContent } from "./story.content";
-import { ALERT_LOOP, CHAT_LOOP, alertFrame, chatFrame } from "./story-loops";
+import { captureContent, chatContent } from "./story.content";
+import {
+  ALERT_LOOP,
+  CHAT_LOOP,
+  alertFrame,
+  captureFieldAnswered,
+  captureFieldDelay,
+  captureSyncDelay,
+  chatFrame,
+} from "./story-loops";
 
 const { messages } = chatContent;
 
@@ -74,5 +82,17 @@ describe("alertFrame", () => {
     expect(frames.findIndex((f) => f.calling)).toBe(7);
     expect(frames.every((f) => !(f.ringing && f.calling))).toBe(true);
     expect(frames[13]?.calling).toBe(false);
+  });
+});
+
+describe("beat 1 fill", () => {
+  it("fills the fields in order, then syncs to the CRM", () => {
+    const fields = captureContent.lead.fields.length;
+    const answered = Array.from({ length: fields }, (_, i) =>
+      captureFieldAnswered(i),
+    );
+    expect(answered).toEqual([...answered].sort((a, b) => a - b));
+    expect(captureFieldDelay(0)).toBeCloseTo(0.6);
+    expect(captureSyncDelay(fields)).toBeCloseTo(answered.at(-1)! + 0.4);
   });
 });

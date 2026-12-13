@@ -2,14 +2,14 @@ import { createContext } from "react";
 import type { StoryStep } from "./story.types";
 
 export interface StoryPlay {
-  /** The stage is pinned (wide screen, motion allowed): the visuals animate. */
+  /** Motion is allowed (and scripts run): the visuals animate rather than rest finished. */
   readonly animated: boolean;
-  /** The beat on screen whose visual should be playing, or none while offscreen. */
-  readonly play: StoryStep | null;
+  /** Beats whose visual is on screen and playing: pinned, the beat on stage; stacked, those in view. */
+  readonly playing: readonly StoryStep[];
 }
 
-/** Provided by StoryScroller; the default is the stacked, finished story. */
+/** Provided by StoryScroller; the default (server, no JS) is the finished story. */
 export const StoryPlayContext = createContext<StoryPlay>({
   animated: false,
-  play: null,
+  playing: [],
 });

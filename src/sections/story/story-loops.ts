@@ -10,6 +10,29 @@ export const CHAT_LOOP = { ticks: 11, intervalMs: 800 } as const;
 /** Beat 3: one tick every 650ms; drop in, buzz, ring, call, clear, restart. */
 export const ALERT_LOOP = { ticks: 14, intervalMs: 650 } as const;
 
+/** Beat 1's fill (seconds, CSS delays): fields start asking 0.4s apart, each 2.2s swap. */
+const FIELD_FIRST_S = 0.6;
+const FIELD_STAGGER_S = 0.4;
+const FIELD_SWAP_S = 2.2;
+/** Share of the swap by which the answer is fully in (`story-answer` keyframes: 60%). */
+const ANSWERED_SHARE = 0.6;
+const SYNC_AFTER_S = 0.4;
+
+/** When field `index` starts its "Asking…" → answer swap. */
+export function captureFieldDelay(index: number): number {
+  return FIELD_FIRST_S + index * FIELD_STAGGER_S;
+}
+
+/** When field `index`'s answer is fully shown. */
+export function captureFieldAnswered(index: number): number {
+  return captureFieldDelay(index) + FIELD_SWAP_S * ANSWERED_SHARE;
+}
+
+/** "Synced to CRM" rises 0.4s after the last of `fields` answers lands. */
+export function captureSyncDelay(fields: number): number {
+  return captureFieldAnswered(fields - 1) + SYNC_AFTER_S;
+}
+
 /** First tick at which the "Hot lead" and "Qualified" chips show. */
 const CHIPS_FROM = 7;
 

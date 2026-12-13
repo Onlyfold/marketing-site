@@ -25,7 +25,7 @@ export function FollowUpTimeline() {
         {steps.map((step, index) => (
           <li
             key={step.title}
-            className="flex gap-3 border-t border-forest/12 py-2.5 story-pin:group-data-[play=4]/story:animate-story-in"
+            className="flex gap-3 border-t border-forest/12 py-2.5 group-data-[playing]/beat:animate-story-in"
             style={stepDelay(index)}
           >
             <span className="grid size-[22px] flex-none place-items-center rounded-pill bg-green-deep text-white">
@@ -43,7 +43,7 @@ export function FollowUpTimeline() {
       </ol>
 
       <div
-        className="mt-3 flex items-center gap-3 rounded-card bg-forest px-[18px] py-4 text-white story-pin:group-data-[play=4]/story:animate-story-in"
+        className="mt-3 flex items-center gap-3 rounded-card bg-forest px-[18px] py-4 text-white group-data-[playing]/beat:animate-story-in"
         style={{ animationDelay: "2.2s" }}
       >
         <span className="grid size-9 flex-none place-items-center rounded-pill bg-sage text-ink">

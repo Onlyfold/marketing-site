@@ -92,7 +92,8 @@ const TONE: Record<
 
 /**
  * One beat: progress dots, number and time, h3, body, outcome pill, and its visual. Stacked
- * it is a full-width band on its own ground; pinned it is one layer of the stage.
+ * it is a full-width band on its own ground; pinned it is one layer of the stage. While its
+ * visual plays, StoryScroller marks it `data-playing` (the `group/beat` CSS sequences key on it).
  */
 export function StoryBeat({ beat, heading, visual }: StoryBeatProps) {
   const { step } = beat;
@@ -102,7 +103,7 @@ export function StoryBeat({ beat, heading, visual }: StoryBeatProps) {
     <div
       data-story-beat={step}
       className={cn(
-        "relative overflow-hidden px-5 pt-14 pb-16 lg:px-16 lg:py-24 story-pin:contents",
+        "group/beat relative overflow-hidden px-5 pt-14 pb-16 lg:px-16 lg:py-24 story-pin:contents",
         GROUND[step],
         tone.text,
       )}

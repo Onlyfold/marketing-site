@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { CheckIcon } from "@/components/icons/CheckIcon";
 import { Chip } from "@/components/ui/Chip";
+import { captureFieldDelay, captureSyncDelay } from "../story-loops";
 import { captureContent } from "../story.content";
 import type { LeadSource } from "../story.types";
 
@@ -15,6 +16,8 @@ const firstCentre =
   (ROW_WIDTH - (sources.length * TILE + (sources.length - 1) * GAP)) / 2 +
   TILE / 2;
 const middle = ROW_WIDTH / 2;
+
+const SYNC_DELAY = captureSyncDelay(lead.fields.length);
 
 /** One dashed path per source, from under its tile to the record's top centre. */
 const paths = sources.map((source, index) => {
@@ -60,7 +63,7 @@ function SourceMark({ source }: { readonly source: LeadSource }) {
 
 /**
  * Beat 1: six lead sources converge on Rohan's record, which fills itself in and syncs.
- * Finished by default; while beat 1 plays (`data-play=1`), dots run down the paths and
+ * Finished by default; while beat 1 plays (`data-playing` on its beat), dots run down the paths and
  * each field swaps "Asking…" for its answer in turn.
  */
 export function SourcesToInbox() {
@@ -99,7 +102,7 @@ export function SourcesToInbox() {
           {paths.map((path, index) => (
             <span
               key={path.key}
-              className="absolute top-0 left-0 size-2.5 rounded-pill bg-sage opacity-0 [offset-rotate:0deg] story-pin:group-data-[play=1]/story:animate-story-travel"
+              className="absolute top-0 left-0 size-2.5 rounded-pill bg-sage opacity-0 [offset-rotate:0deg] group-data-[playing]/beat:animate-story-travel"
               style={{
                 offsetPath: `path("${path.d}")`,
                 animationDelay: `${index * 0.4}s`,
@@ -109,7 +112,7 @@ export function SourcesToInbox() {
         </div>
       </div>
 
-      <div className="w-[380px] max-w-full rounded-card-lg bg-white p-[22px] text-forest shadow-story-card below-md:w-full story-pin:group-data-[play=1]/story:animate-story-in">
+      <div className="w-[380px] max-w-full rounded-card-lg bg-white p-[22px] text-forest shadow-story-card group-data-[playing]/beat:animate-story-in below-md:w-full">
         <div className="flex items-center gap-3">
           <span className="grid size-11 flex-none place-items-center rounded-pill bg-forest font-semibold text-sage">
             {lead.initials}
@@ -122,7 +125,7 @@ export function SourcesToInbox() {
         </div>
         <dl className="mt-4 grid grid-cols-2 gap-2">
           {lead.fields.map((field, index) => {
-            const delay = { animationDelay: `${0.6 + index * 0.4}s` };
+            const delay = { animationDelay: `${captureFieldDelay(index)}s` };
             return (
               <div
                 key={field.label}
@@ -131,13 +134,13 @@ export function SourcesToInbox() {
                 <dt className="text-xs text-forest/68">{field.label}</dt>
                 <dd className="relative h-[22px] text-[15px] font-semibold">
                   <span
-                    className="absolute font-medium text-forest/45 opacity-0 story-pin:group-data-[play=1]/story:animate-story-ask"
+                    className="absolute font-medium text-forest/45 opacity-0 group-data-[playing]/beat:animate-story-ask"
                     style={delay}
                   >
                     {lead.pending}
                   </span>
                   <span
-                    className="absolute story-pin:group-data-[play=1]/story:animate-story-answer"
+                    className="absolute group-data-[playing]/beat:animate-story-answer"
                     style={delay}
                   >
                     {field.value}
@@ -148,8 +151,8 @@ export function SourcesToInbox() {
           })}
         </dl>
         <div
-          className="mt-3.5 flex items-center gap-2 rounded-lg bg-mint px-3 py-2.5 text-sm font-semibold text-mint-ink story-pin:group-data-[play=1]/story:animate-story-in"
-          style={{ animationDelay: "2.2s" }}
+          className="mt-3.5 flex items-center gap-2 rounded-lg bg-mint px-3 py-2.5 text-sm font-semibold text-mint-ink group-data-[playing]/beat:animate-story-in"
+          style={{ animationDelay: `${SYNC_DELAY}s` }}
         >
           <CheckIcon className="size-4 flex-none" />
           {lead.sync.label}

@@ -8,15 +8,15 @@ interface Loop {
 }
 
 /**
- * The tick of beat `step`'s loop: `null` (finished state) unless the story is pinned; from
- * 0 each time the beat comes on screen, frozen while it is off.
+ * The tick of beat `step`'s loop: `null` (finished state) unless motion is allowed; from 0
+ * each time the beat comes on screen, frozen while it is off.
  */
 export function useStoryLoop(
   step: StoryStep,
   { ticks, intervalMs }: Loop,
 ): number | null {
-  const { animated, play } = useContext(StoryPlayContext);
-  const running = animated && play === step;
+  const { animated, playing } = useContext(StoryPlayContext);
+  const running = animated && playing.includes(step);
   const [tick, setTick] = useState(0);
   const [wasRunning, setWasRunning] = useState(running);
 

@@ -1,7 +1,14 @@
 "use client";
 
-import { useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type ReactNode,
+} from "react";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/animations/gsap";
+import { MOTION_OK } from "@/lib/animations/reveal-presets";
 import { isUnderHeaderLine, setHeaderTheme } from "@/layout/site-header";
 import type { ThemeName } from "@/types/links";
 import { StoryPlayContext } from "./story-play-context";
@@ -23,13 +30,27 @@ const VISUAL_HEIGHT = 600;
 const HEADER_ROOM = 160;
 
 function subscribe(onChange: () => void) {
-  const query = window.matchMedia(PIN_QUERY);
+  const query = window.matchMedia(MOTION_OK);
   query.addEventListener("change", onChange);
   return () => query.removeEventListener("change", onChange);
 }
 
-const getPinned = () => window.matchMedia(PIN_QUERY).matches;
-const getServerPinned = () => false;
+const getMotionOk = () => window.matchMedia(MOTION_OK).matches;
+const getServerMotionOk = () => false;
+
+const NONE: readonly StoryStep[] = [];
+/** One array per beat, so the pinned stage re-renders only when the playing beat changes. */
+const SOLO: Record<StoryStep, readonly StoryStep[]> = {
+  1: [1],
+  2: [2],
+  3: [3],
+  4: [4],
+};
+
+const stepOf = (element: Element): StoryStep =>
+  Number(
+    element.closest<HTMLElement>("[data-story-beat]")?.dataset.storyBeat,
+  ) as StoryStep;
 
 /** Beat on screen at `progress` through the pinned distance: an equal share each. */
 function beatAt(progress: number): StoryStep {
@@ -38,13 +59,15 @@ function beatAt(progress: number): StoryStep {
 
 /**
  * The story's stage. On wide screens with motion allowed it is a full-height stage that GSAP
- * pins (not CSS sticky: `overflow-x: hidden` on `body` would make it the sticky container) for
- * `SCROLL_PER_BEAT` viewports per beat: scrolling steps it through the beats (`data-beat`), the ground
- * steps with them (`data-ground`, 0 = ink until the stage locks), and the copy and visuals
- * cross-fade in CSS. Elsewhere it is a plain wrapper and the beats stack.
+ * pins (not CSS sticky: `overflow-x: hidden` on `body` would make it the sticky container)
+ * for `SCROLL_PER_BEAT` viewports per beat: scrolling steps it through the beats
+ * (`data-beat`), the ground steps with them (`data-ground`, 0 = ink until the stage locks),
+ * and the copy and visuals cross-fade in CSS. Elsewhere it is a plain wrapper and the beats
+ * stack, each on its own ground.
  *
- * It also provides which beat's visual may play (`data-play` and StoryPlayContext): only
- * the beat on screen, only while the section is in view, only when pinned.
+ * It also decides which visuals play (StoryPlayContext, and `data-playing` on the beat for
+ * the CSS sequences), only with motion allowed: pinned, the beat on stage while the section
+ * is in view; stacked, every beat whose visual is in view. Otherwise they rest finished.
  *
  * The header reads the story as day on beat 4: the section's `data-header-theme` is
  * rewritten as the ground (pinned) or the stacked beat 4 (elsewhere) crosses the header
@@ -52,10 +75,14 @@ function beatAt(progress: number): StoryStep {
  */
 export function StoryScroller({ children }: { readonly children: ReactNode }) {
   const stage = useRef<HTMLDivElement>(null);
-  const animated = useSyncExternalStore(subscribe, getPinned, getServerPinned);
+  const animated = useSyncExternalStore(
+    subscribe,
+    getMotionOk,
+    getServerMotionOk,
+  );
   const [beat, setBeat] = useState<StoryStep>(1);
   const [ground, setGround] = useState<StoryStep | 0>(0);
-  const [live, setLive] = useState(false);
+  const [playing, setPlaying] = useState<readonly StoryStep[]>(NONE);
 
   useGSAP(
     () => {
@@ -69,14 +96,17 @@ export function StoryScroller({ children }: { readonly children: ReactNode }) {
         if (isUnderHeaderLine(section)) setHeaderTheme(theme);
       };
 
-      const media = gsap.matchMedia();
+      const pinned = () => {
+        let current: StoryStep = 1;
+        let live = false;
+        const play = () => setPlaying(live ? SOLO[current] : NONE);
 
-      media.add(PIN_QUERY, () => {
         const step = (progress: number) => {
-          const next = beatAt(progress);
-          const nextGround = progress > 0 ? next : 0;
-          setBeat(next);
+          current = beatAt(progress);
+          const nextGround = progress > 0 ? current : 0;
+          setBeat(current);
           setGround(nextGround);
+          play();
           applyTheme(nextGround === BEATS ? "day" : "night");
         };
 
@@ -111,12 +141,15 @@ export function StoryScroller({ children }: { readonly children: ReactNode }) {
           trigger: section,
           start: "top 70%",
           end: "bottom 30%",
-          onToggle: (self) => setLive(self.isActive),
+          onToggle: (self) => {
+            live = self.isActive;
+            play();
+          },
         });
 
         fit();
+        live = view.isActive;
         step(steps.progress);
-        setLive(view.isActive);
         ScrollTrigger.addEventListener("refresh", fit);
 
         return () => {
@@ -124,18 +157,17 @@ export function StoryScroller({ children }: { readonly children: ReactNode }) {
           element.style.removeProperty("--story-fit");
           setBeat(1);
           setGround(0);
-          setLive(false);
+          setPlaying(NONE);
           applyTheme("night");
         };
-      });
+      };
 
-      media.add(`not all and ${PIN_QUERY}`, () => {
+      const stacked = (motion: boolean) => {
         const day = section.querySelector<HTMLElement>(
           `[data-story-beat="${BEATS}"]`,
         );
-        if (!day) return;
-
-        const sync = () => applyTheme(isUnderHeaderLine(day) ? "day" : "night");
+        const sync = () =>
+          applyTheme(day && isUnderHeaderLine(day) ? "day" : "night");
 
         ScrollTrigger.create({
           trigger: section,
@@ -146,20 +178,61 @@ export function StoryScroller({ children }: { readonly children: ReactNode }) {
           onRefresh: sync,
         });
 
-        return () => applyTheme("night");
-      });
+        // Each visual plays while any of it is on screen, so it is never seen frozen.
+        let observer: IntersectionObserver | undefined;
+        if (motion) {
+          const inView = new Set<StoryStep>();
+          observer = new IntersectionObserver((entries) => {
+            for (const entry of entries) {
+              const visualStep = stepOf(entry.target);
+              if (entry.isIntersecting) inView.add(visualStep);
+              else inView.delete(visualStep);
+            }
+            setPlaying([...inView].sort());
+          });
+          for (const visual of section.querySelectorAll(
+            "[data-story-visual]",
+          )) {
+            observer.observe(visual);
+          }
+        }
+
+        return () => {
+          observer?.disconnect();
+          setPlaying(NONE);
+          applyTheme("night");
+        };
+      };
+
+      gsap
+        .matchMedia()
+        .add({ pin: PIN_QUERY, motion: MOTION_OK }, (context) => {
+          const { pin, motion } = context.conditions ?? {};
+          return pin ? pinned() : stacked(Boolean(motion));
+        });
     },
     { scope: stage },
   );
 
-  const play = animated && live ? beat : null;
+  // Mark the playing beats for their CSS sequences (beat 1's fill, beat 4's ticks).
+  useEffect(() => {
+    const element = stage.current;
+    if (!element) return;
+    for (const beatElement of element.querySelectorAll<HTMLElement>(
+      "[data-story-beat]",
+    )) {
+      beatElement.toggleAttribute(
+        "data-playing",
+        animated && playing.includes(stepOf(beatElement)),
+      );
+    }
+  }, [animated, playing]);
 
   return (
     <div
       ref={stage}
       data-beat={beat}
       data-ground={ground}
-      data-play={play ?? undefined}
       className="group/story relative story-pin:flex story-pin:h-svh story-pin:items-center story-pin:overflow-hidden story-pin:bg-ink story-pin:transition-colors story-pin:duration-450 story-pin:data-[ground=1]:bg-story-1 story-pin:data-[ground=2]:bg-story-2 story-pin:data-[ground=3]:bg-story-3 story-pin:data-[ground=4]:bg-story-4"
     >
       {/* Pinned only: one glow that drifts and turns green with the ground. */}
@@ -167,7 +240,9 @@ export function StoryScroller({ children }: { readonly children: ReactNode }) {
         aria-hidden="true"
         className="pointer-events-none absolute top-1/2 left-[calc(50%-280px)] hidden size-[560px] -translate-y-1/2 rounded-pill bg-sage opacity-16 blur-[75px] transition-[left,background-color] duration-500 group-data-[ground=1]/story:left-[calc(50%-170px)] group-data-[ground=2]/story:left-[calc(50%-152px)] group-data-[ground=3]/story:left-[calc(50%-232px)] group-data-[ground=4]/story:left-[calc(50%-200px)] group-data-[ground=4]/story:bg-green story-pin:block"
       />
-      <StoryPlayContext value={{ animated, play }}>{children}</StoryPlayContext>
+      <StoryPlayContext value={{ animated, playing }}>
+        {children}
+      </StoryPlayContext>
     </div>
   );
 }
