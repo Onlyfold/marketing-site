@@ -6,7 +6,6 @@ import { useEffect, useRef } from "react";
 import { ArrowRightIcon } from "@/components/icons/ArrowRightIcon";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { Button } from "@/components/ui/Button";
-import { TrustBadge } from "@/components/ui/TrustBadge";
 import { cn } from "@/lib/cn";
 import { headerLabels } from "./site-header.content";
 import type { NavAction, NavItem } from "./site-header.types";
@@ -20,7 +19,7 @@ interface MobileNavProps {
 }
 
 const LINK_CLASS =
-  "flex h-16 items-center justify-between border-b border-white/10 text-[28px] font-medium tracking-[-0.6px] text-white transition-colors duration-200 ease-base hover:text-sage focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage";
+  "flex h-14 items-center justify-between border-b border-white/10 text-xl font-medium tracking-[-0.2px] text-white transition-colors duration-200 ease-base hover:text-sage focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage";
 
 /**
  * Full-screen night menu below `lg`. The header bar (logo and close button) stays above it.
@@ -68,16 +67,12 @@ export function MobileNav({
             onClick={onNavigate}
           >
             {item.label}
-            <ArrowRightIcon className="size-[18px] text-sage" />
+            <ArrowRightIcon className="size-4 text-sage" />
           </Link>
         ))}
       </nav>
 
-      <div className="mt-auto flex flex-col gap-3 pt-8">
-        <div className="flex flex-wrap gap-2">
-          <TrustBadge kind="meta" size="xs" />
-          <TrustBadge kind="whatsapp" size="xs" />
-        </div>
+      <div className="mt-auto flex flex-col pt-8">
         <Button
           href={action.href}
           size="lg"

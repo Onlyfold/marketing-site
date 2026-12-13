@@ -6,9 +6,9 @@ import { trustBadgeLabels, type TrustBadgeKind } from "./trust-badges.content";
 
 /**
  * Where the badge sits; each matches its v2 board.
- * `lg` hero (Main) · `md` Meta section (Meta) · `sm` footer (Closing) · `xs` mobile menu (MobileNav).
+ * `lg` hero (Main) · `md` Meta section (Meta) · `sm` footer (Closing).
  */
-export type TrustBadgeSize = "lg" | "md" | "sm" | "xs";
+export type TrustBadgeSize = "lg" | "md" | "sm";
 
 interface TrustBadgeProps {
   readonly kind: TrustBadgeKind;
@@ -49,12 +49,6 @@ const SIZES: Record<
     withMark: "pr-3.5 pl-2.5",
     meta: "h-[11px] w-[18px]",
     whatsapp: "size-3.5",
-  },
-  xs: {
-    badge: "h-8 gap-1.5 text-[12.5px]",
-    withMark: "pr-3 pl-2.5",
-    meta: "h-[11px] w-[18px]",
-    whatsapp: "size-[13px]",
   },
 };
 
