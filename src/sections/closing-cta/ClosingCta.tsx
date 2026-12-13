@@ -13,7 +13,7 @@ export function ClosingCta() {
     <Section
       id="closing-cta"
       theme="night"
-      className="bg-ink bg-[radial-gradient(60%_80%_at_50%_100%,color-mix(in_srgb,var(--color-sage)_14%,transparent),transparent_70%)] px-5 py-24 md:px-6 md:py-32"
+      className="bg-ink bg-gradient-closing-cta px-5 py-24 md:px-6 md:py-32"
     >
       <Container className="px-0 md:px-0">
         <RevealOnScroll className="flex flex-col items-center gap-6 text-center">

@@ -11,6 +11,7 @@
 
 /* Section-owned styles (keyframes and utilities Tailwind cannot express inline) */
 @import "../sections/hero/hero.css";
+@import "../sections/closing-cta/closing-cta.css";
 @import "../sections/trusted-by/trusted-by.css";
 @import "../sections/story/story.css";
 @import "../sections/meta-loop/meta-loop.css";
