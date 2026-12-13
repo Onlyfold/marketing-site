@@ -66,7 +66,7 @@ export const journeyContent = {
     incoming: "4 log, January end. Budget 50k",
     outgoing: "4 nights, North Goa from ₹48,000. Block 24–28 Jan?",
     chips: [
-      { variant: "hot", label: "Hot lead" },
+      { variant: "amber", label: "Hot lead" },
       { variant: "done", label: "Budget fits" },
     ],
   },

@@ -2,7 +2,8 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import type { ThemeName } from "@/types/links";
 
-export type ChipVariant = "accent" | "hot" | "done" | "neutral" | "industry";
+export type ChipVariant =
+  "accent" | "hot" | "amber" | "done" | "neutral" | "industry";
 
 interface ChipProps {
   readonly variant: ChipVariant;
@@ -19,6 +20,11 @@ const VARIANTS: Record<ChipVariant, Record<ThemeName, string>> = {
   hot: {
     night: "bg-hot-soft text-hot",
     day: "bg-hot-soft text-hot",
+  },
+  /** "Hot lead" on a dark panel (the hero journey). */
+  amber: {
+    night: "bg-amber/14 text-amber",
+    day: "bg-amber/14 text-amber",
   },
   done: {
     night: "bg-mint text-mint-ink",

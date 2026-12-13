@@ -5,9 +5,8 @@ import { trustedByContent } from "./trusted-by.content";
 /** Logo strip that continues the hero's night ground (not a landmark section, so no anchor). */
 export function TrustedBy() {
   return (
-    <div
-      role="region"
-      aria-label="Customers"
+    <section
+      aria-label={trustedByContent.regionLabel}
       data-header-theme="night"
       className="flex flex-col items-center gap-10 bg-ink px-5 py-22.5 below-md:gap-7 below-md:px-0 below-md:pt-14 below-md:pb-16"
     >
@@ -15,6 +14,6 @@ export function TrustedBy() {
         {trustedByContent.label}
       </Eyebrow>
       <ClientLogoMarquee clients={trustedByContent.clients} />
-    </div>
+    </section>
   );
 }

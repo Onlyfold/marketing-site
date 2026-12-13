@@ -11,6 +11,11 @@ describe("hero content", () => {
   it("has one station and one clock label per step", () => {
     expect(journeyContent.stations).toHaveLength(3);
     expect(journeyContent.clocks).toHaveLength(journeyContent.stations.length);
+    expect(journeyContent.stations.map((s) => s.id)).toEqual([
+      "capture",
+      "qualify",
+      "close",
+    ]);
     expect(journeyContent.clocks.at(-1)).toBe("30 min to booked");
   });
 });

@@ -8,6 +8,7 @@ const DAY: Record<ChipVariant, string> = {
   neutral:
     "in-data-[story-tone=day]:bg-paper in-data-[story-tone=day]:text-forest/68",
   hot: "",
+  amber: "",
   done: "",
   industry: "",
 };

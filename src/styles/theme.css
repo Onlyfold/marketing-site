@@ -67,7 +67,6 @@
     0 2px 6px rgb(20 36 31 / 0.06), 0 28px 64px -8px rgb(20 36 31 / 0.14);
   --shadow-float:
     0 4px 12px rgb(20 36 31 / 0.08), 0 44px 100px -12px rgb(20 36 31 / 0.24);
-  --shadow-dark: 0 4px 24px rgb(0 0 0 / 0.4);
   --shadow-stage: 0 40px 80px rgb(0 0 0 / 0.35);
   --shadow-traveller: 0 6px 20px rgb(0 0 0 / 0.35);
   --shadow-bubble: 0 1px 0.5px rgb(11 20 26 / 0.13);
@@ -87,8 +86,6 @@
   --text-7xl--line-height: normal;
 
   /* Forest/sage type scale (size / line-height) */
-  --text-display: 60px;
-  --text-display--line-height: 64px;
   --text-hero: 64px;
   --text-hero--line-height: 68px;
   --text-display-sm: 40px;

@@ -11,8 +11,10 @@ export function JourneyCapture() {
     <>
       <div className="flex items-center gap-2.5 rounded-lg bg-forest-sunken p-3 motion-safe:animate-rise">
         <Image
-          {...capture.source}
-          alt={capture.source.alt}
+          src={capture.source.src}
+          alt=""
+          width={capture.source.width}
+          height={capture.source.height}
           sizes="28px"
           className="size-7 rounded-md bg-white p-1"
         />

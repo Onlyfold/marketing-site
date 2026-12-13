@@ -11,7 +11,11 @@ import { JourneyStation } from "./JourneyStation";
 import { LeadJourney } from "./LeadJourney";
 import { heroContent, journeyContent } from "./hero.content";
 
-const BODIES = [JourneyCapture, JourneyQualify, JourneyClose] as const;
+const BODIES = {
+  capture: JourneyCapture,
+  qualify: JourneyQualify,
+  close: JourneyClose,
+} as const;
 
 /** Night hero: credentials, H1, CTAs and the live lead-journey stage. */
 export function Hero() {
@@ -86,7 +90,7 @@ export function Hero() {
               clocks={clocks}
             >
               {stations.map((station, index) => {
-                const Body = BODIES[index];
+                const Body = BODIES[station.id];
                 return (
                   <JourneyStation
                     key={station.id}
@@ -95,7 +99,7 @@ export function Hero() {
                     time={station.time}
                     title={station.title}
                   >
-                    {Body && <Body />}
+                    <Body />
                   </JourneyStation>
                 );
               })}

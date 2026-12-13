@@ -40,6 +40,7 @@ const clients: readonly ClientWordmark[] = [
 ];
 
 export const trustedByContent = {
+  regionLabel: "Customers",
   label: "Trusted by brands who sell on WhatsApp",
   clients,
 } as const;
