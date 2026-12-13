@@ -1,3 +1,4 @@
+import type { Ref } from "react";
 import { cn } from "@/lib/cn";
 import { GLASS_SURFACE_CLASS } from "./nav-link-styles";
 import { headerLabels } from "./site-header.content";
@@ -6,6 +7,7 @@ interface MenuToggleButtonProps {
   readonly isOpen: boolean;
   readonly controls: string;
   readonly onClick: () => void;
+  readonly buttonRef?: Ref<HTMLButtonElement>;
 }
 
 /** 40px glass button that swaps its two bars for a cross. Hidden from `lg`. */
@@ -13,9 +15,11 @@ export function MenuToggleButton({
   isOpen,
   controls,
   onClick,
+  buttonRef,
 }: MenuToggleButtonProps) {
   return (
     <button
+      ref={buttonRef}
       type="button"
       className={cn(
         "grid size-10 cursor-pointer place-items-center rounded-pill text-white transition-colors duration-200 ease-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage lg:hidden header-day:text-forest header-day:focus-visible:outline-green-deep",

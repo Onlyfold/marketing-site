@@ -49,6 +49,7 @@ export function MobileNav({
       initial={{ opacity: 0, y: hiddenY }}
       animate={{ opacity: isOpen ? 1 : 0, y: isOpen ? 0 : hiddenY }}
       transition={{ duration: 0.24, ease: "easeOut" }}
+      data-lenis-prevent
       inert={!isOpen}
       aria-hidden={!isOpen}
     >

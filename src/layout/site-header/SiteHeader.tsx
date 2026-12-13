@@ -1,5 +1,6 @@
 "use client";
 
+import { useLenis } from "lenis/react";
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { Button } from "@/components/ui/Button";
@@ -22,7 +23,8 @@ const DESKTOP_QUERY = "(min-width: 64rem)";
 export function SiteHeader() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const menuId = useId();
-  const headerRef = useRef<HTMLElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const lenis = useLenis();
 
   // The open menu is always night, so the header must be too, whatever is scrolled under it.
   useEffect(() => {
@@ -32,6 +34,20 @@ export function SiteHeader() {
     lockHeaderTheme("night");
     return unlockHeaderTheme;
   }, [isMenuOpen]);
+
+  // Freeze the page under the open menu: Lenis stops handling input and the root stops scrolling.
+  useEffect(() => {
+    if (!isMenuOpen) {
+      return;
+    }
+    lenis?.stop();
+    const root = document.documentElement;
+    root.style.overflow = "hidden";
+    return () => {
+      root.style.overflow = "";
+      lenis?.start();
+    };
+  }, [isMenuOpen, lenis]);
 
   // The menu only exists below `lg`; close it when the viewport grows past that.
   useEffect(() => {
@@ -50,15 +66,12 @@ export function SiteHeader() {
   const handleKeyDown = (event: KeyboardEvent<HTMLElement>) => {
     if (event.key === "Escape" && isMenuOpen) {
       closeMenu();
-      headerRef.current
-        ?.querySelector<HTMLButtonElement>("[aria-controls]")
-        ?.focus();
+      toggleRef.current?.focus();
     }
   };
 
   return (
     <header
-      ref={headerRef}
       onKeyDown={handleKeyDown}
       className="fixed inset-x-0 top-0 z-50 grid grid-cols-[1fr_auto] items-center gap-4 px-4 py-3 lg:grid-cols-[1fr_auto_1fr] lg:px-6 lg:py-4"
     >
@@ -90,6 +103,7 @@ export function SiteHeader() {
         </Button>
         <MenuToggleButton
           isOpen={isMenuOpen}
+          buttonRef={toggleRef}
           controls={menuId}
           onClick={() => setIsMenuOpen((open) => !open)}
         />
