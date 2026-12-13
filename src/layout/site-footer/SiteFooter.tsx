@@ -13,9 +13,9 @@ export function SiteFooter() {
   return (
     <footer
       data-header-theme="night"
-      className="bg-ink pt-16 pb-8 text-white/62"
+      className="bg-ink px-5 pt-16 pb-8 text-white/62 md:px-6"
     >
-      <Container>
+      <Container className="max-w-[1200px] px-0 md:px-0">
         <div className="grid gap-8 md:grid-cols-[2fr_repeat(3,1fr)]">
           <div className="grid max-w-[300px] content-start gap-4">
             <Logo tone="night" />
