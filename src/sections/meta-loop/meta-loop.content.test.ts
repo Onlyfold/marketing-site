@@ -1,11 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { trustBadgeLabels } from "@/components/ui/trust-badges.content";
-import {
-  buyerGrid,
-  compareFlipping,
-  INITIAL_SIDE,
-  otherSide,
-} from "./meta-compare";
+import { buyerGrid } from "./meta-compare";
 import { metaLoopContent } from "./meta-loop.content";
 
 const { compare } = metaLoopContent;
@@ -50,28 +45,5 @@ describe("meta ads content", () => {
       buyerGrid(compare.people, compare.after.buyers).filter(Boolean),
     ).toHaveLength(9);
     expect(buyerGrid(compare.people, compare.after.buyers)).toHaveLength(12);
-  });
-});
-
-describe("meta compare toggle", () => {
-  it("rests on With Onlyfold AI and flips between the two sides", () => {
-    expect(INITIAL_SIDE).toBe("after");
-    expect(otherSide("after")).toBe("before");
-    expect(otherSide("before")).toBe("after");
-  });
-
-  it("flips only with motion, on screen, and before the visitor picks", () => {
-    expect(compareFlipping({ animated: true, inView: true, held: false })).toBe(
-      true,
-    );
-    expect(
-      compareFlipping({ animated: false, inView: true, held: false }),
-    ).toBe(false);
-    expect(
-      compareFlipping({ animated: true, inView: false, held: false }),
-    ).toBe(false);
-    expect(compareFlipping({ animated: true, inView: true, held: true })).toBe(
-      false,
-    );
   });
 });

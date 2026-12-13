@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useHoverFocusPause } from "@/lib/animations/use-hover-focus-pause";
 import { useInView } from "@/lib/animations/use-in-view";
 import { useMotionOk } from "@/lib/animations/use-motion-ok";
 import { cn } from "@/lib/cn";
@@ -10,6 +11,7 @@ import {
   compareFlipping,
   INITIAL_SIDE,
   otherSide,
+  START_SIDE,
   type CompareSide,
 } from "./meta-compare";
 import type { metaLoopContent } from "./meta-loop.content";
@@ -29,8 +31,9 @@ const PERSON_PATH =
   "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c1-4 4-6 8-6s7 2 8 6";
 
 /**
- * Before/after panel: a two-button toggle, what Meta hears and who it finds next. It flips every
- * 4s while on screen until the visitor picks a side; with reduced motion it rests on "after".
+ * Before/after panel: a two-button toggle, what Meta hears and who it finds next. The first time
+ * it is on screen it starts on "before", then flips every 4s (paused under focus or a mouse on
+ * the toggle) until the visitor picks a side; with reduced motion it rests on "after".
  */
 export function MetaCompare({ compare }: MetaCompareProps) {
   const ref = useRef<HTMLDivElement>(null);
@@ -38,7 +41,16 @@ export function MetaCompare({ compare }: MetaCompareProps) {
   const inView = useInView(ref);
   const [side, setSide] = useState<CompareSide>(INITIAL_SIDE);
   const [held, setHeld] = useState(false);
-  const flipping = compareFlipping({ animated, inView, held });
+  const [started, setStarted] = useState(false);
+  const { paused, handlers } = useHoverFocusPause();
+
+  // First time on screen with motion: start from "before" so the first flip is before → after.
+  if (animated && inView && !started) {
+    setStarted(true);
+    if (!held) setSide(START_SIDE);
+  }
+
+  const flipping = compareFlipping({ animated, inView, paused, held });
 
   useEffect(() => {
     if (!flipping) return;
@@ -64,6 +76,7 @@ export function MetaCompare({ compare }: MetaCompareProps) {
       <div
         role="group"
         aria-label={compare.label}
+        {...handlers}
         className="inline-flex rounded-pill bg-white p-1 ring-1 ring-forest/12 ring-inset below-md:grid below-md:grid-cols-2"
       >
         {SIDES.map((option) => {

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useHoverFocusPause } from "@/lib/animations/use-hover-focus-pause";
 import { useInView } from "@/lib/animations/use-in-view";
 import { useMotionOk } from "@/lib/animations/use-motion-ok";
 import { chatTranscript } from "./chat-transcript";
@@ -19,9 +20,11 @@ import {
   tourPick,
   tourProgress,
   tourRunning,
+  tourStart,
   tourTick,
 } from "./industry-tour";
 import { NotListed } from "./NotListed";
+import { useRowSwipe } from "./use-row-swipe";
 
 interface IndustryTourProps {
   readonly industries: readonly Industry[];
@@ -32,8 +35,9 @@ interface IndustryTourProps {
 
 /**
  * Industry cards and the chat they drive. While the section is on screen and motion is allowed,
- * the cards tour themselves, one industry every ~6s; picking a card stops the tour on it. With
- * reduced motion, and on first render, the selected industry shows its whole chat.
+ * the cards tour themselves, one industry every ~6s, starting from an empty chat; focus or a
+ * mouse on the cards pauses it and picking a card stops it. With reduced motion, and on first
+ * render, the selected industry shows its whole chat.
  */
 export function IndustryTour({
   industries,
@@ -44,8 +48,17 @@ export function IndustryTour({
   const ref = useRef<HTMLDivElement>(null);
   const animated = useMotionOk();
   const inView = useInView(ref);
+  const { paused, handlers } = useHoverFocusPause();
   const [tour, setTour] = useState(INITIAL_TOUR);
-  const running = tourRunning(tour, { animated, inView });
+  const [started, setStarted] = useState(false);
+
+  // First time on screen with motion: play the selected industry from the top.
+  if (animated && inView && !started) {
+    setStarted(true);
+    setTour(tourStart(tour));
+  }
+
+  const running = tourRunning(tour, { animated, inView, paused });
 
   useEffect(() => {
     if (!running) return;
@@ -56,11 +69,19 @@ export function IndustryTour({
     return () => clearInterval(timer);
   }, [running, industries.length]);
 
-  // In the mobile swipe row, bring the toured card into view (the row only; never the page).
+  // In the mobile swipe row, bring the toured card into view (the row only; never the page),
+  // until the visitor first swipes or wheels the row sideways: from then on it stays put.
   const rowRef = useRef<HTMLDivElement>(null);
+  const { swiped, handlers: swipeHandlers } = useRowSwipe();
   useEffect(() => {
     const row = rowRef.current;
-    if (!row || !animated || tour.held || row.scrollWidth <= row.clientWidth) {
+    if (
+      !row ||
+      !animated ||
+      tour.held ||
+      swiped.current ||
+      row.scrollWidth <= row.clientWidth
+    ) {
       return;
     }
     const card = row.children[tour.picked];
@@ -70,7 +91,7 @@ export function IndustryTour({
       row.getBoundingClientRect().left -
       parseFloat(getComputedStyle(row).paddingLeft);
     row.scrollTo({ left: row.scrollLeft + offset, behavior: "smooth" });
-  }, [animated, tour.held, tour.picked]);
+  }, [animated, swiped, tour.held, tour.picked]);
 
   // Without motion the chat always rests whole, even if motion was switched off mid-tour.
   const k = animated ? tour.k : Math.max(tour.k, FULL_CHAT_TICK);
@@ -88,6 +109,8 @@ export function IndustryTour({
           ref={rowRef}
           role="group"
           aria-label={pickerLabel}
+          {...swipeHandlers}
+          {...handlers}
           className="grid grid-cols-2 gap-3 below-md:-mx-5 below-md:-mt-3 below-md:-mb-4 below-md:scrollbar-none below-md:flex below-md:snap-x below-md:snap-mandatory below-md:scroll-px-5 below-md:gap-2.5 below-md:overflow-x-auto below-md:px-5 below-md:pt-4 below-md:pb-6"
         >
           {industries.map((industry, index) => (

@@ -6,6 +6,7 @@ import {
   tourPick,
   tourProgress,
   tourRunning,
+  tourStart,
   tourTick,
   type TourState,
 } from "./industry-tour";
@@ -80,17 +81,35 @@ describe("industries tour", () => {
     });
   });
 
-  it("runs only with motion, in view, and stops once a picked chat has played", () => {
-    const touring: TourState = { picked: 0, k: 4, held: false };
-    expect(tourRunning(touring, { animated: true, inView: true })).toBe(true);
-    expect(tourRunning(touring, { animated: true, inView: false })).toBe(false);
-    expect(tourRunning(touring, { animated: false, inView: true })).toBe(false);
+  it("plays its first run from an empty chat, unless a card was picked", () => {
+    expect(tourStart(INITIAL_TOUR)).toEqual({ picked: 0, k: 0, held: false });
+    const held = tourPick(3, true);
+    expect(tourStart(held)).toBe(held);
+  });
 
+  it("tours only with motion, in view and unpaused", () => {
+    const touring: TourState = { picked: 0, k: 4, held: false };
+    const on = { animated: true, inView: true, paused: false };
+    expect(tourRunning(touring, on)).toBe(true);
+    expect(tourRunning(touring, { ...on, inView: false })).toBe(false);
+    expect(tourRunning(touring, { ...on, animated: false })).toBe(false);
+    expect(tourRunning(touring, { ...on, paused: true })).toBe(false);
+  });
+
+  it("finishes a half-played chat before a pause takes hold", () => {
+    const on = { animated: true, inView: true, paused: true };
+    expect(tourRunning({ picked: 2, k: 1, held: false }, on)).toBe(true);
+    expect(tourRunning({ picked: 2, k: FULL_CHAT_TICK, held: false }, on)).toBe(
+      false,
+    );
+  });
+
+  it("plays a picked chat out even while focused, then stops", () => {
     const held = tourPick(1, true);
-    expect(tourRunning(held, { animated: true, inView: false })).toBe(true);
-    expect(
-      tourRunning(run(held, FULL_CHAT_TICK), { animated: true, inView: true }),
-    ).toBe(false);
+    const focused = { animated: true, inView: true, paused: true };
+    expect(tourRunning(held, focused)).toBe(true);
+    expect(tourRunning(held, { ...focused, inView: false })).toBe(true);
+    expect(tourRunning(run(held, FULL_CHAT_TICK), focused)).toBe(false);
   });
 
   it("fills the progress bar over seven ticks", () => {

@@ -42,18 +42,34 @@ export function tourPick(index: number, animated: boolean): TourState {
 }
 
 /**
- * Whether the 750ms timer should run: only with motion allowed; while touring, only in view;
- * once held, only until the picked chat has played out.
+ * The tour's first run (section in view, motion allowed): play the selected industry from an
+ * empty chat, unless the visitor already picked one.
+ */
+export function tourStart(state: TourState): TourState {
+  return state.held ? state : { ...state, k: 0 };
+}
+
+/**
+ * Whether the 750ms timer should run: only with motion allowed; while touring, only in view, and
+ * while paused (focus or pointer on the cards) only until the current chat is whole, so a pause
+ * never freezes a half-played chat; once held, only until the picked chat has played.
  */
 export function tourRunning(
   state: TourState,
   {
     animated,
     inView,
-  }: { readonly animated: boolean; readonly inView: boolean },
+    paused,
+  }: {
+    readonly animated: boolean;
+    readonly inView: boolean;
+    readonly paused: boolean;
+  },
 ): boolean {
   if (!animated) return false;
-  return state.held ? state.k < FULL_CHAT_TICK : inView;
+  const chatPlaying = state.k < FULL_CHAT_TICK;
+  if (state.held) return chatPlaying;
+  return inView && (!paused || chatPlaying);
 }
 
 export interface ChatStage {
