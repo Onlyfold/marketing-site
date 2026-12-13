@@ -12,3 +12,11 @@ export function calculateAnnualRecovery({
     leadsPerMonth * averageDealValue * (recoveryRate / 100) * MONTHS_PER_YEAR
   );
 }
+
+/** Leads recovered per month, unrounded. Multiplies first so 50 × 6 / 100 is exactly 3. */
+export function calculateMonthlyLeadsRecovered({
+  leadsPerMonth,
+  recoveryRate,
+}: SliderValues): number {
+  return (leadsPerMonth * recoveryRate) / 100;
+}

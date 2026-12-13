@@ -1,18 +1,38 @@
 import { siteConfig } from "@/config/site";
-import type { CtaContent, SectionHeadingContent } from "@/types/content";
-import type { SliderDefinition } from "./roi-calculator.types";
+import type { CtaContent } from "@/types/content";
+import type { SliderDefinition, StatContent } from "./roi-calculator.types";
 
 export const roiCalculatorContent = {
   heading: {
-    badge: "THE COST OF THE LEAK",
+    eyebrow: "What it adds up to",
     title: "See what you're leaving on the table.",
     description:
-      "Stop competing with time. See immediate value and get an estimate of what Onlyfold recovers from the leads you already pay for.",
-  } satisfies SectionHeadingContent,
+      "Move the sliders. The numbers are what Onlyfold AI recovers from leads you already pay for.",
+  },
+  stats: {
+    leads: {
+      label: "Leads recovered",
+      unit: "/ month",
+      caption:
+        "Leads that would have gone cold, brought back by instant replies and follow-ups.",
+    },
+    revenue: {
+      label: "Revenue recovered",
+      unit: "/ year",
+      caption: "Money already spent on ads, earned back instead of lost.",
+    },
+    reply: {
+      label: "Reply time",
+      value: "3s",
+      unit: "24/7",
+      caption: "Every lead answered in seconds, nights and Sundays included.",
+    },
+  } satisfies Record<string, StatContent>,
+  slidersTitle: "Now try your own numbers",
   sliders: [
     {
       id: "leadsPerMonth",
-      label: "Leads Per Month",
+      label: "Leads per month",
       unit: "count",
       min: 10,
       max: 1000,
@@ -30,7 +50,7 @@ export const roiCalculatorContent = {
     },
     {
       id: "recoveryRate",
-      label: "Approx. leads Onlyfold recovers",
+      label: "Leads recovered (%)",
       unit: "percent",
       min: 1,
       max: 20,
@@ -38,16 +58,9 @@ export const roiCalculatorContent = {
       defaultValue: 6,
     },
   ] satisfies readonly SliderDefinition[],
-  result: {
-    label: "Estimated annual recovery",
-    description: "That's revenue slipping away without a system to recover it.",
-    cta: {
-      label: "Book a demo to plug the leak",
-      href: siteConfig.links.demo,
-    } satisfies CtaContent,
-    stats: [
-      { value: "10x", label: "Fast response" },
-      { value: "24/7", label: "Availability" },
-    ],
-  },
+  note: "Estimate for illustration.",
+  cta: {
+    label: "Book a demo to plug the leak",
+    href: siteConfig.links.demo,
+  } satisfies CtaContent,
 } as const;

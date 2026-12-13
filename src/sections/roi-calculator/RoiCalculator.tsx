@@ -6,22 +6,30 @@ import { RoiCalculatorForm } from "./RoiCalculatorForm";
 import { roiCalculatorContent } from "./roi-calculator.content";
 
 export function RoiCalculator() {
-  const { heading, sliders, result } = roiCalculatorContent;
+  const { heading, stats, slidersTitle, sliders, note, cta } =
+    roiCalculatorContent;
 
   return (
-    <Section id="pricing" className="relative bg-surface py-32">
-      <Container>
+    <Section
+      id="roi"
+      theme="day"
+      className="bg-paper px-5 py-24 md:px-6 md:py-32"
+    >
+      <Container className="px-0 md:px-0">
         <SectionHeading
-          align="center"
-          badge={heading.badge}
+          eyebrow={heading.eyebrow}
           title={heading.title}
           description={heading.description}
-          className="mx-auto mb-16 max-w-[700px]"
-          titleClassName="font-extrabold tracking-normal text-[clamp(2rem,4vw,3rem)] leading-[1.2] text-core-navy"
-          descriptionClassName="text-text-grey"
+          tone="day"
         />
-        <RevealOnScroll className="flex justify-center">
-          <RoiCalculatorForm sliders={sliders} result={result} />
+        <RevealOnScroll className="mt-12">
+          <RoiCalculatorForm
+            stats={stats}
+            slidersTitle={slidersTitle}
+            sliders={sliders}
+            note={note}
+            cta={cta}
+          />
         </RevealOnScroll>
       </Container>
     </Section>
