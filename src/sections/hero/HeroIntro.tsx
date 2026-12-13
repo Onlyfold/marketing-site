@@ -59,7 +59,7 @@ export function HeroIntro() {
           {description}
         </p>
         <div data-reveal="hero" className="mt-4">
-          <Button variant="primary" href={cta.href}>
+          <Button variant="primary" tone="day" href={cta.href}>
             {cta.label}
           </Button>
         </div>

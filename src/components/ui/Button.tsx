@@ -1,10 +1,11 @@
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
+import { ArrowRightIcon } from "@/components/icons/ArrowRightIcon";
 import { cn } from "@/lib/cn";
-import type { Href } from "@/types/links";
+import type { Href, ThemeName } from "@/types/links";
 
-export type ButtonVariant =
-  | "primary"
+/** Variant names kept until Task 12 so sections not yet rebuilt still compile. */
+type LegacyButtonVariant =
   | "outline"
   | "outlineWhite"
   | "secondaryBlue"
@@ -12,20 +13,44 @@ export type ButtonVariant =
   | "indigo"
   | "gradientPremium"
   | "gradientAction";
+
+export type ButtonVariant =
+  "primary" | "secondary" | "link" | LegacyButtonVariant;
 export type ButtonSize = "sm" | "md" | "lg";
 
 const BASE =
-  "inline-flex cursor-pointer items-center justify-center rounded-pill font-semibold whitespace-nowrap transition-all duration-200 ease-base";
+  "inline-flex cursor-pointer items-center justify-center gap-2 rounded-pill text-sm/6 font-semibold whitespace-nowrap transition-[background-color,color,transform,box-shadow] duration-200 ease-base focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98]";
 
 const SIZES: Record<ButtonSize, string> = {
-  sm: "px-6 py-3 text-sm",
-  md: "px-6 py-3 text-base",
-  lg: "px-10 py-4 text-lg",
+  sm: "h-9 px-4 text-[13px]",
+  md: "h-11 px-[22px]",
+  lg: "h-13 px-7 text-[15px]",
 };
 
-const VARIANTS: Record<ButtonVariant, string> = {
-  primary:
-    "bg-onlyfold-teal text-core-navy hover:-translate-y-0.5 hover:shadow-btn-primary",
+const FOCUS: Record<ThemeName, string> = {
+  night: "focus-visible:outline-sage",
+  day: "focus-visible:outline-green-deep",
+};
+
+const TONE_VARIANTS: Record<
+  "primary" | "secondary" | "link",
+  Record<ThemeName, string>
+> = {
+  primary: {
+    night: "bg-white text-forest hover:bg-mist-hover",
+    day: "bg-forest text-white hover:bg-forest-hover",
+  },
+  secondary: {
+    night: "text-white ring-1 ring-white/28 ring-inset hover:bg-sage/14",
+    day: "text-forest ring-1 ring-forest/30 ring-inset hover:bg-green/12",
+  },
+  link: {
+    night: "text-white hover:text-sage",
+    day: "text-forest hover:text-green-deep",
+  },
+};
+
+const LEGACY_VARIANTS: Record<LegacyButtonVariant, string> = {
   outline:
     "border-[1.5px] border-core-navy bg-transparent text-core-navy hover:bg-core-navy hover:text-white",
   outlineWhite:
@@ -42,10 +67,19 @@ const VARIANTS: Record<ButtonVariant, string> = {
     "bg-gradient-cta-action text-white shadow-md hover:-translate-y-0.5 hover:shadow-lg",
 };
 
+function variantClasses(variant: ButtonVariant, tone: ThemeName): string {
+  return variant in TONE_VARIANTS
+    ? TONE_VARIANTS[variant as keyof typeof TONE_VARIANTS][tone]
+    : LEGACY_VARIANTS[variant as LegacyButtonVariant];
+}
+
 interface CommonProps {
   readonly variant?: ButtonVariant;
+  readonly tone?: ThemeName;
   readonly size?: ButtonSize;
   readonly className?: string;
+  /** Leading icon, e.g. `<WhatsAppIcon className="size-4" />`. */
+  readonly icon?: ReactNode;
   readonly children: ReactNode;
 }
 
@@ -61,19 +95,54 @@ type NativeButtonProps = CommonProps & { readonly href?: undefined } & Omit<
 
 export type ButtonProps = LinkButtonProps | NativeButtonProps;
 
-/** Pill button. Renders a Link when `href` is given, otherwise a native button. */
+/**
+ * Pill button. Renders a Link when `href` is given, otherwise a native button.
+ * `https://` hrefs open in a new tab. The `link` variant is an inline text action with an arrow.
+ */
 export function Button({
   variant = "primary",
+  tone = "night",
   size = "md",
   className,
+  icon,
+  children,
   ...props
 }: ButtonProps) {
-  const classes = cn(BASE, SIZES[size], VARIANTS[variant], className);
+  const isLink = variant === "link";
+  const classes = cn(
+    BASE,
+    FOCUS[tone],
+    isLink ? "group h-auto p-0" : SIZES[size],
+    variantClasses(variant, tone),
+    className,
+  );
+  const content = (
+    <>
+      {icon}
+      {children}
+      {isLink && (
+        <ArrowRightIcon className="transition-transform duration-200 ease-base group-hover:translate-x-[3px]" />
+      )}
+    </>
+  );
 
   if (props.href !== undefined) {
-    return <Link className={classes} {...props} />;
+    const external = props.href.startsWith("https://");
+    return (
+      <Link
+        className={classes}
+        {...(external && { target: "_blank", rel: "noopener noreferrer" })}
+        {...props}
+      >
+        {content}
+      </Link>
+    );
   }
 
   const { href: _href, type = "button", ...buttonProps } = props;
-  return <button type={type} className={classes} {...buttonProps} />;
+  return (
+    <button type={type} className={classes} {...buttonProps}>
+      {content}
+    </button>
+  );
 }

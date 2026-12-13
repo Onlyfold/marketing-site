@@ -65,6 +65,7 @@ export function SiteHeader() {
             <Button
               key={action.label}
               variant={action.variant}
+              tone="day"
               href={action.href}
             >
               {action.label}
