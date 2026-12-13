@@ -42,7 +42,7 @@ export function HeroIntro() {
   return (
     <Container ref={scope}>
       <div className="mx-auto flex max-w-[900px] flex-col items-center gap-6">
-        <Eyebrow pill data-reveal="hero">
+        <Eyebrow pill tone="blue" data-reveal="hero">
           {eyebrow}
         </Eyebrow>
         <h1

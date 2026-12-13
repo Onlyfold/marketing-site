@@ -12,10 +12,11 @@ export function Faq() {
     <Section id="faq" className="bg-surface py-32">
       <Container>
         <SectionHeading
+          align="center"
           badge={heading.badge}
           title={heading.title}
           className="mx-auto mb-16 max-w-[700px]"
-          titleClassName="text-[clamp(2rem,4vw,3rem)] text-core-navy"
+          titleClassName="font-extrabold tracking-normal text-[clamp(2rem,4vw,3rem)] text-core-navy"
         />
         <RevealOnScroll>
           <FaqAccordion items={items} />

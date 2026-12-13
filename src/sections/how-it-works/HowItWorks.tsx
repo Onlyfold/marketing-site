@@ -15,11 +15,13 @@ export function HowItWorks() {
     >
       <Container className="relative z-[2]">
         <SectionHeading
+          tone="night"
+          align="center"
           badge={heading.badge}
           title={heading.title}
           description={heading.description}
           className="mx-auto mb-16 max-w-[850px] gap-6 below-md:mb-12"
-          titleClassName="text-[clamp(2rem,4vw,3.5rem)] leading-[1.2]"
+          titleClassName="font-extrabold tracking-normal text-[clamp(2rem,4vw,3.5rem)] leading-[1.2]"
           descriptionClassName="leading-[1.6] opacity-90"
         />
 

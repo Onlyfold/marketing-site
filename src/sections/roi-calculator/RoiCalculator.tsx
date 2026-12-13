@@ -12,11 +12,12 @@ export function RoiCalculator() {
     <Section id="pricing" className="relative bg-surface py-32">
       <Container>
         <SectionHeading
+          align="center"
           badge={heading.badge}
           title={heading.title}
           description={heading.description}
           className="mx-auto mb-16 max-w-[700px]"
-          titleClassName="text-[clamp(2rem,4vw,3rem)] leading-[1.2] text-core-navy"
+          titleClassName="font-extrabold tracking-normal text-[clamp(2rem,4vw,3rem)] leading-[1.2] text-core-navy"
           descriptionClassName="text-text-grey"
         />
         <RevealOnScroll className="flex justify-center">

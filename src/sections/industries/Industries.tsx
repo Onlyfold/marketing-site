@@ -19,11 +19,12 @@ export function Industries() {
 
       <Container className="relative z-[2]">
         <SectionHeading
+          align="center"
           eyebrow={heading.eyebrow}
           title={heading.title}
           description={heading.description}
           className="mx-auto mb-20 max-w-[700px]"
-          titleClassName="text-4xl leading-[1.2] text-core-navy below-md:text-3xl"
+          titleClassName="font-extrabold tracking-normal text-4xl leading-[1.2] text-core-navy below-md:text-3xl"
           descriptionClassName="text-text-grey"
         />
 

@@ -17,11 +17,12 @@ export function Integrations() {
       <Container className="grid grid-cols-2 items-center gap-16 below-lg:grid-cols-1 below-lg:text-center">
         <div className="flex flex-col gap-12">
           <SectionHeading
+            tone="night"
             badge={heading.badge}
             title={heading.title}
             description={heading.description}
             className="items-start text-left below-lg:items-center below-lg:text-center"
-            titleClassName="text-[clamp(2rem,4vw,3rem)] leading-[1.2]"
+            titleClassName="font-extrabold tracking-normal text-[clamp(2rem,4vw,3rem)] leading-[1.2]"
             descriptionClassName="leading-[1.6] opacity-90"
           />
           <IntegrationBenefits icon={benefitIcon} benefits={benefits} />
