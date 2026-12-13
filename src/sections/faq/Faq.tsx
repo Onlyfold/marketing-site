@@ -21,7 +21,7 @@ export function Faq() {
           title={heading.title}
           tone="day"
         />
-        <RevealOnScroll className="mt-10 md:mt-14">
+        <RevealOnScroll className="mt-12">
           <ul className="mx-auto grid max-w-[820px] gap-3">
             {items.map((item, index) => (
               <FaqAccordionItem
