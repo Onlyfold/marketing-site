@@ -90,7 +90,7 @@ toolchain reason. Off Vercel, `@vercel/analytics` and `speed-insights` are not r
   `"use client"` (`SiteHeader`, `HeaderThemeSync`, `MobileNav`, `HeroIntro`, `LeadJourney`,
   `StoryScroller`, `QualifyChat`, `RepAlert`, `IndustryTour`, `MetaCompare`, `SpeedRace`,
   `FaqList`, `RevealOnScroll`, `SmoothScrollProvider`). Looping animations share the hooks in
-  `src/lib/animations` (`use-in-view`, `use-motion-ok`, `use-hover-focus-pause`). Never pass a
+  `src/lib/animations` (`use-in-view`, `use-motion-ok`, `use-hover-focus-pause`, `use-row-swipe`). Never pass a
   function from a server component to a client one — pass data (a `unit: "currency"` string,
   not a formatter).
 - **Types:** strict + `noUncheckedIndexedAccess`; `readonly` on content/props interfaces; typed
@@ -150,8 +150,11 @@ toolchain reason. Off Vercel, `@vercel/analytics` and `speed-insights` are not r
   above-the-fold hero intro and for `aria-hidden` decorative visuals (the `StoryScroller` stage).
 - The story pins with GSAP ScrollTrigger, not CSS `position: sticky`: `body` has
   `overflow-x: hidden`, which makes it the sticky container and the stage would never stick.
-- Below `lg`, with reduced motion, or without scripting, the story un-pins and stacks all four
-  beats with their visuals; nothing may stay at `autoAlpha: 0`.
+- The story pins at every width with motion allowed and enough height (40rem from `lg`, 34rem
+  below). Below `lg` the pinned stage puts the copy above the visual (`story-pin-phone:`) and
+  StoryScroller fits each visual to the room left. With reduced motion, without scripting, or
+  on a shorter screen, the story un-pins and stacks all four beats with their visuals; nothing
+  may stay at `autoAlpha: 0`.
 - `motion/react` is used only by `MobileNav`; there is no shared preset file.
 - **Breakpoint exception:** `MetaCompare` uses `sm:` on purpose (two-column panels from 640px).
   It is the only place that does; everything else is `md:`/`lg:` or `below-lg`/`below-md`.
