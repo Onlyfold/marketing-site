@@ -117,7 +117,7 @@ toolchain reason. Off Vercel, `@vercel/analytics` and `speed-insights` are not r
 - Import GSAP only from `@/lib/animations/gsap` (ESLint blocks `gsap`, `gsap/ScrollTrigger`,
   `@gsap/react` elsewhere); plugins register once there.
 - Scroll reveals: `<RevealOnScroll variant="fade-up|scale-up">`. Anything GSAP reveals carries
-  `data-reveal` so CSS hides it before hydration (no flash); animate `autoAlpha`, and gate with
+  `data-reveal` so CSS hides it before hydration (no flash); animate `opacity` (never `autoAlpha`: `visibility: hidden` drops the content from the tab order until it scrolls in), and gate with
   `gsap.matchMedia(MOTION_OK)` so reduced-motion users see content immediately.
 - `motion/react` transitions are shared from `src/lib/animations/motion-presets.ts`.
 - Lenis: `SmoothScrollProvider` disables Lenis's own RAF and drives it from GSAP's ticker so
