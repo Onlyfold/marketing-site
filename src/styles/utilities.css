@@ -10,5 +10,7 @@
 @custom-variant below-lg (@media (width <= 64rem));
 @custom-variant below-md (@media (width <= 48rem));
 
-/* Header colour theme, set on <html> by the story scrub (see site-header). */
-@custom-variant header-day (:root[data-header-theme="day"] &);
+/* Header colour theme, set on <html> by client JS (see site-header). Before hydration
+   (or without JS) the attribute is absent, so fall back to the first element in <main>:
+   a day-ground page such as the legal pages gets the day header from the first paint. */
+@custom-variant header-day (:root:is([data-header-theme="day"], :not([data-header-theme]):has(main > [data-header-theme="day"]:first-child)) &);

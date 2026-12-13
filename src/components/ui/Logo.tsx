@@ -21,6 +21,8 @@ export function Logo({ tone, href = "/", className }: LogoProps) {
         width={width}
         height={height}
         alt={alt}
+        // The inactive tone is display:none; eager so it is fetched before the header flips.
+        loading="eager"
         className="h-7 w-auto"
       />
     </Link>
