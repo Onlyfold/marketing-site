@@ -24,7 +24,7 @@ function LogoRow({
             {...logo}
             alt={hidden ? "" : logo.alt}
             sizes="152px"
-            className="box-content h-12 w-[120px] rounded-chip bg-white object-contain px-4 py-2 opacity-90 grayscale"
+            className="box-content block h-12 w-[120px] rounded-chip bg-white object-contain px-4 py-2 opacity-90 grayscale"
           />
         </li>
       ))}
