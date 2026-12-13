@@ -3,7 +3,9 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useInView } from "@/lib/animations/use-in-view";
 import { useMotionOk } from "@/lib/animations/use-motion-ok";
+import { useRowSwipe } from "@/lib/animations/use-row-swipe";
 import { cn } from "@/lib/cn";
+import { shownCard } from "./journey-row";
 
 interface LeadJourneyProps {
   readonly label: string;
@@ -21,6 +23,10 @@ interface LeadJourneyProps {
  * reduced motion it shows the finished journey. The first render is always station 0, the same
  * as the server's (the finished journey needs the stage in view, which is only known after
  * hydration).
+ *
+ * On phones the cards are a sideways row, and the row slides the active card into view as the
+ * journey advances (the page itself never moves). A visitor who swipes the row takes over: the
+ * journey stops advancing and follows the card they swiped to.
  */
 export function LeadJourney({
   label,
@@ -31,11 +37,14 @@ export function LeadJourney({
   children,
 }: LeadJourneyProps) {
   const [step, setStep] = useState(0);
+  const [held, setHeld] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+  const rowRef = useRef<HTMLDivElement>(null);
   const animated = useMotionOk();
   const inView = useInView(ref);
+  const { swiped, handlers } = useRowSwipe();
   const reduced = inView && !animated;
-  const running = animated && inView;
+  const running = animated && inView && !held;
 
   useEffect(() => {
     if (!running) return;
@@ -45,6 +54,40 @@ export function LeadJourney({
     );
     return () => clearInterval(timer);
   }, [running, intervalMs, clocks.length]);
+
+  // Slide the active card into the row's view. A no-op wherever the row does not scroll
+  // (the three-column grid from `md` up) and once the visitor has swiped it.
+  useEffect(() => {
+    const row = rowRef.current;
+    if (!row || swiped.current || row.scrollWidth <= row.clientWidth) return;
+    const first = row.children[0];
+    const card = row.children[step];
+    if (!(first instanceof HTMLElement) || !(card instanceof HTMLElement)) {
+      return;
+    }
+    row.scrollTo({
+      left: card.offsetLeft - first.offsetLeft,
+      behavior: animated ? "smooth" : "auto",
+    });
+  }, [step, animated, swiped]);
+
+  const onRowScroll = () => {
+    const row = rowRef.current;
+    if (!row || !swiped.current) return;
+    const [first, second] = row.children;
+    if (!(first instanceof HTMLElement) || !(second instanceof HTMLElement)) {
+      return;
+    }
+    setHeld(true);
+    setStep(
+      shownCard(
+        row.scrollLeft,
+        second.offsetLeft - first.offsetLeft,
+        row.scrollWidth - row.clientWidth,
+        row.children.length,
+      ),
+    );
+  };
 
   const activeClock = reduced ? clocks.length - 1 : step;
 
@@ -87,7 +130,15 @@ export function LeadJourney({
           {traveller.name}
         </div>
       </div>
-      <div className="grid grid-cols-3 gap-4 below-md:grid-cols-1 below-md:gap-3">
+      {/* Focusable by script only: the stage is one image to assistive tech, so the row must not
+          add an unnamed tab stop (browsers make bare scroll containers focusable). */}
+      <div
+        ref={rowRef}
+        tabIndex={-1}
+        onScroll={onRowScroll}
+        {...handlers}
+        className="grid grid-cols-3 gap-4 below-md:-mx-4 below-md:-my-1.5 below-md:scrollbar-none below-md:flex below-md:snap-x below-md:snap-mandatory below-md:scroll-px-4 below-md:gap-3 below-md:overflow-x-auto below-md:px-4 below-md:py-1.5 below-md:outline-none"
+      >
         {children}
       </div>
     </div>

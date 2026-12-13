@@ -27,7 +27,7 @@ export function JourneyStation({
   return (
     <div
       className={cn(
-        "flex min-h-[228px] flex-col gap-3 rounded-card bg-forest-panel p-[18px] opacity-45 ring-1 ring-white/12 transition-[opacity,translate] duration-500 ring-inset group-data-[step=all]/journey:-translate-y-1 group-data-[step=all]/journey:opacity-100 below-md:min-h-0",
+        "flex min-h-[228px] flex-col gap-3 rounded-card bg-forest-panel p-[18px] opacity-45 ring-1 ring-white/12 transition-[opacity,translate] duration-500 ring-inset group-data-[step=all]/journey:-translate-y-1 group-data-[step=all]/journey:opacity-100 below-md:min-h-0 below-md:w-[84%] below-md:max-w-[340px] below-md:flex-none below-md:snap-start",
         ACTIVE[index],
       )}
     >
