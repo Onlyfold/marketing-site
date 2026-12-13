@@ -14,7 +14,8 @@ export const heroContent = {
     href: siteConfig.links.demo,
   } satisfies CtaContent,
   secondaryCta: {
-    label: "Watch one lead close →",
+    label: "Watch one lead close",
+    arrow: "→",
     href: siteConfig.links.story,
   } satisfies CtaContent,
   micro: "Live in 12–24 hours · No code",

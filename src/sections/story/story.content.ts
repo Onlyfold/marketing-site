@@ -107,7 +107,7 @@ export const captureContent = {
     initials: leadInitials,
     name: leadName,
     source: "Instagram ad · Goa Winter",
-    status: { variant: "hot", label: "Hot" } satisfies StoryStatus,
+    status: { variant: "amber", label: "Hot" } satisfies StoryStatus,
     pending: "Asking…",
     fields: [
       { label: "Budget", value: "₹45–50K" },
@@ -134,7 +134,7 @@ export const chatContent = {
     { from: "in", text: "Haan, block kar do 👍" },
   ] satisfies readonly ChatMessage[],
   chips: [
-    { variant: "hot", label: "Hot lead" },
+    { variant: "heat", label: "Hot lead" },
     { variant: "done", label: "Qualified" },
   ] satisfies readonly StoryStatus[],
 } as const;

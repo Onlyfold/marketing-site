@@ -77,6 +77,7 @@ export function Hero() {
                 className="px-6 text-base font-medium"
               >
                 {secondaryCta.label}
+                <span aria-hidden="true">{secondaryCta.arrow}</span>
               </Button>
             </div>
             <p data-reveal="hero" className="mt-4 text-sm text-white/62">

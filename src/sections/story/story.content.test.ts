@@ -61,9 +61,9 @@ describe("story content", () => {
       "Hot lead",
       "Qualified",
     ]);
-    // A `hot` chip always carries the word "Hot".
+    // The amber and heat chips always carry the word "Hot".
     for (const chip of chatContent.chips) {
-      if (chip.variant === "hot") expect(chip.label).toMatch(/Hot/);
+      if (chip.variant === "heat") expect(chip.label).toMatch(/Hot/);
     }
   });
 

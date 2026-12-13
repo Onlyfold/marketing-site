@@ -10,9 +10,14 @@ export const LAST_STEP = 7;
 export const FINISHED_STEP = 9;
 export const OUTCOME_STEP = 5;
 
-/** The step after `step`, wrapping from 7 back to 0. */
-export function nextStep(step: number): number {
-  return step + 1 > LAST_STEP ? 0 : step + 1;
+/** Full 0-7 passes the race plays before it holds the finished state. */
+export const RACE_LOOPS = 2;
+/** Ticks in the whole run; at this tick the race rests finished for good. */
+export const RACE_TOTAL_TICKS = (LAST_STEP + 1) * RACE_LOOPS;
+
+/** The step shown `tick` ticks after the race started: 0-7 per loop, then FINISHED_STEP. */
+export function stepAtTick(tick: number): number {
+  return tick >= RACE_TOTAL_TICKS ? FINISHED_STEP : tick % (LAST_STEP + 1);
 }
 
 export function rowVisible(step: number, index: number): boolean {

@@ -35,8 +35,6 @@
   --color-forest-hover: #2f4640;
   --color-mist-hover: #e6ece9;
   --color-amber-ink: #8a4f0e; /* amber chip text on day grounds */
-  --color-hot: #b4531f;
-  --color-hot-soft: #fbebdd;
 
   /* WhatsApp UI mockup tokens (How It Works conversation visual) */
   --color-wa-header: #075e54;
@@ -65,7 +63,6 @@
   --radius-lg: 12px;
   --radius-xl: 16px;
   --radius-pill: 9999px;
-  --radius-chip: 12px;
   --radius-card: 20px;
   --radius-card-md: 24px;
   --radius-card-lg: 28px;
@@ -79,10 +76,6 @@
   --radius-phone: 44px;
 
   /* --- Shadows, named by use --- */
-  --shadow-soft:
-    0 2px 6px rgb(20 36 31 / 0.06), 0 28px 64px -8px rgb(20 36 31 / 0.14);
-  --shadow-float:
-    0 4px 12px rgb(20 36 31 / 0.08), 0 44px 100px -12px rgb(20 36 31 / 0.24);
   --shadow-stage: 0 40px 80px rgb(0 0 0 / 0.35);
   --shadow-traveller: 0 6px 20px rgb(0 0 0 / 0.35);
   --shadow-header-pill: 0 12px 32px -10px rgb(20 36 31 / 0.2);
@@ -119,8 +112,6 @@
   --text-h2--line-height: 56px;
   --text-h2-sm: 32px;
   --text-h2-sm--line-height: 38px;
-  --text-h3: 22px;
-  --text-h3--line-height: 28px;
   --text-body-lg: 18px;
   --text-body-lg--line-height: 26px;
   --text-body: 16px;
@@ -134,7 +125,6 @@
 
   --tracking-display: -0.03em;
   --tracking-h2: -1.44px;
-  --tracking-h3: -0.01em;
   --tracking-label: 0.08em; /* legal pages' document tag */
   /* Uppercase labels, fixed px as on the boards (12px mobile eyebrows keep 1.04px too) */
   --tracking-eyebrow: 1.04px;
@@ -144,6 +134,7 @@
   --tracking-beat: -1.2px;
   --tracking-lock-clock: -2px;
   --tracking-stat: -1.6px;
+  --tracking-amount: -0.8px; /* hero journey close amount */
 
   /* CSS `ease` (Tailwind's ease-in-out is a different curve) */
   --ease-base: ease;

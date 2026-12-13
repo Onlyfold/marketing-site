@@ -27,8 +27,9 @@ const BAR_CLASS = [
   "pointer-events-auto relative z-50 flex h-[72px] w-full items-center gap-1.5 rounded-pill pr-2 pl-5 lg:h-[88px] lg:px-12",
   // Width, height, margin and padding ease out together; colours settle faster.
   "ease-nav [transition-duration:.55s,.45s,.45s,.45s,.3s,.3s] [transition-property:width,height,margin-top,padding,background-color,box-shadow]",
-  // Pill: 10px side insets below lg (MobileNav board), 300px from lg (HeaderStates board).
-  "group-data-[stuck=true]/header:mt-2.5 group-data-[stuck=true]/header:h-[52px] group-data-[stuck=true]/header:w-[calc(100%-20px)] group-data-[stuck=true]/header:pr-1.5 group-data-[stuck=true]/header:pl-[18px] group-data-[stuck=true]/header:lg:w-[300px] group-data-[stuck=true]/header:lg:pr-2 group-data-[stuck=true]/header:lg:pl-[17px]",
+  // Pill: 370px (MobileNav board) with 10px side insets on narrower screens, centred, below lg;
+  // 300px from lg (HeaderStates board).
+  "group-data-[stuck=true]/header:mt-2.5 group-data-[stuck=true]/header:h-[52px] group-data-[stuck=true]/header:w-[min(370px,calc(100%-20px))] group-data-[stuck=true]/header:pr-1.5 group-data-[stuck=true]/header:pl-[18px] group-data-[stuck=true]/header:lg:w-[300px] group-data-[stuck=true]/header:lg:pr-2 group-data-[stuck=true]/header:lg:pl-[17px]",
   // Glass is white: faint over night; over day a frosted .62 with a hairline ring below lg, .22 from lg.
   "group-data-[stuck=true]/header:bg-white/14 group-data-[stuck=true]/header:shadow-header-pill group-data-[stuck=true]/header:backdrop-blur-[22px] group-data-[stuck=true]/header:backdrop-saturate-[1.6] group-data-[stuck=true]/header:header-day:bg-white/62 group-data-[stuck=true]/header:header-day:shadow-header-pill-day group-data-[stuck=true]/header:header-day:lg:bg-white/22 group-data-[stuck=true]/header:header-day:lg:shadow-header-pill",
 ].join(" ");

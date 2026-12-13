@@ -20,6 +20,7 @@ export function NotListed({ content, className }: NotListedProps) {
         {...(external && { target: "_blank", rel: "noopener noreferrer" })}
       >
         {content.cta.label}
+        <span aria-hidden="true"> {content.cta.arrow}</span>
       </Link>
     </p>
   );

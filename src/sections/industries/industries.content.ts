@@ -13,7 +13,11 @@ export const industriesContent = {
   pickerLabel: "Choose an industry",
   notListed: {
     text: "Not listed? If your buyers message you, it works for you.",
-    cta: { label: "Book a demo →", href: siteConfig.links.demo },
+    cta: {
+      label: "Book a demo",
+      arrow: "→",
+      href: siteConfig.links.demo,
+    },
   },
   chat: {
     status: "Replies instantly · Onlyfold AI",

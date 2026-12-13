@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import type { ThemeName } from "@/types/links";
 
-export type ChipVariant = "accent" | "hot" | "amber" | "done" | "neutral";
+export type ChipVariant = "accent" | "amber" | "heat" | "done" | "neutral";
 
 interface ChipProps {
   readonly variant: ChipVariant;
@@ -16,14 +16,15 @@ const VARIANTS: Record<ChipVariant, Record<ThemeName, string>> = {
     night: "bg-sage/14 text-sage",
     day: "bg-green/12 text-green-deep",
   },
-  hot: {
-    night: "bg-hot-soft text-hot",
-    day: "bg-hot-soft text-hot",
-  },
-  /** "Hot lead" on a dark panel (the hero journey). */
+  /** "Hot" on a dark panel (the hero journey), or on a white card (day). */
   amber: {
     night: "bg-amber/14 text-amber",
-    day: "bg-amber/14 text-amber",
+    day: "bg-amber/22 text-amber-ink",
+  },
+  /** "Hot lead" on a tinted chat ground: white on amber ink (story board). */
+  heat: {
+    night: "bg-white text-amber-ink",
+    day: "bg-white text-amber-ink",
   },
   done: {
     night: "bg-mint text-mint-ink",

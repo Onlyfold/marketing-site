@@ -1,16 +1,18 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useHoverFocusPause } from "@/lib/animations/use-hover-focus-pause";
 import { useInView } from "@/lib/animations/use-in-view";
 import { useMotionOk } from "@/lib/animations/use-motion-ok";
 import { cn } from "@/lib/cn";
 import {
   FINISHED_STEP,
   RACE_TICK_MS,
+  RACE_TOTAL_TICKS,
   fastFilled,
-  nextStep,
   slowLabelIndex,
   slowPercent,
+  stepAtTick,
 } from "./speed-race";
 import { TimelineCard } from "./TimelineCard";
 import type { whySpeedContent } from "./why-speed.content";
@@ -23,39 +25,40 @@ interface SpeedRaceProps {
 
 /**
  * The race strip and the two timelines, stepping together every 1400ms while the section is on
- * screen and motion is allowed. On first render and with reduced motion they rest finished:
- * both bars full and both endings visible.
+ * screen, motion is allowed and the pointer or focus is not on it. After two full loops, and on
+ * first render and with reduced motion, they rest finished: both bars full, both endings visible.
  */
 export function SpeedRace({ race, without, withOnlyfold }: SpeedRaceProps) {
   const ref = useRef<HTMLDivElement>(null);
   const animated = useMotionOk();
   const inView = useInView(ref);
-  const [step, setStep] = useState(FINISHED_STEP);
+  const { paused, handlers } = useHoverFocusPause();
+  const [tick, setTick] = useState(RACE_TOTAL_TICKS);
   const [started, setStarted] = useState(false);
 
   // First time on screen with motion: play from the top.
   if (animated && inView && !started) {
     setStarted(true);
-    setStep(0);
+    setTick(0);
   }
 
-  const running = animated && inView;
+  const running = animated && inView && !paused && tick < RACE_TOTAL_TICKS;
   useEffect(() => {
     if (!running) return;
     const timer = setInterval(
-      () => setStep((current) => nextStep(current)),
+      () => setTick((current) => Math.min(current + 1, RACE_TOTAL_TICKS)),
       RACE_TICK_MS,
     );
     return () => clearInterval(timer);
   }, [running]);
 
   // Without motion everything rests finished, even if motion was switched off mid-loop.
-  const shown = animated ? step : FINISHED_STEP;
+  const shown = animated ? stepAtTick(tick) : FINISHED_STEP;
   const crawling = shown !== 0 && shown !== FINISHED_STEP;
   const fastDone = fastFilled(shown);
 
   return (
-    <div ref={ref}>
+    <div ref={ref} {...handlers}>
       <div
         aria-hidden="true"
         className="mt-11 grid grid-cols-[150px_1fr_120px] items-center gap-x-[18px] gap-y-3.5 rounded-card bg-white px-6 py-5 ring-1 ring-forest/10 ring-inset below-md:grid-cols-[84px_1fr_56px] below-md:gap-x-2.5 below-md:p-4"

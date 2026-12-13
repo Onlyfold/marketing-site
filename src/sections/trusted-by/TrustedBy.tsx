@@ -2,7 +2,7 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { ClientLogoMarquee } from "./ClientLogoMarquee";
 import { trustedByContent } from "./trusted-by.content";
 
-/** Logo strip that continues the hero's night ground (not a landmark section, so no anchor). */
+/** Logo strip that continues the hero's night ground (a labelled region with no nav anchor). */
 export function TrustedBy() {
   return (
     <section

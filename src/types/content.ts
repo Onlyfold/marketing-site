@@ -10,6 +10,8 @@ export interface ImageAsset {
 
 export interface CtaContent {
   readonly label: string;
+  /** Decorative trailing glyph; rendered `aria-hidden` so it is not read aloud. */
+  readonly arrow?: string;
   readonly href: Href;
 }
 

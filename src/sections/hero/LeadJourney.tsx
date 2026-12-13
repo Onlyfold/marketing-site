@@ -1,11 +1,8 @@
 "use client";
 
-import {
-  useEffect,
-  useState,
-  useSyncExternalStore,
-  type ReactNode,
-} from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useInView } from "@/lib/animations/use-in-view";
+import { useMotionOk } from "@/lib/animations/use-motion-ok";
 import { cn } from "@/lib/cn";
 
 interface LeadJourneyProps {
@@ -18,21 +15,12 @@ interface LeadJourneyProps {
   readonly children: ReactNode;
 }
 
-const REDUCED_QUERY = "(prefers-reduced-motion: reduce)";
-
-function subscribe(onChange: () => void) {
-  const query = window.matchMedia(REDUCED_QUERY);
-  query.addEventListener("change", onChange);
-  return () => query.removeEventListener("change", onChange);
-}
-
-const getReduced = () => window.matchMedia(REDUCED_QUERY).matches;
-const getServerReduced = () => false;
-
 /**
  * Stage frame for the hero lead journey: header row, progress bar with the travelling lead, and
- * the station cards. It advances one station every `intervalMs`; with reduced motion it shows the
- * finished journey. The first render is always station 0, the same as the server's.
+ * the station cards. While it is on screen it advances one station every `intervalMs`; with
+ * reduced motion it shows the finished journey. The first render is always station 0, the same
+ * as the server's (the finished journey needs the stage in view, which is only known after
+ * hydration).
  */
 export function LeadJourney({
   label,
@@ -43,21 +31,26 @@ export function LeadJourney({
   children,
 }: LeadJourneyProps) {
   const [step, setStep] = useState(0);
-  const reduced = useSyncExternalStore(subscribe, getReduced, getServerReduced);
+  const ref = useRef<HTMLDivElement>(null);
+  const animated = useMotionOk();
+  const inView = useInView(ref);
+  const reduced = inView && !animated;
+  const running = animated && inView;
 
   useEffect(() => {
-    if (reduced) return;
+    if (!running) return;
     const timer = setInterval(
       () => setStep((current) => (current + 1) % clocks.length),
       intervalMs,
     );
     return () => clearInterval(timer);
-  }, [reduced, intervalMs, clocks.length]);
+  }, [running, intervalMs, clocks.length]);
 
   const activeClock = reduced ? clocks.length - 1 : step;
 
   return (
     <div
+      ref={ref}
       role="img"
       aria-label={label}
       data-step={reduced ? "all" : step}

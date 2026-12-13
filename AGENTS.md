@@ -37,8 +37,8 @@ before grepping.
 | Design tokens           | `src/styles/theme.css`                        | Every colour, radius, shadow, tracking value (`@theme`)                                                                                                                        |
 | Reset + globals         | `src/styles/base.css`, `utilities.css`        | Preflight replacement; `below-lg`/`below-md` variants; `header-day` variant                                                                                                    |
 | Library code            | `src/lib/`                                    | `cn`, `css-vars`, `animations/` (GSAP entry, reveal presets, hooks), `seo/` (metadata + JSON-LD builders)                                                                      |
-| Shared types            | `src/types/links.ts`, `content.ts`            | `Href`, `SectionId`, `LinkGroup`, `ImageAsset`, `CtaContent`, …                                                                                                                |
-| Static assets           | `public/images/`                              | `brand/` (logo and mark SVGs), `clients/`, `lead-sources/`                                                                                                                     |
+| Shared types            | `src/types/links.ts`, `content.ts`            | `Href`, `SectionId`, `ImageAsset`, `CtaContent`, …                                                                                                                             |
+| Static assets           | `public/images/`                              | `brand/` (logo and mark SVGs), `lead-sources/`                                                                                                                                 |
 
 Section folder anatomy (`src/sections/industries/` and `src/sections/why-speed/` are good examples):
 
@@ -90,14 +90,16 @@ toolchain reason. Off Vercel, `@vercel/analytics` and `speed-insights` are not r
   `"use client"` (`SiteHeader`, `HeaderThemeSync`, `MobileNav`, `HeroIntro`, `LeadJourney`,
   `StoryScroller`, `QualifyChat`, `RepAlert`, `IndustryTour`, `MetaCompare`, `SpeedRace`,
   `FaqList`, `RevealOnScroll`, `SmoothScrollProvider`). Looping animations share the hooks in
-  `src/lib/animations` (`use-in-view`, `use-motion-ok`, `use-hover-focus-pause`). Never pass a function from a server component to
-  a client one — pass data (a `unit: "currency"` string, not a formatter).
+  `src/lib/animations` (`use-in-view`, `use-motion-ok`, `use-hover-focus-pause`). Never pass a
+  function from a server component to a client one — pass data (a `unit: "currency"` string,
+  not a formatter).
 - **Types:** strict + `noUncheckedIndexedAccess`; `readonly` on content/props interfaces; typed
   routes are on, so every `href` must be a real `Route` (`/`, `#anchor`, or an absolute URL).
 - **Numbers** shown on the page come from content files as fixed strings, so server and client
   render the same text; never call `toLocaleString()` without a locale.
-- **Derive, don't sync.** Computed values (the race step in `speed-race.ts`) are derived in render, not
-  `useEffect` + `setState`; the React Compiler and `react-hooks/set-state-in-effect` both assume it.
+- **Derive, don't sync.** Computed values (the race step in `speed-race.ts`) are derived in
+  render, not `useEffect` + `setState`; the React Compiler and `react-hooks/set-state-in-effect`
+  both assume it.
 
 ## Styling — Tailwind v4, CSS-first
 
@@ -123,9 +125,10 @@ toolchain reason. Off Vercel, `@vercel/analytics` and `speed-insights` are not r
   from `globals.css` so it compiles in the same Tailwind graph.
 - **Credentials and status labels:** "Meta Partner" and "Official WhatsApp Business API"
   are always a `TrustBadge` (glass pill with the mark), never plain text or a headline. Status
-  labels are `Chip` (`accent | hot | amber | done | neutral`); `hot` always carries the word
-  "Hot". The industry labels are card buttons (`IndustryCard`), not chips. Meta blue (`meta-blue`) appears only on Meta's own mark, and `wa-*`
-  only inside the WhatsApp mockups. No gradients other than the soft sage radial glows
+  labels are `Chip` (`accent | amber | heat | done | neutral`); `amber` and `heat` always carry
+  the word "Hot". The industry labels are card buttons (`IndustryCard`), not chips. Meta blue
+  (`meta-blue`) appears only on Meta's own mark, and `wa-*` only inside the WhatsApp mockups and
+  on WhatsApp's own mark. No gradients other than the soft sage radial glows
   (`bg-gradient-<section>` utilities).
 - **Font:** DM Sans through `next/font/google` as a variable font with the `opsz` axis (static
   weights render large headings about 12% wider and re-break lines), exposed as
@@ -145,8 +148,8 @@ toolchain reason. Off Vercel, `@vercel/analytics` and `speed-insights` are not r
   readable or focusable content animate `opacity` only: `autoAlpha` sets `visibility: hidden`,
   which drops the content from the tab order until it scrolls in. `autoAlpha` is fine for the
   above-the-fold hero intro and for `aria-hidden` decorative visuals (the `StoryScroller` stage).
-- The story pins with GSAP ScrollTrigger, not CSS `position: sticky`: `body` has `overflow-x:
-hidden`, which makes it the sticky container and the stage would never stick.
+- The story pins with GSAP ScrollTrigger, not CSS `position: sticky`: `body` has
+  `overflow-x: hidden`, which makes it the sticky container and the stage would never stick.
 - Below `lg`, with reduced motion, or without scripting, the story un-pins and stacks all four
   beats with their visuals; nothing may stay at `autoAlpha: 0`.
 - `motion/react` is used only by `MobileNav`; there is no shared preset file.
@@ -163,10 +166,10 @@ hidden`, which makes it the sticky container and the stage would never stick.
 ## Accessibility Baseline
 
 Mobile nav is `inert` + `aria-hidden` when closed, and the page behind it is `inert` while it is
-open. FAQ triggers have `aria-expanded/controls`
-with `role="region"` panels. Industry cards and the Meta toggle are buttons with `aria-pressed`;
-using one stops its auto-advance. Decorative
-emoji and icons are `aria-hidden`. One `<h1>`, one `<h2>` per section, `<h3>` inside.
+open. FAQ triggers have `aria-expanded/controls` with `role="region"` panels. Industry cards and
+the Meta toggle are buttons with `aria-pressed`; using one stops its auto-advance. Decorative
+emoji, icons and CTA arrows (`CtaContent.arrow`) are `aria-hidden`. One `<h1>`, one `<h2>` per
+section, `<h3>` inside.
 
 ## SEO
 

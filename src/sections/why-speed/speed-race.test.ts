@@ -2,18 +2,20 @@ import { describe, expect, it } from "vitest";
 import {
   FINISHED_STEP,
   fastFilled,
-  nextStep,
+  RACE_TOTAL_TICKS,
   outcomeVisible,
   rowVisible,
   slowLabelIndex,
   slowPercent,
+  stepAtTick,
 } from "./speed-race";
 
 describe("speed race steps", () => {
-  it("cycles 0 to 7 then wraps", () => {
-    expect(nextStep(0)).toBe(1);
-    expect(nextStep(6)).toBe(7);
-    expect(nextStep(7)).toBe(0);
+  it("plays two 0 to 7 loops then holds the finished step", () => {
+    expect(RACE_TOTAL_TICKS).toBe(16);
+    expect([0, 1, 7, 8, 9, 15].map(stepAtTick)).toEqual([0, 1, 7, 0, 1, 7]);
+    expect(stepAtTick(RACE_TOTAL_TICKS)).toBe(FINISHED_STEP);
+    expect(stepAtTick(RACE_TOTAL_TICKS + 100)).toBe(FINISHED_STEP);
   });
 
   it("reveals timeline rows one per step and outcomes from step 5", () => {

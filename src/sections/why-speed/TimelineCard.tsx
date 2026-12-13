@@ -72,7 +72,7 @@ export function TimelineCard({
               <span
                 aria-hidden="true"
                 className={cn(
-                  "mt-1 size-3 rounded-full",
+                  "mt-1 size-3 rounded-pill",
                   night ? "bg-sage" : slipping ? "bg-amber" : "bg-forest/25",
                 )}
               />

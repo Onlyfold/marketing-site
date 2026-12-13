@@ -1,4 +1,4 @@
-import type { Href } from "@/types/links";
+import type { CtaContent } from "@/types/content";
 
 /** One industry: its card, and the WhatsApp chat the panel shows while it is selected. */
 export interface Industry {
@@ -35,5 +35,5 @@ export interface ChatLabels {
 /** The "Not listed?" line and its demo link. */
 export interface NotListedContent {
   readonly text: string;
-  readonly cta: { readonly label: string; readonly href: Href };
+  readonly cta: CtaContent;
 }

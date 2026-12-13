@@ -121,7 +121,9 @@ export function SourcesToInbox() {
             <div className="text-[17px] font-semibold">{lead.name}</div>
             <div className="text-[13px] text-forest/68">{lead.source}</div>
           </div>
-          <Chip variant={lead.status.variant}>{lead.status.label}</Chip>
+          <Chip variant={lead.status.variant} tone="day">
+            {lead.status.label}
+          </Chip>
         </div>
         <dl className="mt-4 grid grid-cols-2 gap-2">
           {lead.fields.map((field, index) => {

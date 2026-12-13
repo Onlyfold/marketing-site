@@ -1,14 +1,9 @@
 "use client";
 
-import {
-  useEffect,
-  useRef,
-  useState,
-  useSyncExternalStore,
-  type ReactNode,
-} from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/animations/gsap";
 import { MOTION_OK } from "@/lib/animations/reveal-presets";
+import { useMotionOk } from "@/lib/animations/use-motion-ok";
 import { isUnderHeaderLine, setHeaderTheme } from "@/layout/site-header";
 import type { ThemeName } from "@/types/links";
 import { StoryPlayContext } from "./story-play-context";
@@ -28,15 +23,6 @@ const VISUAL_WIDTH = 560;
 const VISUAL_HEIGHT = 600;
 /** Vertical room kept for the header pill and breathing space around the visual. */
 const HEADER_ROOM = 160;
-
-function subscribe(onChange: () => void) {
-  const query = window.matchMedia(MOTION_OK);
-  query.addEventListener("change", onChange);
-  return () => query.removeEventListener("change", onChange);
-}
-
-const getMotionOk = () => window.matchMedia(MOTION_OK).matches;
-const getServerMotionOk = () => false;
 
 const REDUCED = "(prefers-reduced-motion: reduce)";
 
@@ -80,11 +66,7 @@ function beatAt(progress: number): StoryStep {
  */
 export function StoryScroller({ children }: { readonly children: ReactNode }) {
   const stage = useRef<HTMLDivElement>(null);
-  const animated = useSyncExternalStore(
-    subscribe,
-    getMotionOk,
-    getServerMotionOk,
-  );
+  const animated = useMotionOk();
   const [beat, setBeat] = useState<StoryStep>(1);
   const [ground, setGround] = useState<StoryStep | 0>(0);
   const [playing, setPlaying] = useState<readonly StoryStep[]>(NONE);
