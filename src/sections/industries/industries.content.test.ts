@@ -1,9 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { siteConfig } from "@/config/site";
 import { chatTranscript } from "./chat-transcript";
 import { industriesContent } from "./industries.content";
 
-const { industries, notListed, chat } = industriesContent;
+const { industries, chat } = industriesContent;
 
 describe("industries content", () => {
   it("lists the board's eight industries in order", () => {
@@ -33,10 +32,6 @@ describe("industries content", () => {
         expect(text.length).toBeGreaterThan(0);
       }
     }
-  });
-
-  it("sends 'Book a demo' to the shared demo link", () => {
-    expect(notListed.cta.href).toBe(siteConfig.links.demo);
   });
 
   it("writes the whole chat into the screen-reader transcript", () => {

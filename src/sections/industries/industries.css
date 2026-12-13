@@ -13,12 +13,3 @@
     }
   }
 }
-
-/* The mobile card row scrolls sideways without a visible scrollbar. */
-@utility scrollbar-none {
-  scrollbar-width: none;
-
-  &::-webkit-scrollbar {
-    display: none;
-  }
-}

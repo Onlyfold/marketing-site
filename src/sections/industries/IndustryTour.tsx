@@ -7,11 +7,7 @@ import { useMotionOk } from "@/lib/animations/use-motion-ok";
 import { chatTranscript } from "./chat-transcript";
 import { IndustryCard } from "./IndustryCard";
 import { IndustryChat } from "./IndustryChat";
-import type {
-  ChatLabels,
-  Industry,
-  NotListedContent,
-} from "./industries.types";
+import type { ChatLabels, Industry } from "./industries.types";
 import {
   chatStage,
   FULL_CHAT_TICK,
@@ -23,14 +19,12 @@ import {
   tourStart,
   tourTick,
 } from "./industry-tour";
-import { NotListed } from "./NotListed";
-import { useRowSwipe } from "./use-row-swipe";
+import { useRowSwipe } from "@/lib/animations/use-row-swipe";
 
 interface IndustryTourProps {
   readonly industries: readonly Industry[];
   readonly pickerLabel: string;
   readonly chat: ChatLabels;
-  readonly notListed: NotListedContent;
 }
 
 /**
@@ -43,7 +37,6 @@ export function IndustryTour({
   industries,
   pickerLabel,
   chat,
-  notListed,
 }: IndustryTourProps) {
   const ref = useRef<HTMLDivElement>(null);
   const animated = useMotionOk();
@@ -123,15 +116,9 @@ export function IndustryTour({
             />
           ))}
         </div>
-        <NotListed content={notListed} className="mt-5 below-md:hidden" />
       </div>
 
       <IndustryChat industry={current} stage={chatStage(k)} labels={chat} />
-
-      <NotListed
-        content={notListed}
-        className="hidden basis-full text-[15px]/[22px] below-md:block"
-      />
 
       {/* Announces only the visitor's own picks, never the self-running tour. */}
       <p className="sr-only" aria-live="polite">

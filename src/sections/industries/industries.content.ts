@@ -1,9 +1,4 @@
-import { siteConfig } from "@/config/site";
-import type {
-  ChatLabels,
-  Industry,
-  NotListedContent,
-} from "./industries.types";
+import type { ChatLabels, Industry } from "./industries.types";
 
 export const industriesContent = {
   eyebrow: "Industries",
@@ -11,14 +6,6 @@ export const industriesContent = {
   description: "Pick yours. See the first two minutes.",
   /** Accessible name of the card group. */
   pickerLabel: "Choose an industry",
-  notListed: {
-    text: "Not listed? If your buyers message you, it works for you.",
-    cta: {
-      label: "Book a demo",
-      arrow: "→",
-      href: siteConfig.links.demo,
-    },
-  },
   chat: {
     status: "Replies instantly · Onlyfold AI",
     read: "✓✓",
@@ -133,7 +120,6 @@ export const industriesContent = {
   readonly title: string;
   readonly description: string;
   readonly pickerLabel: string;
-  readonly notListed: NotListedContent;
   readonly chat: ChatLabels;
   readonly industries: readonly Industry[];
 };

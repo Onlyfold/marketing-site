@@ -7,15 +7,8 @@ import { IndustryTour } from "./IndustryTour";
 
 /** Day section: eight industry cards that tour themselves, driving a WhatsApp chat beside them. */
 export function Industries() {
-  const {
-    eyebrow,
-    title,
-    description,
-    pickerLabel,
-    notListed,
-    chat,
-    industries,
-  } = industriesContent;
+  const { eyebrow, title, description, pickerLabel, chat, industries } =
+    industriesContent;
 
   return (
     <Section
@@ -38,7 +31,6 @@ export function Industries() {
             industries={industries}
             pickerLabel={pickerLabel}
             chat={chat}
-            notListed={notListed}
           />
         </RevealOnScroll>
       </Container>

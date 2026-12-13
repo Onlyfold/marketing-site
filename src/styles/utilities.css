@@ -14,3 +14,12 @@
    (or without JS) the attribute is absent, so fall back to the first element in <main>:
    a day-ground page such as the legal pages gets the day header from the first paint. */
 @custom-variant header-day (:root:is([data-header-theme="day"], :not([data-header-theme]):has(main > [data-header-theme="day"]:first-child)) &);
+
+/* Sideways card rows on phones (industries, hero journey) scroll without a visible scrollbar. */
+@utility scrollbar-none {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
