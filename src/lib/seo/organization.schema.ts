@@ -14,7 +14,7 @@ export function organizationSchema(): JsonLdNode {
     url: siteConfig.url,
     logo: {
       "@type": "ImageObject",
-      url: `${siteConfig.url}/images/brand-logo.svg`,
+      url: `${siteConfig.url}/images/brand/onlyfold-logo-forest.svg`,
       width: 1044,
       height: 202,
     },

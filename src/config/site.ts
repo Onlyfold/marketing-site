@@ -1,36 +1,39 @@
 import type { Href, SocialLink } from "@/types/links";
 import { env } from "./env";
+import { whatsAppChatUrl } from "./whatsapp-chat-url";
+
+const contact = {
+  phone: "+917209609521",
+  email: "support@onlyfold.com",
+} as const;
 
 /**
  * Cross-cutting site configuration: identity, canonical URL, shared links and
  * SEO defaults. Section copy lives next to each section in `*.content.ts`.
  */
 export const siteConfig = {
-  name: "Onlyfold",
+  name: "Onlyfold AI",
   url: env.siteUrl,
-  title: "Onlyfold | Turn conversations into closed deals",
+  title: "Onlyfold AI | Don't lose leads you've already paid for",
   description:
-    "Automate your business with AI Sales & Customer Support System on WhatsApp.",
+    "AI that replies, qualifies and follows up on WhatsApp, so your team only talks to buyers.",
   locale: "en_US",
   /** Locale used for every number shown on the page (deterministic across server and client). */
   numberLocale: "en-US",
 
-  contact: {
-    phone: "+917209609521",
-    email: "support@onlyfold.com",
-  },
+  contact,
 
   /**
    * Shared destinations used by CTAs across sections.
-   * `#demo` and `#reviews` match the reference site and currently have no target
-   * section; point them at real pages/anchors here when those exist.
+   * `demo` is the WhatsApp click-to-chat link every "Book a demo" CTA uses.
    */
   links: {
     home: "/",
-    demo: "#demo",
-    trial: "#trial",
-    pricing: "#pricing",
-    reviews: "#reviews",
+    demo: whatsAppChatUrl(contact.phone, "I'd like a demo of Onlyfold AI"),
+    story: "#story",
+    metaLoop: "#meta-loop",
+    roi: "#roi",
+    faq: "#faq",
     privacy: "/privacy",
     terms: "/terms",
     dataDeletion: "/data-deletion",
@@ -63,7 +66,7 @@ export const siteConfig = {
     ],
     /** e.g. "@onlyfold" — omitted from twitter cards when undefined. */
     twitterHandle: undefined as string | undefined,
-    ogImageAlt: "Onlyfold — Don't lose leads you've already paid for.",
+    ogImageAlt: "Onlyfold AI — Don't lose leads you've already paid for.",
   },
 
   smoothScroll: {

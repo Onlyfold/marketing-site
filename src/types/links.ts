@@ -3,15 +3,22 @@ import type { Route } from "next";
 /** Any href the site links to: internal routes, same-page anchors or absolute URLs. */
 export type Href = Route;
 
-/** Ids of the on-page sections. Kept identical to the reference site for anchor parity. */
+/** Ids of the on-page sections. */
 export type SectionId =
   | "hero"
-  | "features"
+  | "story"
   | "industries"
-  | "integrations"
-  | "pricing"
+  | "meta-loop"
+  | "roi"
   | "faq"
-  | "trial";
+  | "closing-cta"
+  | LegacySectionId;
+
+/** Ids still used by sections that have not been rebuilt yet. Removed in Task 12. */
+type LegacySectionId = "features" | "integrations" | "pricing" | "trial";
+
+/** Colour theme of a surface: dark (night) or light (day). */
+export type ThemeName = "night" | "day";
 
 export interface LinkItem {
   readonly label: string;

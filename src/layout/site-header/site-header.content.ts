@@ -36,14 +36,14 @@ export const navItems: readonly NavItem[] = [
       { label: "WhatsApp conversion API", href: "#whatsapp-conversion-api" },
     ],
   },
-  { kind: "link", label: "Customer Reviews", href: siteConfig.links.reviews },
-  { kind: "link", label: "Pricing", href: siteConfig.links.pricing },
+  { kind: "link", label: "Customer Reviews", href: siteConfig.links.demo },
+  { kind: "link", label: "Pricing", href: siteConfig.links.demo },
 ];
 
 export const navActions: readonly NavAction[] = [
   {
     label: "Start Free Trial",
-    href: siteConfig.links.trial,
+    href: siteConfig.links.demo,
     variant: "outline",
   },
   { label: "Request demo", href: siteConfig.links.demo, variant: "primary" },
