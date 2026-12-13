@@ -9,13 +9,30 @@ import type { ThemeName } from "@/types/links";
 const PIN_QUERY =
   "(min-width: 64rem) and (prefers-reduced-motion: no-preference)";
 
-/** Timeline progress at which the stage, and the header over it, turn day. */
-const DAY_FROM = 0.6;
+/** Timeline length: one unit per beat, boundaries at 1, 2 and 3. */
+const BEATS = 4;
+
+/** Beat cross-fades start this far before each boundary and last `FADE`. */
+const FADE_LEAD = 0.2;
+const FADE = 0.3;
+
+/**
+ * Night to morning happens inside the beat 3 to 4 cross-fade, so beat 3 rests on ink
+ * and beat 4 on mist; no beat is read on a mid-grey ground.
+ */
+const GROUND_FROM = 3 - FADE_LEAD;
+const GROUND_TO = GROUND_FROM + FADE;
+
+/** Progress at which the stage, and the header over it, turn day: the scrub's midpoint. */
+const DAY_FROM = (GROUND_FROM + GROUND_TO) / 2 / BEATS;
 
 /**
  * Pins the story for four viewports on wide screens with motion allowed: beat texts
- * cross-fade, the visual swaps per beat, and the ground scrubs from ink to mist across
- * beats 3–4. Elsewhere it renders the stacked beats untouched.
+ * cross-fade, the visual swaps per beat, and the ground scrubs from ink to mist between
+ * beats 3 and 4. Elsewhere it renders the stacked beats untouched.
+ *
+ * Beat texts fade with `opacity` only, never `visibility`, so all four stay in the
+ * accessibility tree while pinned; the aria-hidden visuals use `autoAlpha`.
  *
  * Night or day is written to the stage (`data-story-tone`, read by the colour classes)
  * and to the section's `data-header-theme`, so HeaderThemeSync reads the current value
@@ -51,12 +68,12 @@ export function StoryScroller({ children }: { readonly children: ReactNode }) {
 
         // One unit per beat; boundaries at 1, 2 and 3.
         const timeline = gsap.timeline({
-          defaults: { duration: 0.3, ease: "power2.inOut" },
+          defaults: { duration: FADE, ease: "power2.inOut" },
           onUpdate: () => applyTone(timeline.progress()),
           scrollTrigger: {
             trigger: element,
             start: "top top",
-            end: () => `+=${window.innerHeight * 4}`,
+            end: () => `+=${window.innerHeight * BEATS}`,
             pin: true,
             scrub: 0.5,
             invalidateOnRefresh: true,
@@ -65,24 +82,23 @@ export function StoryScroller({ children }: { readonly children: ReactNode }) {
           },
         });
 
-        // Night to morning across beats 3–4; the midpoint (2.4 of 4) is DAY_FROM.
         timeline.fromTo(
           q("[data-story-ground]"),
           { opacity: 0 },
-          { opacity: 1, duration: 1.2, ease: "none" },
-          1.8,
+          { opacity: 1, duration: GROUND_TO - GROUND_FROM, ease: "none" },
+          GROUND_FROM,
         );
 
         beats.forEach((beat, index) => {
           const previous = beats[index - 1];
           if (!previous) return;
           timeline
-            .to(previous, { autoAlpha: 0, y: -24 }, index - 0.2)
+            .to(previous, { opacity: 0, y: -24 }, index - FADE_LEAD)
             .fromTo(
               beat,
-              { autoAlpha: 0, y: 24 },
-              { autoAlpha: 1, y: 0 },
-              index - 0.05,
+              { opacity: 0, y: 24 },
+              { opacity: 1, y: 0 },
+              index - FADE_LEAD + FADE / 2,
             );
         });
 
@@ -139,7 +155,7 @@ export function StoryScroller({ children }: { readonly children: ReactNode }) {
             { autoAlpha: 1, scale: 1, duration: 0.2, ease: "back.out(2.5)" },
             3.8,
           )
-          .set({}, {}, 4);
+          .set({}, {}, BEATS);
 
         // Layout settles only once every trigger has refreshed (load, resize, re-pin):
         // re-apply then, so the header matches a stage that was already mid-scrub.

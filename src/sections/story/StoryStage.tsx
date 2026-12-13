@@ -19,7 +19,8 @@ const VISUALS: Record<StoryBeatId, ComponentType> = {
 /**
  * Beats and their visuals in reading order (text, then visual). Stacked by default, as
  * two-column rows from `lg`; when pinned (`story-pin:`) every beat shares the left cell
- * and every visual the right one, and all but the first start hidden for StoryScroller.
+ * and every visual the right one, and all but the first start transparent for
+ * StoryScroller (beats by opacity only, so assistive tech still reads them).
  */
 export function StoryStage() {
   const { beats } = storyContent;
@@ -34,8 +35,7 @@ export function StoryStage() {
 
       {beats.map((beat, index) => {
         const Visual = VISUALS[beat.id];
-        const hiddenUntilPinned =
-          index > 0 && "story-pin:invisible story-pin:opacity-0";
+        const later = index > 0;
 
         return (
           <Fragment key={beat.id}>
@@ -45,8 +45,9 @@ export function StoryStage() {
               total={beats.length}
               className={cn(
                 "story-pin:col-start-1 story-pin:row-start-1",
-                index > 0 && "mt-16 lg:mt-0",
-                hiddenUntilPinned,
+                later && "mt-16 lg:mt-0",
+                // Opacity only: hidden beats stay in the accessibility tree.
+                later && "story-pin:opacity-0",
               )}
             />
             <div
@@ -54,7 +55,7 @@ export function StoryStage() {
               aria-hidden="true"
               className={cn(
                 "grid min-h-[560px] place-items-center rounded-card-lg bg-gradient-story-stage below-md:min-h-[420px] story-pin:col-start-2 story-pin:row-start-1 story-pin:bg-none",
-                hiddenUntilPinned,
+                later && "story-pin:invisible story-pin:opacity-0",
               )}
             >
               <Visual />
