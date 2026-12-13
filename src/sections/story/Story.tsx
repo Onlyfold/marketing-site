@@ -1,30 +1,50 @@
-import { Container } from "@/components/ui/Container";
+import type { ComponentType } from "react";
 import { Section } from "@/components/ui/Section";
-import { SectionHeading } from "@/components/ui/SectionHeading";
+import { StoryBeat } from "./StoryBeat";
 import { StoryScroller } from "./StoryScroller";
-import { StoryStage } from "./StoryStage";
 import { storyContent } from "./story.content";
+import type { StoryBeatId } from "./story.types";
+import { FollowUpTimeline } from "./visuals/FollowUpTimeline";
+import { QualifyChat } from "./visuals/QualifyChat";
+import { RepAlert } from "./visuals/RepAlert";
+import { SourcesToInbox } from "./visuals/SourcesToInbox";
 
-/** "Meet Rohan": one lead followed from ad click to closed, in four beats. */
+const VISUALS: Record<StoryBeatId, ComponentType> = {
+  capture: SourcesToInbox,
+  qualify: QualifyChat,
+  alert: RepAlert,
+  followup: FollowUpTimeline,
+};
+
+/**
+ * "Meet Rohan": one lead followed from ad tap to booked, in four beats. Wide screens with
+ * motion pin one stage and step through the beats; elsewhere the beats stack, each on its
+ * own ground.
+ */
 export function Story() {
-  const { heading } = storyContent;
+  const { heading, beats } = storyContent;
 
   return (
     <Section
       id="story"
       theme="night"
-      className="relative overflow-x-clip bg-ink pb-32 below-md:pb-24 story-pin:pb-0"
+      className="relative overflow-x-clip bg-ink"
     >
-      <Container className="max-w-[1200px] px-5 md:px-6">
-        <SectionHeading
-          tone="night"
-          eyebrow={heading.eyebrow}
-          title={heading.title}
-          description={heading.description}
-        />
-      </Container>
       <StoryScroller>
-        <StoryStage />
+        {/* Pinned: copy left (h2, then the beats' copy in one cell), visuals right. */}
+        <div className="story-pin:mx-auto story-pin:grid story-pin:w-full story-pin:max-w-[1328px] story-pin:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] story-pin:grid-rows-[1fr_auto_auto_1fr] story-pin:gap-x-16 story-pin:px-16">
+          {beats.map((beat) => {
+            const Visual = VISUALS[beat.id];
+            return (
+              <StoryBeat
+                key={beat.id}
+                beat={beat}
+                heading={beat.step === 1 ? heading : undefined}
+                visual={<Visual />}
+              />
+            );
+          })}
+        </div>
       </StoryScroller>
     </Section>
   );

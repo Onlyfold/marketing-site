@@ -1,106 +1,82 @@
-import Image from "next/image";
+"use client";
+
+import { Chip } from "@/components/ui/Chip";
 import { cn } from "@/lib/cn";
-import { StoryChip } from "../StoryChip";
-import { storyTone } from "../story-tone";
-import { chatContent, storyMark } from "../story.content";
+import { CHAT_LOOP, chatFrame } from "../story-loops";
+import { chatContent } from "../story.content";
+import { useStoryLoop } from "../use-story-loop";
 
-const BUBBLE =
-  "max-w-[82%] rounded-[10px] px-2.5 pt-[7px] pb-1.5 text-[13px]/[18px] text-wa-ink shadow-bubble";
-const META = "mt-0.5 block text-right text-[10.5px]/3 text-wa-muted";
+const { business, status, messages, chips } = chatContent;
 
-/** Beat 2: the WhatsApp chat in which Onlyfold AI qualifies Rohan, and the lead turning hot. */
+const SIDE = {
+  in: "self-start bg-white",
+  out: "self-end bg-wa-bubble-out",
+} as const;
+
+/**
+ * Beat 2: the WhatsApp chat in which Onlyfold AI qualifies Rohan. While beat 2 plays, each
+ * message is typed, then lands; the "Hot lead" and "Qualified" chips follow, hold, and the
+ * chat restarts. Otherwise it shows the whole chat with both chips.
+ */
 export function QualifyChat() {
-  const { business, status, messages, ticks, quickReplies, composer, lead } =
-    chatContent;
+  const tick = useStoryLoop(2, CHAT_LOOP);
+  const frame = chatFrame(tick, messages);
+  const playing = tick !== null;
 
   return (
-    <div className="relative pb-6">
-      <div className="w-[300px] rounded-card-lg bg-phone-frame p-2.5 shadow-float">
-        <div className="flex h-[500px] flex-col overflow-hidden rounded-card bg-wa-wallpaper">
-          <div className="flex items-center gap-2.5 bg-wa-header px-3.5 pt-6 pb-3 text-white">
-            <span className="grid size-8 flex-none place-items-center rounded-pill bg-ink">
-              <Image
-                {...storyMark}
-                alt={storyMark.alt}
-                className="size-[18px]"
-                sizes="18px"
-              />
-            </span>
-            <div>
-              <div className="text-sm/[18px] font-semibold">{business}</div>
-              <div className="text-[11px]/[14px] text-white/80">{status}</div>
-            </div>
-          </div>
+    <div className="h-[600px] w-[330px] flex-none rounded-phone bg-phone-frame p-2.5 shadow-story-phone below-md:[zoom:0.82]">
+      <div className="flex h-full flex-col overflow-hidden rounded-screen bg-wa-wallpaper">
+        <div className="flex items-center gap-2.5 bg-wa-header px-4 pt-9 pb-3 text-white">
+          <span className="size-[34px] flex-none rounded-pill bg-sage" />
+          <span>
+            <span className="block text-[15px] font-semibold">{business}</span>
+            <span className="block text-[11px] opacity-80">{status}</span>
+          </span>
+        </div>
 
-          <div className="flex flex-1 flex-col gap-1.5 p-3">
-            {messages.map((message) => (
-              <div
-                key={message.text}
-                data-story-bubble
-                className={cn(
-                  BUBBLE,
-                  message.from === "in"
-                    ? "self-start rounded-tl-sm bg-white"
-                    : "self-end rounded-tr-sm bg-wa-bubble-out",
-                )}
-              >
-                {message.text}
-                <span className={META}>
-                  {message.time}
-                  {message.from === "out" && (
-                    <>
-                      {" "}
-                      <b className="font-normal text-wa-tick">{ticks}</b>
-                    </>
-                  )}
-                </span>
-              </div>
-            ))}
+        <div className="flex flex-1 flex-col gap-2 p-3.5 text-sm/[19px] text-wa-ink">
+          {messages.slice(0, frame.shown).map((message) => (
             <div
-              data-story-bubble
-              className="flex flex-wrap justify-end gap-1.5"
+              key={message.text}
+              className={cn(
+                "max-w-[80%] rounded-bubble px-2.5 py-[7px]",
+                SIDE[message.from],
+                message.from === "in"
+                  ? "origin-bottom-left"
+                  : "origin-bottom-right",
+                playing && "animate-story-pop",
+              )}
             >
-              {quickReplies.map((reply) => (
-                <span
-                  key={reply}
-                  className="rounded-pill bg-white px-2.5 py-1.5 text-xs/[14px] font-medium text-wa-header ring-1 ring-wa-header/25 ring-inset"
-                >
-                  {reply}
-                </span>
-              ))}
+              {message.text}
             </div>
-          </div>
+          ))}
 
-          <div className="flex items-center gap-2 px-2.5 pt-2 pb-3.5">
-            <span className="flex h-9 flex-1 items-center rounded-pill bg-white px-3.5 text-[13px]/none text-wa-muted">
-              {composer}
-            </span>
-            <span className="size-9 rounded-pill bg-wa-mic" />
+          {frame.typing && (
+            <div
+              className={cn(
+                "flex gap-1 rounded-bubble px-3 py-[9px]",
+                SIDE[frame.typing],
+              )}
+            >
+              <span className="size-1.5 rounded-pill bg-wa-typing" />
+              <span className="size-1.5 rounded-pill bg-wa-typing opacity-70" />
+              <span className="size-1.5 rounded-pill bg-wa-typing opacity-40" />
+            </div>
+          )}
+
+          <div
+            className={cn(
+              "mt-auto flex gap-1.5 self-center transition-[opacity,translate] duration-400",
+              frame.chips ? "opacity-100" : "translate-y-2 opacity-0",
+            )}
+          >
+            {chips.map((chip) => (
+              <Chip key={chip.label} variant={chip.variant}>
+                {chip.label}
+              </Chip>
+            ))}
           </div>
         </div>
-      </div>
-
-      <div
-        data-story-lead-tag
-        className={cn(
-          "absolute bottom-0 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-pill py-1.5 pr-2 pl-1.5 whitespace-nowrap shadow-float ring-1 ring-inset",
-          storyTone.card,
-        )}
-      >
-        <span
-          className={cn(
-            "grid size-7 place-items-center rounded-pill text-xs/none font-semibold",
-            storyTone.accentSoft,
-          )}
-        >
-          {lead.initials}
-        </span>
-        <span className={cn("text-[13px]/[18px] font-medium", storyTone.text)}>
-          {lead.name}
-        </span>
-        {lead.chips.map((chip) => (
-          <StoryChip key={chip.label} status={chip} />
-        ))}
       </div>
     </div>
   );

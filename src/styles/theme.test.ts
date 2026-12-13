@@ -21,6 +21,10 @@ describe("brand tokens", () => {
     ["color-line", "#e5e5e5"],
     ["color-mint", "#dcfce7"],
     ["color-glass", "rgb(41 58 50 / 0.8)"],
+    ["color-story-1", "#162622"],
+    ["color-story-2", "#1f3630"],
+    ["color-story-3", "#2c4a42"],
+    ["color-story-4", "#dce6e0"],
   ])("%s is %s", (name, value) => expect(token(name)).toBe(value));
 
   it("uses DM Sans", () => {

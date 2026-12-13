@@ -46,7 +46,18 @@
   --color-wa-tick: #53bdeb;
   --color-wa-ink: #111b21;
   --color-wa-muted: #667781;
+  --color-wa-typing: #8696a0; /* typing-indicator dots */
   --color-phone-frame: #0b0f0e; /* story phone bezel */
+
+  /* Story grounds, one per beat: night steps lighter, beat 4 is day */
+  --color-story-1: #162622;
+  --color-story-2: #1f3630;
+  --color-story-3: #2c4a42;
+  --color-story-4: #dce6e0;
+
+  /* Lead-source tiles drawn inline (website and phone marks) */
+  --color-source-web: #7c3aed;
+  --color-source-call: #3b82f6;
 
   /* --- Radii (replaces Tailwind's scale so rounded-lg = 12px as in the design) --- */
   --radius-*: initial;
@@ -59,6 +70,13 @@
   --radius-card: 20px;
   --radius-card-md: 24px;
   --radius-card-lg: 28px;
+  /* Story mockups */
+  --radius-icon: 6px;
+  --radius-bubble: 9px;
+  --radius-tile: 14px;
+  --radius-alert: 22px;
+  --radius-screen: 36px;
+  --radius-phone: 44px;
 
   /* --- Shadows, named by use --- */
   --shadow-slider-thumb: 0 2px 8px rgb(20 36 31 / 0.2);
@@ -71,6 +89,10 @@
   --shadow-traveller: 0 6px 20px rgb(0 0 0 / 0.35);
   --shadow-bubble: 0 1px 0.5px rgb(11 20 26 / 0.13);
   --shadow-header-pill: 0 12px 32px -10px rgb(20 36 31 / 0.2);
+  --shadow-story-card: 0 30px 60px rgb(0 0 0 / 0.35);
+  --shadow-story-card-day: 0 30px 60px rgb(21 30 28 / 0.16);
+  --shadow-story-phone: 0 40px 80px rgb(0 0 0 / 0.4);
+  --shadow-story-alert: 0 12px 30px rgb(0 0 0 / 0.35);
 
   /* --- Typography: sizes are Tailwind's defaults; the design relies on line-height: normal --- */
   --text-xs--line-height: normal;
@@ -102,15 +124,16 @@
   --text-body--line-height: 24px;
   --text-label: 13px;
   --text-label--line-height: 16px;
-  --text-beat: 32px;
-  --text-beat--line-height: 38px;
-  --text-beat-sm: 26px;
-  --text-beat-sm--line-height: 32px;
+  --text-beat: 40px;
+  --text-beat--line-height: 46px;
+  --text-beat-sm: 30px;
+  --text-beat-sm--line-height: 36px;
 
   --tracking-display: -0.03em;
   --tracking-h3: -0.01em;
   --tracking-label: 0.08em;
-  --tracking-beat: -0.025em;
+  --tracking-beat: -1.2px;
+  --tracking-lock-clock: -2px;
 
   /* CSS `ease` (Tailwind's ease-in-out is a different curve) */
   --ease-base: ease;

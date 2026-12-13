@@ -1,72 +1,61 @@
 import { CheckIcon } from "@/components/icons/CheckIcon";
-import { cn } from "@/lib/cn";
-import { StoryChip } from "../StoryChip";
-import { storyTone } from "../story-tone";
+import { Chip } from "@/components/ui/Chip";
 import { followUpContent } from "../story.content";
-import type { TimelineState } from "../story.types";
 
-const DOT: Record<TimelineState, string> = {
-  done: storyTone.accentFill,
-  now: cn("ring-2 ring-inset", storyTone.card, storyTone.accentRing),
-  next: cn("ring-2 ring-inset", storyTone.card, storyTone.trackRing),
-};
+const { initials, name, label, steps, booked } = followUpContent;
 
-/** Beat 4: the follow-up sequence for Rohan, ending in a closed deal. */
+/** Board stagger: the steps tick in 0.4s apart, the booking lands last. */
+const stepDelay = (index: number) => ({
+  animationDelay: `${0.2 + index * 0.4}s`,
+});
+
+/** Beat 4: every follow-up done, ending booked. Ticks in step by step while beat 4 plays. */
 export function FollowUpTimeline() {
-  const { name, closed, steps } = followUpContent;
-
   return (
-    <div
-      className={cn(
-        "w-full max-w-[360px] rounded-card p-6 shadow-float ring-1 ring-inset",
-        storyTone.card,
-      )}
-    >
-      <div className="flex items-center justify-between gap-3">
-        <div className={cn("text-lg/6 font-medium", storyTone.text)}>
-          {name}
-        </div>
-        <span data-story-closed className="inline-flex">
-          <StoryChip status={closed} />
+    <div className="w-[420px] max-w-full rounded-card-lg bg-white p-6 text-forest shadow-story-card-day below-md:w-full">
+      <div className="flex items-center gap-3">
+        <span className="grid size-10 flex-none place-items-center rounded-pill bg-forest text-sm font-semibold text-sage">
+          {initials}
         </span>
+        <div className="text-[17px] font-semibold">{name}</div>
+        <span className="ml-auto text-xs text-forest/68">{label}</span>
       </div>
-      <ol
-        className={cn(
-          "relative mt-4 grid gap-4 before:absolute before:top-2 before:bottom-2 before:left-[11px] before:w-0.5 before:content-['']",
-          storyTone.ruleBefore,
-        )}
-      >
-        {steps.map((step) => (
+
+      <ol className="mt-[18px] flex flex-col">
+        {steps.map((step, index) => (
           <li
             key={step.title}
-            data-story-step
-            className="relative grid grid-cols-[24px_1fr_auto] items-start gap-3"
+            className="flex gap-3 border-t border-forest/12 py-2.5 story-pin:group-data-[play=4]/story:animate-story-in"
+            style={stepDelay(index)}
           >
-            <span
-              className={cn(
-                "relative grid size-6 place-items-center rounded-pill",
-                DOT[step.state],
-              )}
-            >
-              {step.state === "done" && <CheckIcon className="size-3" />}
-              {step.state === "now" && (
-                <span
-                  className={cn("size-2 rounded-pill", storyTone.accentBg)}
-                />
-              )}
+            <span className="grid size-[22px] flex-none place-items-center rounded-pill bg-green-deep text-white">
+              <CheckIcon className="size-3" />
             </span>
-            <div>
-              <div className={cn("text-sm/[18px] font-medium", storyTone.text)}>
-                {step.title}
-              </div>
-              <div className={cn("text-xs/4", storyTone.muted)}>
-                {step.when}
-              </div>
+            <div className="flex-1">
+              <div className="text-[15px] font-medium">{step.title}</div>
+              <div className="text-xs text-forest/68">{step.when}</div>
             </div>
-            <StoryChip status={step.status} />
+            <Chip variant="done" className="self-center">
+              {step.status}
+            </Chip>
           </li>
         ))}
       </ol>
+
+      <div
+        className="mt-3 flex items-center gap-3 rounded-card bg-forest px-[18px] py-4 text-white story-pin:group-data-[play=4]/story:animate-story-in"
+        style={{ animationDelay: "2.2s" }}
+      >
+        <span className="grid size-9 flex-none place-items-center rounded-pill bg-sage text-ink">
+          <CheckIcon className="size-[18px]" />
+        </span>
+        <div>
+          <div className="text-xs font-semibold tracking-label text-sage uppercase">
+            {booked.label}
+          </div>
+          <div className="text-lg font-semibold">{booked.deal}</div>
+        </div>
+      </div>
     </div>
   );
 }

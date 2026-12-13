@@ -1,46 +1,61 @@
 "use client";
 
-import { useRef, type ReactNode } from "react";
+import { useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/animations/gsap";
 import { isUnderHeaderLine, setHeaderTheme } from "@/layout/site-header";
 import type { ThemeName } from "@/types/links";
+import { StoryPlayContext } from "./story-play-context";
+import type { StoryStep } from "./story.types";
 
 /** Same condition as the `story-pin:` CSS variant in story.css; keep them identical. */
 const PIN_QUERY =
   "(min-width: 64rem) and (min-height: 40rem) and (prefers-reduced-motion: no-preference) and (scripting: enabled)";
 
-/** Timeline length: one unit per beat, boundaries at 1, 2 and 3. */
 const BEATS = 4;
 
-/** Beat cross-fades start this far before each boundary and last `FADE`. */
-const FADE_LEAD = 0.2;
-const FADE = 0.3;
+/** Scroll distance each beat holds the stage for, in viewport heights. */
+const SCROLL_PER_BEAT = 0.85;
+
+/** Widest and tallest visual (beat 1's sources, the phones); the stage scales them to fit. */
+const VISUAL_WIDTH = 560;
+const VISUAL_HEIGHT = 600;
+/** Vertical room kept for the header pill and breathing space around the visual. */
+const HEADER_ROOM = 160;
+
+function subscribe(onChange: () => void) {
+  const query = window.matchMedia(PIN_QUERY);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+}
+
+const getPinned = () => window.matchMedia(PIN_QUERY).matches;
+const getServerPinned = () => false;
+
+/** Beat on screen at `progress` through the pinned distance: an equal share each. */
+function beatAt(progress: number): StoryStep {
+  return Math.min(BEATS, Math.floor(progress * BEATS) + 1) as StoryStep;
+}
 
 /**
- * Night to morning happens inside the beat 3 to 4 cross-fade, so beat 3 rests on ink
- * and beat 4 on mist; no beat is read on a mid-grey ground.
- */
-const GROUND_FROM = 3 - FADE_LEAD;
-const GROUND_TO = GROUND_FROM + FADE;
-
-/** Progress at which the stage, and the header over it, turn day: the scrub's midpoint. */
-const DAY_FROM = (GROUND_FROM + GROUND_TO) / 2 / BEATS;
-
-/**
- * Pins the story for four viewports on wide screens with motion allowed: beat texts
- * cross-fade, the visual swaps per beat, and the ground scrubs from ink to mist between
- * beats 3 and 4. Elsewhere it renders the stacked beats untouched.
+ * The story's stage. On wide screens with motion allowed it is a full-height stage that GSAP
+ * pins (not CSS sticky: `overflow-x: hidden` on `body` would make it the sticky container) for
+ * `SCROLL_PER_BEAT` viewports per beat: scrolling steps it through the beats (`data-beat`), the ground
+ * steps with them (`data-ground`, 0 = ink until the stage locks), and the copy and visuals
+ * cross-fade in CSS. Elsewhere it is a plain wrapper and the beats stack.
  *
- * Beat texts fade with `opacity` only, never `visibility`, so all four stay in the
- * accessibility tree while pinned; the aria-hidden visuals use `autoAlpha`.
+ * It also provides which beat's visual may play (`data-play` and StoryPlayContext): only
+ * the beat on screen, only while the section is in view, only when pinned.
  *
- * Night or day is written to the stage (`data-story-tone`, read by the colour classes)
- * and to the section's `data-header-theme`, so HeaderThemeSync reads the current value
- * when the section re-enters from either side; while the section is under the header
- * the header is set directly.
+ * The header reads the story as day on beat 4: the section's `data-header-theme` is
+ * rewritten as the ground (pinned) or the stacked beat 4 (elsewhere) crosses the header
+ * line, so HeaderThemeSync reads the current value when the section re-enters.
  */
 export function StoryScroller({ children }: { readonly children: ReactNode }) {
   const stage = useRef<HTMLDivElement>(null);
+  const animated = useSyncExternalStore(subscribe, getPinned, getServerPinned);
+  const [beat, setBeat] = useState<StoryStep>(1);
+  const [ground, setGround] = useState<StoryStep | 0>(0);
+  const [live, setLive] = useState(false);
 
   useGSAP(
     () => {
@@ -48,143 +63,111 @@ export function StoryScroller({ children }: { readonly children: ReactNode }) {
       const section = element?.closest<HTMLElement>("[data-header-theme]");
       if (!element || !section) return;
 
+      const applyTheme = (theme: ThemeName) => {
+        if (section.dataset.headerTheme === theme) return;
+        section.dataset.headerTheme = theme;
+        if (isUnderHeaderLine(section)) setHeaderTheme(theme);
+      };
+
       const media = gsap.matchMedia();
 
       media.add(PIN_QUERY, () => {
-        const q = gsap.utils.selector(element);
-        const beats = q("[data-story-beat]");
-        const [capture, qualify, repAlert, followup] = q("[data-story-visual]");
-        if (!capture || !qualify || !repAlert || !followup) return;
-
-        let tone: ThemeName | undefined;
-        const applyTone = (progress: number, force = false) => {
-          const next: ThemeName = progress >= DAY_FROM ? "day" : "night";
-          if (next === tone && !force) return;
-          tone = next;
-          element.dataset.storyTone = next;
-          section.dataset.headerTheme = next;
-          if (isUnderHeaderLine(section)) setHeaderTheme(next);
+        const step = (progress: number) => {
+          const next = beatAt(progress);
+          const nextGround = progress > 0 ? next : 0;
+          setBeat(next);
+          setGround(nextGround);
+          applyTheme(nextGround === BEATS ? "day" : "night");
         };
 
-        // One unit per beat; boundaries at 1, 2 and 3.
-        const timeline = gsap.timeline({
-          defaults: { duration: FADE, ease: "power2.inOut" },
-          onUpdate: () => applyTone(timeline.progress()),
-          scrollTrigger: {
-            trigger: element,
-            start: "top top",
-            end: () => `+=${window.innerHeight * BEATS}`,
-            pin: true,
-            scrub: 0.5,
-            invalidateOnRefresh: true,
-            // Refresh before the header's section triggers so they measure the pin spacing.
-            refreshPriority: 1,
-          },
+        const fit = () => {
+          const column = element.querySelector<HTMLElement>(
+            "[data-story-visual]",
+          );
+          const width = column?.clientWidth ?? VISUAL_WIDTH;
+          const scale = Math.min(
+            1,
+            width / VISUAL_WIDTH,
+            (window.innerHeight - HEADER_ROOM) / VISUAL_HEIGHT,
+          );
+          element.style.setProperty("--story-fit", scale.toFixed(3));
+        };
+
+        const steps = ScrollTrigger.create({
+          trigger: element,
+          start: "top top",
+          end: () => `+=${window.innerHeight * SCROLL_PER_BEAT * BEATS}`,
+          pin: true,
+          invalidateOnRefresh: true,
+          // Refresh before the header's section triggers so they measure the pin spacing.
+          refreshPriority: 1,
+          onUpdate: (self) => step(self.progress),
+          onRefresh: (self) => step(self.progress),
         });
 
-        timeline.fromTo(
-          q("[data-story-ground]"),
-          { opacity: 0 },
-          { opacity: 1, duration: GROUND_TO - GROUND_FROM, ease: "none" },
-          GROUND_FROM,
-        );
-
-        beats.forEach((beat, index) => {
-          const previous = beats[index - 1];
-          if (!previous) return;
-          timeline
-            .to(previous, { opacity: 0, y: -24 }, index - FADE_LEAD)
-            .fromTo(
-              beat,
-              { opacity: 0, y: 24 },
-              { opacity: 1, y: 0 },
-              index - FADE_LEAD + FADE / 2,
-            );
+        // "In view" once the section fills a good part of the screen, so beat 1's
+        // one-shot fill plays where it can be seen.
+        const view = ScrollTrigger.create({
+          trigger: section,
+          start: "top 70%",
+          end: "bottom 30%",
+          onToggle: (self) => setLive(self.isActive),
         });
 
-        // Beat 2: the phone replaces the record, then the chat plays out.
-        timeline
-          .to(capture, { autoAlpha: 0, scale: 0.96 }, 0.8)
-          .fromTo(
-            qualify,
-            { autoAlpha: 0, y: 24 },
-            { autoAlpha: 1, y: 0 },
-            0.95,
-          )
-          .fromTo(
-            q("[data-story-bubble]"),
-            { autoAlpha: 0, y: 12 },
-            { autoAlpha: 1, y: 0, duration: 0.15, stagger: 0.12 },
-            1.1,
-          )
-          .fromTo(
-            q("[data-story-lead-tag]"),
-            { autoAlpha: 0, scale: 0.8 },
-            { autoAlpha: 1, scale: 1, ease: "back.out(2)" },
-            1.75,
-          );
-
-        // Beat 3: the rep's alert drops in over the dimmed phone.
-        timeline
-          .to(qualify, { autoAlpha: 0.35, scale: 0.94 }, 1.8)
-          .fromTo(
-            repAlert,
-            { autoAlpha: 0, y: -48 },
-            { autoAlpha: 1, y: 0, ease: "back.out(1.6)" },
-            1.95,
-          );
-
-        // Beat 4: the follow-ups tick over and the deal closes.
-        timeline
-          .to([qualify, repAlert], { autoAlpha: 0 }, 2.8)
-          .fromTo(
-            followup,
-            { autoAlpha: 0, y: 24 },
-            { autoAlpha: 1, y: 0 },
-            2.95,
-          )
-          .fromTo(
-            q("[data-story-step]"),
-            { autoAlpha: 0, x: -12 },
-            { autoAlpha: 1, x: 0, duration: 0.15, stagger: 0.15 },
-            3.15,
-          )
-          .fromTo(
-            q("[data-story-closed]"),
-            { autoAlpha: 0, scale: 0.6 },
-            { autoAlpha: 1, scale: 1, duration: 0.2, ease: "back.out(2.5)" },
-            3.8,
-          )
-          .set({}, {}, BEATS);
-
-        // Layout settles only once every trigger has refreshed (load, resize, re-pin):
-        // re-apply then, so the header matches a stage that was already mid-scrub.
-        const applyAfterRefresh = () =>
-          applyTone(timeline.scrollTrigger?.progress ?? 0, true);
-        ScrollTrigger.addEventListener("refresh", applyAfterRefresh);
+        fit();
+        step(steps.progress);
+        setLive(view.isActive);
+        ScrollTrigger.addEventListener("refresh", fit);
 
         return () => {
-          ScrollTrigger.removeEventListener("refresh", applyAfterRefresh);
-          delete element.dataset.storyTone;
-          section.dataset.headerTheme = "night";
-          if (isUnderHeaderLine(section)) setHeaderTheme("night");
+          ScrollTrigger.removeEventListener("refresh", fit);
+          element.style.removeProperty("--story-fit");
+          setBeat(1);
+          setGround(0);
+          setLive(false);
+          applyTheme("night");
         };
+      });
+
+      media.add(`not all and ${PIN_QUERY}`, () => {
+        const day = section.querySelector<HTMLElement>(
+          `[data-story-beat="${BEATS}"]`,
+        );
+        if (!day) return;
+
+        const sync = () => applyTheme(isUnderHeaderLine(day) ? "day" : "night");
+
+        ScrollTrigger.create({
+          trigger: section,
+          start: "top bottom",
+          end: "bottom top",
+          onUpdate: sync,
+          onToggle: sync,
+          onRefresh: sync,
+        });
+
+        return () => applyTheme("night");
       });
     },
     { scope: stage },
   );
 
+  const play = animated && live ? beat : null;
+
   return (
     <div
       ref={stage}
-      className="relative mt-24 below-md:mt-16 story-pin:flex story-pin:h-screen story-pin:items-center story-pin:pt-16"
+      data-beat={beat}
+      data-ground={ground}
+      data-play={play ?? undefined}
+      className="group/story relative story-pin:flex story-pin:h-svh story-pin:items-center story-pin:overflow-hidden story-pin:bg-ink story-pin:transition-colors story-pin:duration-450 story-pin:data-[ground=1]:bg-story-1 story-pin:data-[ground=2]:bg-story-2 story-pin:data-[ground=3]:bg-story-3 story-pin:data-[ground=4]:bg-story-4"
     >
+      {/* Pinned only: one glow that drifts and turns green with the ground. */}
       <div
-        data-story-ground
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-mist opacity-0"
+        className="pointer-events-none absolute top-1/2 left-[calc(50%-280px)] hidden size-[560px] -translate-y-1/2 rounded-pill bg-sage opacity-16 blur-[75px] transition-[left,background-color] duration-500 group-data-[ground=1]/story:left-[calc(50%-170px)] group-data-[ground=2]/story:left-[calc(50%-152px)] group-data-[ground=3]/story:left-[calc(50%-232px)] group-data-[ground=4]/story:left-[calc(50%-200px)] group-data-[ground=4]/story:bg-green story-pin:block"
       />
-      <div className="relative w-full">{children}</div>
+      <StoryPlayContext value={{ animated, play }}>{children}</StoryPlayContext>
     </div>
   );
 }

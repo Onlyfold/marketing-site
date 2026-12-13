@@ -1,25 +1,79 @@
 /*
  * The story pins only on wide, tall-enough screens with motion allowed and scripts running.
- * `story-pin:` is the CSS half of StoryScroller's `gsap.matchMedia` query: it lays the
- * beats over one another and hides all but the first before GSAP takes over.
+ * `story-pin:` is the CSS half of StoryScroller's `gsap.matchMedia` query: it lays the four
+ * beats over one another in one sticky stage before any script runs. Elsewhere the beats
+ * stack, each on its own ground, showing their finished visuals.
  */
 @custom-variant story-pin (@media (width >= 64rem) and (height >= 40rem) and (prefers-reduced-motion: no-preference) and (scripting: enabled));
 
 @theme {
-  --animate-story-dash: story-dash 1.2s linear infinite;
+  /* Copy and cards rising into place (board `.in`). */
+  --animate-story-in: story-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  /* A chat bubble landing (board `.pop`). */
+  --animate-story-pop: story-pop 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+  /* A lead dot running down its dashed path into the record. */
+  --animate-story-travel: story-travel 2.4s cubic-bezier(0.6, 0, 0.3, 1)
+    infinite;
+  /* "Asking…" giving way to the answer. */
+  --animate-story-ask: story-ask 2.2s both;
+  --animate-story-answer: story-answer 2.2s both;
 
-  @keyframes story-dash {
+  @keyframes story-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
     to {
-      stroke-dashoffset: -16;
+      opacity: 1;
+      transform: none;
     }
   }
-}
 
-/* Soft accent glow behind each visual. */
-@utility bg-gradient-story-stage {
-  background-image: radial-gradient(
-    60% 60% at 50% 50%,
-    color-mix(in srgb, var(--color-sage) 14%, transparent),
-    transparent 70%
-  );
+  @keyframes story-pop {
+    from {
+      opacity: 0;
+      transform: translateY(10px) scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes story-travel {
+    0% {
+      offset-distance: 0%;
+      opacity: 0;
+    }
+    10%,
+    85% {
+      opacity: 1;
+    }
+    100% {
+      offset-distance: 100%;
+      opacity: 0;
+    }
+  }
+
+  @keyframes story-ask {
+    0%,
+    40% {
+      opacity: 1;
+    }
+    55%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes story-answer {
+    0%,
+    45% {
+      opacity: 0;
+    }
+    60%,
+    100% {
+      opacity: 1;
+    }
+  }
 }

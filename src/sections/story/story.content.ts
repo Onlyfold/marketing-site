@@ -1,53 +1,59 @@
 import type { ImageAsset } from "@/types/content";
 import type {
   ChatMessage,
+  FollowUpStep,
+  LeadField,
+  LeadSource,
   StoryBeatContent,
   StoryStatus,
-  TimelineStep,
 } from "./story.types";
 
 const leadName = "Rohan Mehta";
+const leadInitials = "RM";
 
 export const storyContent = {
-  heading: {
-    eyebrow: "HOW IT WORKS",
-    title: "One lead. Followed all the way to closed.",
-    description:
-      "Meet Rohan. He saw your ad at 9 PM on a Tuesday. Here is what happens next.",
-  },
+  heading: "How it works · Meet Rohan",
   beats: [
     {
       id: "capture",
+      step: 1,
+      tone: "night",
       time: "Tue, 9:02 PM",
-      title: "Rohan clicks your Instagram ad.",
-      body: "Leads from Meta, Google, your site, JustDial and missed calls land in one list.",
-      outcome: "Replied on WhatsApp in 3 seconds.",
+      title: "9 PM. Rohan taps your ad.",
+      body: "Every lead, from every source, gets a WhatsApp reply in seconds.",
+      outcome: "Replied in 3 seconds.",
     },
     {
       id: "qualify",
+      step: 2,
+      tone: "night",
       time: "Tue, 9:04 PM",
-      title: "Onlyfold AI asks what your rep would.",
-      body: "Budget, dates, group size. In English, Hindi or Hinglish. It knows your offer and your FAQs.",
-      outcome: "Qualified before anyone picks up a phone.",
+      title: "Qualified like your best rep would.",
+      body: "Budget, dates, group size. In English, Hindi or Hinglish.",
+      outcome: "Qualified in 2 minutes.",
     },
     {
       id: "alert",
+      step: 3,
+      tone: "night",
       time: "Tue, 9:06 PM",
-      title: "Your rep gets the hot lead.",
-      body: "A summary lands on their WhatsApp: what Rohan wants, his budget, and when to call.",
-      outcome: "No serious buyer waits till morning.",
+      title: "Your rep gets buyers, not noise.",
+      body: "A hot-lead alert with a summary and the best time to call.",
+      outcome: "Called back by 9:30 PM.",
     },
     {
       id: "followup",
+      step: 4,
+      tone: "day",
       time: "Wed → Fri",
-      title: "Followed up until he says yes.",
-      body: "Reminders go out on WhatsApp. Your rep gets a call date and a nudge. Nothing slips.",
+      title: "Followed up until he pays.",
+      body: "Nudges, reminders, the payment link. On time, every time.",
       outcome: "Booked: Goa, 4 nights, ₹48,000.",
     },
   ] satisfies readonly StoryBeatContent[],
 } as const;
 
-/** Mark shown in the phone avatar and on the rep's notification. */
+/** Onlyfold AI's mark, on the rep's notification. */
 export const storyMark = {
   src: "/images/brand/onlyfold-mark-sage.svg",
   alt: "",
@@ -55,16 +61,16 @@ export const storyMark = {
   height: 202,
 } as const satisfies ImageAsset;
 
-/** Beat 1: every source feeds one CRM record. */
-export const sourcesContent = {
+/** Beat 1: every source feeds Rohan's record, which fills itself in. */
+export const captureContent = {
   sources: [
     {
       label: "Instagram",
       icon: {
         src: "/images/lead-sources/instagram.png",
         alt: "",
-        width: 18,
-        height: 18,
+        width: 28,
+        height: 28,
       },
     },
     {
@@ -72,8 +78,8 @@ export const sourcesContent = {
       icon: {
         src: "/images/lead-sources/facebook.svg",
         alt: "",
-        width: 18,
-        height: 18,
+        width: 28,
+        height: 28,
       },
     },
     {
@@ -81,129 +87,93 @@ export const sourcesContent = {
       icon: {
         src: "/images/lead-sources/google.svg",
         alt: "",
-        width: 18,
-        height: 18,
+        width: 28,
+        height: 28,
       },
     },
-    {
-      label: "Website",
-      icon: {
-        src: "/images/lead-sources/website.svg",
-        alt: "",
-        width: 18,
-        height: 18,
-      },
-    },
+    { label: "Website", mark: "website" },
     {
       label: "JustDial",
       icon: {
         src: "/images/lead-sources/justdial.png",
         alt: "",
-        width: 18,
-        height: 18,
+        width: 30,
+        height: 24,
       },
     },
-    {
-      label: "Missed call",
-      icon: {
-        src: "/images/lead-sources/phone-call.svg",
-        alt: "",
-        width: 18,
-        height: 18,
-      },
-    },
-  ] satisfies readonly { label: string; icon: ImageAsset }[],
+    { label: "Missed call", mark: "phone" },
+  ] satisfies readonly LeadSource[],
   lead: {
-    initials: "RM",
+    initials: leadInitials,
     name: leadName,
     source: "Instagram ad · Goa Winter",
-    status: { variant: "accent", label: "New" } satisfies StoryStatus,
-    fields: ["Budget", "Travellers", "Dates", "Language"],
+    status: { variant: "hot", label: "Hot" } satisfies StoryStatus,
     pending: "Asking…",
-    sync: { variant: "neutral", label: "Synced to CRM" } satisfies StoryStatus,
+    fields: [
+      { label: "Budget", value: "₹45–50K" },
+      { label: "Travellers", value: "4 adults" },
+      { label: "Dates", value: "24–28 Jan" },
+      { label: "Language", value: "Hinglish" },
+    ] satisfies readonly LeadField[],
+    sync: { label: "Synced to CRM", time: "9:04 PM" },
   },
 } as const;
 
 /** Beat 2: the WhatsApp chat in which Onlyfold AI qualifies Rohan. */
 export const chatContent = {
   business: "Sunset Holidays",
-  status: "Business account · replies instantly",
+  status: "Business account",
   messages: [
-    {
-      from: "in",
-      text: "Hi, I saw your Goa package on Instagram",
-      time: "9:02 PM",
-    },
+    { from: "in", text: "Hi, I saw your Goa package on Instagram" },
+    { from: "out", text: "Hi Rohan! How many people, and which month?" },
+    { from: "in", text: "4 log, January end. Budget around 50k" },
     {
       from: "out",
-      text: "Hi Rohan! Happy to help 👋 How many people are travelling, and which month?",
-      time: "9:02 PM",
+      text: "4 nights, North Goa, ₹48,000 for 4. Block 24–28 Jan?",
     },
-    {
-      from: "in",
-      text: "4 log, January end. Budget around 50k",
-      time: "9:03 PM",
-    },
-    {
-      from: "out",
-      text: "Perfect. 4 nights, North Goa, from ₹48,000 for 4. Want me to block 24–28 Jan?",
-      time: "9:04 PM",
-    },
+    { from: "in", text: "Haan, block kar do 👍" },
   ] satisfies readonly ChatMessage[],
-  ticks: "✓✓",
-  quickReplies: ["Yes, block it", "Show hotels", "Talk to someone"],
-  composer: "Message",
-  lead: {
-    initials: "RM",
-    name: leadName,
-    chips: [
-      { variant: "hot", label: "Hot" },
-      { variant: "done", label: "Qualified" },
-    ] satisfies readonly StoryStatus[],
-  },
+  chips: [
+    { variant: "hot", label: "Hot lead" },
+    { variant: "done", label: "Qualified" },
+  ] satisfies readonly StoryStatus[],
 } as const;
 
-/** Beat 3: the notification the rep receives. */
-export const repAlertContent = {
-  app: "Onlyfold AI · now",
+/** Beat 3: the rep's lock screen and the one notification on it. */
+export const alertContent = {
+  date: "Tuesday 14 January",
+  clock: "9:06",
+  app: "Onlyfold AI",
+  received: "now",
   title: `Hot lead: ${leadName}`,
-  want: "Wants Goa for 4, 24–28 Jan. Ready to book.",
-  summary: [
-    { label: "Budget", value: "₹50,000" },
-    { label: "Best time to call", value: "Today, 9:30 PM" },
-    { label: "Assigned to", value: "Neha" },
-  ],
-  actions: { primary: "Call now", secondary: "Open chat" },
+  summary:
+    "Goa for 4, 24–28 Jan. Budget ₹50,000. Ready to book. Call by 9:30 PM.",
+  actions: { call: "Call now", calling: "Calling Rohan…", chat: "Open chat" },
+  note: "Only hot leads reach Neha",
 } as const;
 
-/** Beat 4: the follow-up sequence, ending closed. */
+/** Beat 4: the follow-ups, every one done, ending booked. */
 export const followUpContent = {
+  initials: leadInitials,
   name: leadName,
-  closed: { variant: "done", label: "Closed · ₹48,000" } satisfies StoryStatus,
+  label: "Follow-up",
   steps: [
     {
-      state: "done",
-      title: "Brochure + itinerary sent",
+      title: "Itinerary + brochure sent",
       when: "Tue · 9:05 PM",
-      status: { variant: "done", label: "Read" },
+      status: "Read",
     },
     {
-      state: "done",
-      title: "WhatsApp nudge: “Dates still free”",
+      title: "Nudge: “Your dates are still free”",
       when: "Wed · 10:00 AM",
-      status: { variant: "done", label: "Replied" },
+      status: "Replied",
     },
     {
-      state: "now",
-      title: "Call Rohan back",
-      when: "Thu · 6:30 PM · Neha",
-      status: { variant: "accent", label: "Due today" },
+      title: "Neha called Rohan back",
+      when: "Thu · 6:30 PM",
+      status: "Done",
     },
-    {
-      state: "next",
-      title: "Payment link",
-      when: "Fri · 11:00 AM",
-      status: { variant: "neutral", label: "Scheduled" },
-    },
-  ] satisfies readonly TimelineStep[],
+    { title: "Payment link sent", when: "Fri · 11:00 AM", status: "Paid" },
+  ] satisfies readonly FollowUpStep[],
+  booked: { label: "Booked", deal: "Goa · 4 nights · ₹48,000" },
 } as const;
