@@ -12,36 +12,39 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## What This Is
 
-Public marketing site for Onlyfold, an AI sales and customer-support system on WhatsApp. One
-static page (`/`) plus SEO routes, deployed on Vercel. It is a pixel-level recreation of the
-reference at https://onlyfold-website-v3.vercel.app/ and must keep matching it unless a change is
-explicitly requested. No backend, no forms, no auth: every CTA is a link.
+Public marketing site for Onlyfold AI, an AI sales and customer-support system on WhatsApp. One
+static page (`/`) plus the legal pages and SEO routes, deployed on Vercel. The look is the
+forest/sage design system in `docs/design-system/` (live: https://claude.ai/artifact/AN66Z9jkHmDUPHdaT76T1L;
+tokens summarised in `DESIGN_SYSTEM.md`); the build spec is
+`docs/superpowers/specs/2026-12-13-landing-rebrand-design.md`. Match the design's previews and
+the two whole-page references (`HomeDesktop`, `HomeMobile`) unless a change is explicitly
+requested. No backend, no forms, no auth: every CTA is a link.
 
 ## Repo Map
 
 **Where does X live?** Everything for one page section sits in one folder. Check this table
 before grepping.
 
-| Area                    | Path                                          | What lives there                                                                                                                                         |
-| ----------------------- | --------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Routes + SEO files      | `src/app/`                                    | `layout.tsx`, `page.tsx`, `globals.css`, `icon.ico`, `apple-icon`, `opengraph-image`, `twitter-image`, `manifest`, `robots`, `sitemap`. **No UI logic.** |
-| Site chrome             | `src/layout/site-header/`, `site-footer/`     | Header (nav, dropdowns, mobile nav) and footer, each with its own `*.content.ts`                                                                         |
-| Page sections           | `src/sections/<name>/`                        | In page order: `hero`, `trusted-by`, `how-it-works`, `industries`, `integrations`, `roi-calculator`, `faq`, `closing-cta`                                |
-| Shared UI               | `src/components/ui/`                          | `Button`, `Badge`, `Eyebrow`, `Container`, `Section`, `SectionHeading`, `RevealOnScroll` — **used by 2+ places only**                                    |
-| Icons / SEO / providers | `src/components/icons/`, `seo/`, `providers/` | Inline SVG icons, `JsonLd`, `SmoothScrollProvider`                                                                                                       |
-| Config                  | `src/config/site.ts`, `src/config/env.ts`     | Identity, shared CTA links, SEO defaults. `env.ts` is the **only** file that reads `process.env`                                                         |
-| Design tokens           | `src/styles/theme.css`                        | Every colour, radius, shadow, tracking value (`@theme`)                                                                                                  |
-| Reset + globals         | `src/styles/base.css`, `utilities.css`        | Preflight replacement; `below-*` variants; text-gradient utility                                                                                         |
-| Library code            | `src/lib/`                                    | `cn`, `format-number`, `css-vars`, `animations/` (GSAP entry, hooks, motion presets), `seo/` (metadata + JSON-LD builders)                               |
-| Shared types            | `src/types/links.ts`, `content.ts`            | `Href`, `SectionId`, `LinkGroup`, `ImageAsset`, `CtaContent`, …                                                                                          |
-| Static assets           | `public/images/`                              | `brand/`, `clients/`, `lead-sources/`                                                                                                                    |
+| Area                    | Path                                          | What lives there                                                                                                                                                                    |
+| ----------------------- | --------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Routes + SEO files      | `src/app/`                                    | `layout.tsx`, `page.tsx`, `globals.css`, `icon.ico`, `apple-icon`, `opengraph-image`, `twitter-image`, `manifest`, `robots`, `sitemap`. **No UI logic.**                            |
+| Site chrome             | `src/layout/site-header/`, `site-footer/`     | Header (glass pill nav, mobile nav, theme sync) and footer, each with its own `*.content.ts`                                                                                        |
+| Page sections           | `src/sections/<name>/`                        | In page order: `hero`, `trusted-by`, `story` (pinned "Meet Rohan"), `industries`, `meta-loop`, `roi-calculator`, `faq`, `closing-cta`; plus `legal` (privacy, terms, data deletion) |
+| Shared UI               | `src/components/ui/`                          | `Button`, `Badge`, `Chip`, `TrustBadge`, `Eyebrow`, `Logo`, `Container`, `Section`, `SectionHeading`, `RevealOnScroll` — **used by 2+ places only**                                 |
+| Icons / SEO / providers | `src/components/icons/`, `seo/`, `providers/` | Inline SVG icons, `JsonLd`, `SmoothScrollProvider`                                                                                                                                  |
+| Config                  | `src/config/site.ts`, `src/config/env.ts`     | Identity, shared CTA links, SEO defaults. `env.ts` is the **only** file that reads `process.env`                                                                                    |
+| Design tokens           | `src/styles/theme.css`                        | Every colour, radius, shadow, tracking value (`@theme`)                                                                                                                             |
+| Reset + globals         | `src/styles/base.css`, `utilities.css`        | Preflight replacement; `below-lg`/`below-md` variants; `header-day` variant                                                                                                         |
+| Library code            | `src/lib/`                                    | `cn`, `format-number`, `css-vars`, `animations/` (GSAP entry, reveal presets, hooks), `seo/` (metadata + JSON-LD builders)                                                          |
+| Shared types            | `src/types/links.ts`, `content.ts`            | `Href`, `SectionId`, `LinkGroup`, `ImageAsset`, `CtaContent`, …                                                                                                                     |
+| Static assets           | `public/images/`                              | `brand/` (logo and mark SVGs), `clients/`, `lead-sources/`                                                                                                                          |
 
 Section folder anatomy (`src/sections/roi-calculator/` is the fullest example):
 
 ```
 RoiCalculator.tsx              root — server component, composes the section
 RoiCalculatorForm.tsx          client leaf (state)
-RangeSlider.tsx  RecoveryResult.tsx  StatHighlight.tsx
+RangeSlider.tsx  CountUpNumber.tsx  StatCard.tsx
 roi-calculator.content.ts      every string, label, asset, slider definition (as const)
 roi-calculator.types.ts        local types
 roi-calculator.css             keyframes / @utility only Tailwind can't express
@@ -51,12 +54,17 @@ index.ts                       exports the root (+ any *.schema.ts builder)
 
 ## Commands
 
-| Command                    | Purpose                                                                   |
-| -------------------------- | ------------------------------------------------------------------------- |
-| `pnpm dev`                 | Dev server on http://localhost:3000                                       |
-| `pnpm build && pnpm start` | Production build + server; every route prerenders statically              |
-| `pnpm check`               | `lint` + `typecheck` + `format:check` — must be clean before you are done |
-| `pnpm format`              | Prettier (sorts Tailwind classes; run it before `pnpm check`)             |
+| Command                    | Purpose                                                                  |
+| -------------------------- | ------------------------------------------------------------------------ |
+| `pnpm dev`                 | Dev server on http://localhost:3000                                      |
+| `pnpm build && pnpm start` | Production build + server; every route prerenders statically             |
+| `pnpm check`               | `lint` + `typecheck` + `format:check` + `test` — must be clean when done |
+| `pnpm test`                | Vitest (`vitest run`); config in `vitest.config.mts`                     |
+| `pnpm format`              | Prettier (sorts Tailwind classes; run it before `pnpm check`)            |
+
+Tests are Vitest, colocated as `*.test.ts` next to the code they pin (pure logic, content
+invariants, token values, JSON-LD). Keep them independent of the working directory (resolve files
+with `import.meta.url`). Add one when you add a calculation or a content invariant.
 
 Node 24 (`.nvmrc`), pnpm 10, one lockfile. ESLint is pinned to 9.x: `eslint-config-next` 16
 bundles a React plugin that crashes on ESLint 10. TypeScript is 6.x, not 7 (native), for the same
@@ -79,14 +87,16 @@ toolchain reason. Off Vercel, `@vercel/analytics` and `speed-insights` are not r
   section's folder. Promote to `src/components/ui` or `src/lib` only when a second section
   imports it; waiting for a second caller is the rule, not the exception.
 - **Server by default.** Only components that hold state or run GSAP/motion carry
-  `"use client"` (`SiteHeader`, `NavDropdown`, `MobileNav`, `HeroIntro`,
-  `RevealOnScroll`, `ProcessSteps`, `RoiCalculatorForm`, `RecoveryResult`,
-  `FaqAccordionItem`, `SmoothScrollProvider`). Never pass a function from a server component to
+  `"use client"` (`SiteHeader`, `HeaderThemeSync`, `MobileNav`, `HeroIntro`, `StoryScroller`,
+  `RevealOnScroll`, `RoiCalculatorForm`, `CountUpNumber`, `FaqAccordionItem`,
+  `SmoothScrollProvider`). Never pass a function from a server component to
   a client one — pass data (a `unit: "currency"` string, not a formatter).
 - **Types:** strict + `noUncheckedIndexedAccess`; `readonly` on content/props interfaces; typed
   routes are on, so every `href` must be a real `Route` (`/`, `#anchor`, or an absolute URL).
 - **Numbers** go through `src/lib/format-number.ts` (`en-US`, fixed) so server and client render
-  the same string — never call `toLocaleString()` without a locale.
+  the same string — never call `toLocaleString()` without a locale. The one exception is
+  `formatInrCompact`, which groups rupees in `en-IN` (₹48,000 · ₹2.9L · ₹1.2Cr, pinned by tests)
+  and is just as deterministic.
 - **Derive, don't sync.** Computed values (`calculateAnnualRecovery`) are derived in render, not
   `useEffect` + `setState`; the React Compiler and `react-hooks/set-state-in-effect` both assume it.
 
@@ -95,12 +105,12 @@ toolchain reason. Off Vercel, `@vercel/analytics` and `speed-insights` are not r
 - Tokens are the only source of colour, radius, shadow and tracking: add to
   `src/styles/theme.css`, never write a hex value in a component or arbitrary class.
 - **Preflight is intentionally not imported.** It changes line-heights and image display and
-  breaks parity with the reference. `base.css` is the reset. The first line of `globals.css`
+  breaks parity with the design. `base.css` is the reset. The first line of `globals.css`
   declares layer order (`theme, base, components, utilities`) — without it, `base` is declared
   after `utilities` and its `* { margin: 0; padding: 0 }` silently beats every `p-*`/`m-*`.
 - Every `--text-*` size has `line-height: normal`; use `leading-[…]` where the design sets one.
 - Breakpoints: `md:`/`lg:` for the design's `min-width` rules; the inclusive custom variants
-  `below-lg | below-calc | below-md | below-xs` for its `max-width` rules. They are declared
+  `below-lg | below-md` for its `max-width` rules (add one only when the design needs it). They are declared
   widest-first in `utilities.css` on purpose — Tailwind emits variants in declaration order, so
   the narrowest must come last to win. Never use `max-md:` (exclusive; wrong at exactly 768px).
 - No `!important` / `!` utilities. Conflicts are resolved with `cn()` (tailwind-merge) or a new
@@ -110,16 +120,33 @@ toolchain reason. Off Vercel, `@vercel/analytics` and `speed-insights` are not r
 - Section-owned CSS (`<section>.css`) holds only keyframes (`@theme --animate-*`), section
   gradients (`@utility bg-gradient-<section>`) and pseudo-element styling, and is `@import`ed
   from `globals.css` so it compiles in the same Tailwind graph.
-- Badges are grey only. The reference's teal variant never rendered; do not add it.
+- **Credentials and status labels:** "Meta Tech Provider" and "Official WhatsApp Business API"
+  are always a `TrustBadge` (glass pill with the mark), never plain text or a headline. Status
+  and industry labels are `Chip` (`accent | hot | done | neutral | industry`); `hot` always
+  carries the word "Hot". Meta blue (`meta-blue`) appears only on Meta's own mark, and `wa-*`
+  only inside the WhatsApp mockups. No gradients other than the soft sage radial glows
+  (`bg-gradient-<section>` utilities).
+- **Font:** DM Sans through `next/font/google` as a variable font with the `opsz` axis (static
+  weights render large headings about 12% wider and re-break lines), exposed as
+  `--font-dm-sans`. The OG/Twitter images load DM Sans too.
+- **Header theming:** every home section carries `data-header-theme` (`Section theme="night|day"`);
+  `HeaderThemeSync` (rendered by `SiteHeader`) flips `<html data-header-theme>` as sections cross
+  the header line, and the story rewrites its own value as it scrubs night to day. Style the
+  header with the `header-day:` variant.
 
 ## Animation & Scrolling
 
 - Import GSAP only from `@/lib/animations/gsap` (ESLint blocks `gsap`, `gsap/ScrollTrigger`,
   `@gsap/react` elsewhere); plugins register once there.
 - Scroll reveals: `<RevealOnScroll variant="fade-up|scale-up">`. Anything GSAP reveals carries
-  `data-reveal` so CSS hides it before hydration (no flash); animate `opacity` (never `autoAlpha`: `visibility: hidden` drops the content from the tab order until it scrolls in), and gate with
-  `gsap.matchMedia(MOTION_OK)` so reduced-motion users see content immediately.
-- `motion/react` transitions are shared from `src/lib/animations/motion-presets.ts`.
+  `data-reveal` so CSS hides it before hydration (no flash) and gate with
+  `gsap.matchMedia(MOTION_OK)` so reduced-motion users see content immediately. Reveals of
+  readable or focusable content animate `opacity` only: `autoAlpha` sets `visibility: hidden`,
+  which drops the content from the tab order until it scrolls in. `autoAlpha` is fine for the
+  above-the-fold hero intro and for `aria-hidden` decorative visuals (the `StoryScroller` stage).
+- Below `lg`, with reduced motion, or without scripting, the story un-pins and stacks all four
+  beats with their visuals; nothing may stay at `autoAlpha: 0`.
+- `motion/react` is used only by `MobileNav`; there is no shared preset file.
 - Lenis: `SmoothScrollProvider` disables Lenis's own RAF and drives it from GSAP's ticker so
   ScrollTrigger stays in sync. The instance must be read with `useLenis()` from inside
   `<ReactLenis>` — the ref is only populated after a state update, and an effect that reads the
@@ -130,8 +157,8 @@ toolchain reason. Off Vercel, `@vercel/analytics` and `speed-insights` are not r
 
 ## Accessibility Baseline
 
-Dropdowns open on hover, click and keyboard, close on Escape/blur, expose
-`aria-expanded/haspopup/controls`. Mobile nav is `inert` + `aria-hidden` when closed. FAQ triggers have `aria-expanded/controls`
+Mobile nav is `inert` + `aria-hidden` when closed, and the page behind it is `inert` while it is
+open. FAQ triggers have `aria-expanded/controls`
 with `role="region"` panels. Sliders are `<label htmlFor>`-ed with `aria-valuetext`. Decorative
 emoji and icons are `aria-hidden`. One `<h1>`, one `<h2>` per section, `<h3>` inside.
 
@@ -139,7 +166,7 @@ emoji and icons are `aria-hidden`. One `<h1>`, one `<h2>` per section, `<h3>` in
 
 - Metadata: `src/lib/seo/build-metadata.ts` from `siteConfig` (canonical, OG, Twitter, robots
   directives, Search Console verification). Route files in `src/app/` generate the OG/Twitter
-  images (1200×630, Inter fetched from Google Fonts at build, falls back to the default font),
+  images (1200×630, DM Sans fetched from Google Fonts at build, falls back to the default font),
   apple icon, manifest, robots and sitemap.
 - JSON-LD is one `@graph` composed in `page.tsx`: `Organization`, `WebSite`, `WebPage`,
   `SoftwareApplication` from `src/lib/seo/`, plus section-owned `faq.schema.ts` and
@@ -160,19 +187,23 @@ Vercel preset **Next.js**, no `vercel.json`, no custom build settings. `www` ↔
 a Vercel domain setting. After the first production deploy: submit `/sitemap.xml` in Search
 Console and run the Rich Results Test.
 
-## Known Placeholders (inherited from the reference)
+## Known Placeholders
 
-- `siteConfig.links.demo` (`#demo`) and `.reviews` (`#reviews`) have no target section; nav
-  dropdown anchors (`#tour-&-travel`, …) and every footer link (`#`) are placeholders. Change
-  them in `src/config/site.ts`, `site-header.content.ts`, `site-footer.content.ts` — nowhere else.
+- **Meta Tech Provider badge:** `TrustBadge` renders a text chip with a mark until the official
+  badge file exists.
+- **Demo video:** removed; there is no "Watch the demo" link until a real video exists.
+- **Testimonials:** not shown; the old quotes are unattributed. Add a quote strip only once they
+  are confirmed real.
+- Social links (`siteConfig.socials`) and the footer's About and Customer stories links are `#`.
+  Change them in `src/config/site.ts` and `site-footer.content.ts` — nowhere else.
 
 ## Development Cycle
 
 1. **Read before writing:** the section folder you are touching, its `*.content.ts`, and the
-   matching section on the live reference.
+   matching component in `docs/design-system/components/<Name>/` (preview + README).
 2. **Implement** inside the section folder; add tokens to `theme.css`, not components.
 3. **`pnpm format && pnpm check`** — clean, no warnings.
-4. **Visual parity:** compare against the reference at 1440 / 1024 / 768 / 375 for every section
+4. **Visual parity:** compare against the design previews at 1440 / 1024 / 768 / 375 for every section
    you touched (tall-viewport screenshots reveal scroll-triggered content).
 5. **Interaction pass:** keyboard-only through anything interactive you touched; real wheel
    scroll; zero console errors.
@@ -194,6 +225,6 @@ Console and run the Rich Results Test.
 ## Definition of Done
 
 1. `pnpm check` and `pnpm build` pass; `/` is still prerendered static (`○ /` in build output).
-2. Every touched section matches the reference at the four widths.
-3. Keyboard-only pass and real wheel scroll work; zero console errors locally.
+2. Every touched section matches the design at the four widths.
+3. Keyboard-only pass and real wheel scroll work (also with reduced motion emulated); zero console errors locally.
 4. No new copy, hrefs or hex values inside components; no new `"use client"` without state or animation.

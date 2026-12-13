@@ -113,7 +113,7 @@
 
 **Files:**
 
-- Create: `vitest.config.ts`, `src/styles/theme.test.ts`, `docs/design-system/**` (copied), `public/images/brand/onlyfold-logo-white.svg`, `public/images/brand/onlyfold-logo-forest.svg`, `public/images/brand/onlyfold-mark-sage.svg`
+- Create: `vitest.config.mts`, `src/styles/theme.test.ts`, `docs/design-system/**` (copied), `public/images/brand/onlyfold-logo-white.svg`, `public/images/brand/onlyfold-logo-forest.svg`, `public/images/brand/onlyfold-mark-sage.svg`
 - Modify: `package.json`, `.prettierignore`, `src/styles/theme.css`, `src/app/layout.tsx`, `src/styles/base.css` (body font/colour only), `src/styles/utilities.css`
 - Commit also: `docs/superpowers/specs/2026-12-13-landing-rebrand-design.md`, `docs/superpowers/plans/2026-12-13-landing-rebrand.md`
 
@@ -146,7 +146,7 @@ Expected: `ls docs/design-system/components | wc -l` prints 27 (26 components pl
 
 Run: `pnpm add -D vitest`.
 
-- Write `vitest.config.ts`: `environment: "node"`, `include: ["src/**/*.test.ts"]`, and alias `@` to `fileURLToPath(new URL("./src", import.meta.url))`.
+- Write `vitest.config.mts`: `environment: "node"`, `include: ["src/**/*.test.ts"]`, and alias `@` to `fileURLToPath(new URL("./src", import.meta.url))`.
 - Add the script `"test": "vitest run"`.
 - Change `check` to `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test`.
 
@@ -203,7 +203,7 @@ Expected: all PASS, and `○ /` appears in the build output.
 - [ ] **Step 7: Commit**
 
 ```bash
-git add -- vitest.config.ts package.json pnpm-lock.yaml .prettierignore src/styles src/app/layout.tsx public/images/brand docs/design-system docs/superpowers
+git add -- vitest.config.mts package.json pnpm-lock.yaml .prettierignore src/styles src/app/layout.tsx public/images/brand docs/design-system docs/superpowers
 git commit -m "feat(styles): add forest/sage tokens, DM Sans and vitest" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 ```
 
