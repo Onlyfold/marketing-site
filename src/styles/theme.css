@@ -40,12 +40,9 @@
   /* WhatsApp UI mockup tokens (How It Works conversation visual) */
   --color-wa-header: #075e54;
   --color-wa-green: #25d366;
-  --color-wa-mic: #00a884;
   --color-wa-wallpaper: #efeae2;
   --color-wa-bubble-out: #d9fdd3;
-  --color-wa-tick: #53bdeb;
   --color-wa-ink: #111b21;
-  --color-wa-muted: #667781;
   --color-wa-typing: #8696a0; /* typing-indicator dots */
   --color-phone-frame: #0b0f0e; /* story phone bezel */
 
@@ -87,7 +84,6 @@
     0 4px 12px rgb(20 36 31 / 0.08), 0 44px 100px -12px rgb(20 36 31 / 0.24);
   --shadow-stage: 0 40px 80px rgb(0 0 0 / 0.35);
   --shadow-traveller: 0 6px 20px rgb(0 0 0 / 0.35);
-  --shadow-bubble: 0 1px 0.5px rgb(11 20 26 / 0.13);
   --shadow-header-pill: 0 12px 32px -10px rgb(20 36 31 / 0.2);
   --shadow-story-card: 0 30px 60px rgb(0 0 0 / 0.35);
   --shadow-story-card-day: 0 30px 60px rgb(21 30 28 / 0.16);

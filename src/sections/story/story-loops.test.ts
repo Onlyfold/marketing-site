@@ -88,11 +88,14 @@ describe("alertFrame", () => {
 describe("beat 1 fill", () => {
   it("fills the fields in order, then syncs to the CRM", () => {
     const fields = captureContent.lead.fields.length;
-    const answered = Array.from({ length: fields }, (_, i) =>
-      captureFieldAnswered(i),
-    );
-    expect(answered).toEqual([...answered].sort((a, b) => a - b));
+    expect(fields).toBe(4);
     expect(captureFieldDelay(0)).toBeCloseTo(0.6);
-    expect(captureSyncDelay(fields)).toBeCloseTo(answered.at(-1)! + 0.4);
+    for (let i = 1; i < fields; i++) {
+      expect(captureFieldAnswered(i)).toBeGreaterThan(
+        captureFieldAnswered(i - 1),
+      );
+    }
+    expect(captureSyncDelay(fields)).toBeGreaterThan(captureFieldAnswered(3));
+    expect(captureSyncDelay(fields)).toBeCloseTo(3.52);
   });
 });

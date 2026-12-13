@@ -38,6 +38,11 @@ function subscribe(onChange: () => void) {
 const getMotionOk = () => window.matchMedia(MOTION_OK).matches;
 const getServerMotionOk = () => false;
 
+const REDUCED = "(prefers-reduced-motion: reduce)";
+
+/** Share of a stacked visual that must be on screen for it to play. */
+const IN_VIEW_SHARE = 0.25;
+
 const NONE: readonly StoryStep[] = [];
 /** One array per beat, so the pinned stage re-renders only when the playing beat changes. */
 const SOLO: Record<StoryStep, readonly StoryStep[]> = {
@@ -178,18 +183,22 @@ export function StoryScroller({ children }: { readonly children: ReactNode }) {
           onRefresh: sync,
         });
 
-        // Each visual plays while any of it is on screen, so it is never seen frozen.
+        // Each visual plays while a quarter of it is on screen, so beat 1's one-shot fill
+        // runs where it can be seen.
         let observer: IntersectionObserver | undefined;
         if (motion) {
           const inView = new Set<StoryStep>();
-          observer = new IntersectionObserver((entries) => {
-            for (const entry of entries) {
-              const visualStep = stepOf(entry.target);
-              if (entry.isIntersecting) inView.add(visualStep);
-              else inView.delete(visualStep);
-            }
-            setPlaying([...inView].sort());
-          });
+          observer = new IntersectionObserver(
+            (entries) => {
+              for (const entry of entries) {
+                const visualStep = stepOf(entry.target);
+                if (entry.isIntersecting) inView.add(visualStep);
+                else inView.delete(visualStep);
+              }
+              setPlaying([...inView].sort());
+            },
+            { threshold: IN_VIEW_SHARE },
+          );
           for (const visual of section.querySelectorAll(
             "[data-story-visual]",
           )) {
@@ -206,10 +215,15 @@ export function StoryScroller({ children }: { readonly children: ReactNode }) {
 
       gsap
         .matchMedia()
-        .add({ pin: PIN_QUERY, motion: MOTION_OK }, (context) => {
-          const { pin, motion } = context.conditions ?? {};
-          return pin ? pinned() : stacked(Boolean(motion));
-        });
+        // `reduce` keeps one condition always true: GSAP skips the callback when none match,
+        // and the stacked branch must still flip the header over beat 4 with reduced motion.
+        .add(
+          { pin: PIN_QUERY, motion: MOTION_OK, reduce: REDUCED },
+          (context) => {
+            const { pin, motion } = context.conditions ?? {};
+            return pin ? pinned() : stacked(Boolean(motion));
+          },
+        );
     },
     { scope: stage },
   );
