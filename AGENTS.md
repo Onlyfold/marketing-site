@@ -80,7 +80,7 @@ toolchain reason. Off Vercel, `@vercel/analytics` and `speed-insights` are not r
   imports it; waiting for a second caller is the rule, not the exception.
 - **Server by default.** Only components that hold state or run GSAP/motion carry
   `"use client"` (`SiteHeader`, `NavDropdown`, `MobileNav`, `HeroIntro`,
-  `RevealOnScroll`, `ProcessSteps`, `RoiCalculatorForm`, `RecoveryResult`, `FaqAccordion`,
+  `RevealOnScroll`, `ProcessSteps`, `RoiCalculatorForm`, `RecoveryResult`,
   `FaqAccordionItem`, `SmoothScrollProvider`). Never pass a function from a server component to
   a client one — pass data (a `unit: "currency"` string, not a formatter).
 - **Types:** strict + `noUncheckedIndexedAccess`; `readonly` on content/props interfaces; typed

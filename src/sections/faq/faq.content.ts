@@ -1,5 +1,3 @@
-import type { SectionHeadingContent } from "@/types/content";
-
 export interface FaqItemContent {
   readonly question: string;
   readonly answer: string;
@@ -7,45 +5,43 @@ export interface FaqItemContent {
 
 export const faqContent = {
   heading: {
-    badge: "FAQ",
-    title: "The questions every founder asks.",
-  } satisfies SectionHeadingContent,
+    eyebrow: "FAQ",
+    title: "Questions founders ask.",
+  },
   items: [
     {
-      question: "Will all this follow-up get my WhatsApp number banned?",
+      question: "Will this get my WhatsApp number banned?",
       answer:
-        "Onlyfold is built on Meta's official WhatsApp Business Platform where applicable. Message delivery and account status depend on Meta's policies, user consent, message quality, template approval, and the customer's account standing. No provider can guarantee that an account will never be restricted or banned.",
+        "Onlyfold AI runs on Meta's official WhatsApp Business Platform and follows its messaging rules. Delivery still depends on consent, message quality and your account's standing, so no provider can promise a number is never restricted.",
     },
     {
-      question: "Do I need any technical skills to set this up?",
+      question: "Do I need technical skills to set it up?",
       answer:
-        "Not at all. Our team handles the entire setup, configuration, and integration process for you during onboarding.",
+        "No. Our team sets it up, connects your lead sources and trains the AI during onboarding.",
     },
     {
       question: "How fast does it go live?",
-      answer:
-        "Typically, we can have your custom system fully configured and running within 48 to 72 hours from kickoff.",
+      answer: "Usually 48 to 72 hours from kickoff.",
     },
     {
       question: "What if it doesn't work for us?",
       answer:
-        "We offer a performance guarantee. If the system doesn't recover leads as projected, we will work with you to optimize it or offer a refund according to our terms.",
+        "We tune it with you until it does. If it still falls short of what we projected, a refund applies under our terms.",
     },
     {
-      question: "How is this different from AiSensy, Wati, or Meta's free AI?",
+      question: "How is this different from AiSensy, Wati or Meta's free AI?",
       answer:
-        "Unlike standard broadcasting tools, Onlyfold is purpose-built for sales pipeline automation. It intelligently qualifies leads, handles objections, and seamlessly hands off hot prospects to your human reps.",
+        "Those are broadcast tools. Onlyfold runs your sales pipeline: it qualifies, follows up and hands hot leads to your reps.",
     },
     {
-      question: "We already have a CRM. Why do we need Onlyfold?",
+      question: "We already have a CRM. Why Onlyfold AI?",
       answer:
-        "Onlyfold acts as the intelligent layer between your lead sources and your CRM. It does the heavy lifting of qualifying and following up, ensuring only sales-ready leads ever enter your CRM.",
+        "Onlyfold sits between your lead sources and your CRM. It does the qualifying and chasing, so only sales-ready leads reach it.",
     },
     {
-      question:
-        "Will the AI message my leads on its own and say the wrong thing?",
+      question: "Will the AI say the wrong thing to my leads?",
       answer:
-        "No. The AI operates strictly within the guardrails and knowledge base we establish together. It's trained on your specific products, pricing, and FAQs to ensure accurate responses.",
+        "It answers only from the products, prices and FAQs we set up together, inside guardrails you approve.",
     },
   ] satisfies readonly FaqItemContent[],
 } as const;

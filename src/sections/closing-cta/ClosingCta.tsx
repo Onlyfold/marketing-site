@@ -1,37 +1,41 @@
+import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
 import { Section } from "@/components/ui/Section";
-import { TrustBadges } from "./TrustBadges";
+import { TrustBadge } from "@/components/ui/TrustBadge";
 import { closingCtaContent } from "./closing-cta.content";
 
 export function ClosingCta() {
-  const { title, description, cta, trustBadges } = closingCtaContent;
+  const { title, body, cta, trust } = closingCtaContent;
 
   return (
     <Section
-      id="trial"
-      className="relative overflow-hidden bg-core-navy py-32 text-center text-white"
+      id="closing-cta"
+      theme="night"
+      className="bg-ink bg-[radial-gradient(60%_80%_at_50%_100%,color-mix(in_srgb,var(--color-sage)_14%,transparent),transparent_70%)] px-5 py-24 md:px-6 md:py-32"
     >
-      <div
-        aria-hidden="true"
-        className="absolute -inset-1/2 z-[1] animate-gradient-drift bg-gradient-brand-4 bg-[length:200%_200%] opacity-90"
-      />
-
-      <Container className="relative z-[2] flex flex-col items-center">
-        <RevealOnScroll className="flex max-w-[800px] flex-col items-center gap-8">
-          <h2 className="text-[clamp(2.5rem,5vw,4rem)] leading-[1.1] font-extrabold tracking-headline">
+      <Container className="px-0 md:px-0">
+        <RevealOnScroll className="flex flex-col items-center gap-6 text-center">
+          <h2 className="max-w-[720px] text-h2 font-medium tracking-display text-balance text-white below-md:text-h2-sm">
             {title}
           </h2>
-          <p className="max-w-[600px] text-lg leading-[1.6] opacity-90">
-            {description}
-          </p>
-          <div className="mt-4">
-            <Button variant="white" size="lg" href={cta.href}>
-              {cta.label}
-            </Button>
-          </div>
-          <TrustBadges badges={trustBadges} />
+          <p className="max-w-[560px] text-body-lg text-white/85">{body}</p>
+          <Button
+            href={cta.href}
+            size="lg"
+            tone="night"
+            icon={<WhatsAppIcon className="size-5" />}
+          >
+            {cta.label}
+          </Button>
+          <ul className="flex flex-wrap justify-center gap-3">
+            {trust.map((kind) => (
+              <li key={kind}>
+                <TrustBadge kind={kind} tone="night" />
+              </li>
+            ))}
+          </ul>
         </RevealOnScroll>
       </Container>
     </Section>
