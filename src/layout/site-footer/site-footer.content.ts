@@ -39,7 +39,7 @@ export const footerLinkGroups: readonly LinkGroup[] = [
     links: [
       { label: "How it works", href: "/#story" },
       { label: "Meta Conversions API", href: "/#meta-loop" },
-      { label: "ROI calculator", href: "/#roi" },
+      { label: "Why speed wins", href: "/#why-speed" },
       { label: "FAQ", href: "/#faq" },
     ],
   },

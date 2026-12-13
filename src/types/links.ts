@@ -5,7 +5,13 @@ export type Href = Route;
 
 /** Ids of the on-page sections. */
 export type SectionId =
-  "hero" | "story" | "industries" | "meta-loop" | "roi" | "faq" | "closing-cta";
+  | "hero"
+  | "story"
+  | "industries"
+  | "meta-loop"
+  | "why-speed"
+  | "faq"
+  | "closing-cta";
 
 /** Colour theme of a surface: dark (night) or light (day). */
 export type ThemeName = "night" | "day";

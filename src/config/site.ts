@@ -35,8 +35,7 @@ export const siteConfig = {
     story: "#story",
     industries: "#industries",
     metaLoop: "#meta-loop",
-    // Removed by the why-speed task; the hero and ROI section still link here until then.
-    roi: "#roi",
+    whySpeed: "#why-speed",
     faq: "#faq",
     privacy: "/privacy",
     terms: "/terms",

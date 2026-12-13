@@ -34,6 +34,7 @@
   --color-amber: #f2b66d; /* "Hot lead" chip on night */
   --color-forest-hover: #2f4640;
   --color-mist-hover: #e6ece9;
+  --color-amber-ink: #8a4f0e; /* amber chip text on day grounds */
   --color-hot: #b4531f;
   --color-hot-soft: #fbebdd;
 
@@ -78,8 +79,6 @@
   --radius-phone: 44px;
 
   /* --- Shadows, named by use --- */
-  --shadow-slider-thumb: 0 2px 8px rgb(20 36 31 / 0.2);
-
   --shadow-soft:
     0 2px 6px rgb(20 36 31 / 0.06), 0 28px 64px -8px rgb(20 36 31 / 0.14);
   --shadow-float:
@@ -136,6 +135,7 @@
   --tracking-label: 0.08em;
   --tracking-beat: -1.2px;
   --tracking-lock-clock: -2px;
+  --tracking-stat: -1.6px;
 
   /* CSS `ease` (Tailwind's ease-in-out is a different curve) */
   --ease-base: ease;

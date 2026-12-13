@@ -9,9 +9,9 @@ import { Faq, faqPageSchema } from "@/sections/faq";
 import { Hero } from "@/sections/hero";
 import { Industries } from "@/sections/industries";
 import { MetaLoop } from "@/sections/meta-loop";
-import { RoiCalculator } from "@/sections/roi-calculator";
 import { Story } from "@/sections/story";
 import { TrustedBy } from "@/sections/trusted-by";
+import { WhySpeed } from "@/sections/why-speed";
 
 export default function HomePage() {
   return (
@@ -23,7 +23,7 @@ export default function HomePage() {
         <Story />
         <Industries />
         <MetaLoop />
-        <RoiCalculator />
+        <WhySpeed />
         <Faq />
         <ClosingCta />
       </main>

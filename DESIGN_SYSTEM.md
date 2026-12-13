@@ -23,7 +23,7 @@ This file is a pointer. The source of truth is:
 | `forest-hover`, `mist-hover`    | Hover states of the day and night primary buttons     |
 | `glass`                         | Frosted pill behind the nav and trust badges          |
 | `sage`                          | The only accent on night: eyebrows, ticks, glows      |
-| `green`, `green-deep`           | The accent on day (deep green for text), slider fill  |
+| `green`, `green-deep`           | The accent on day (deep green for text)               |
 | `mist`, `paper`                 | Day grounds (`mist` primary, `paper` alternate)       |
 | `line`                          | 1px hairlines and borders                             |
 | `mint`, `mint-ink`              | "Done" status (qualified, closed)                     |
@@ -36,7 +36,7 @@ This file is a pointer. The source of truth is:
 | Type scale   | `display`, `display-sm`, `h2`, `h2-sm`, `h3`, `body-lg`, `body`, `label`, `beat`, `beat-sm` |
 | Tracking     | `display` (-0.03em), `h3` (-0.01em), `label` (0.08em), `beat` (-0.025em)                    |
 | Radii        | `chip` 12, `card` 20, `card-lg` 28, `pill`; `sm`/`md`/`lg`/`xl` for small elements          |
-| Shadows      | `soft` and `float` (day cards), `dark` (night cards), `bubble`, `slider-thumb`              |
+| Shadows      | `soft` and `float` (day cards), `dark` (night cards), `bubble`                              |
 
 Font: DM Sans (variable, `opsz` axis) via `next/font/google`, as `--font-dm-sans`.
 

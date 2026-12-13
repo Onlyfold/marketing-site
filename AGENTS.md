@@ -25,30 +25,29 @@ requested. No backend, no forms, no auth: every CTA is a link.
 **Where does X live?** Everything for one page section sits in one folder. Check this table
 before grepping.
 
-| Area                    | Path                                          | What lives there                                                                                                                                                                    |
-| ----------------------- | --------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Routes + SEO files      | `src/app/`                                    | `layout.tsx`, `page.tsx`, `globals.css`, `icon.ico`, `apple-icon`, `opengraph-image`, `twitter-image`, `manifest`, `robots`, `sitemap`. **No UI logic.**                            |
-| Site chrome             | `src/layout/site-header/`, `site-footer/`     | Header (glass pill nav, mobile nav, theme sync) and footer, each with its own `*.content.ts`                                                                                        |
-| Page sections           | `src/sections/<name>/`                        | In page order: `hero`, `trusted-by`, `story` (pinned "Meet Rohan"), `industries`, `meta-loop`, `roi-calculator`, `faq`, `closing-cta`; plus `legal` (privacy, terms, data deletion) |
-| Shared UI               | `src/components/ui/`                          | `Button`, `Badge`, `Chip`, `TrustBadge`, `Eyebrow`, `Logo`, `Container`, `Section`, `SectionHeading`, `RevealOnScroll` — **used by 2+ places only**                                 |
-| Icons / SEO / providers | `src/components/icons/`, `seo/`, `providers/` | Inline SVG icons, `JsonLd`, `SmoothScrollProvider`                                                                                                                                  |
-| Config                  | `src/config/site.ts`, `src/config/env.ts`     | Identity, shared CTA links, SEO defaults. `env.ts` is the **only** file that reads `process.env`                                                                                    |
-| Design tokens           | `src/styles/theme.css`                        | Every colour, radius, shadow, tracking value (`@theme`)                                                                                                                             |
-| Reset + globals         | `src/styles/base.css`, `utilities.css`        | Preflight replacement; `below-lg`/`below-md` variants; `header-day` variant                                                                                                         |
-| Library code            | `src/lib/`                                    | `cn`, `format-number`, `css-vars`, `animations/` (GSAP entry, reveal presets, hooks), `seo/` (metadata + JSON-LD builders)                                                          |
-| Shared types            | `src/types/links.ts`, `content.ts`            | `Href`, `SectionId`, `LinkGroup`, `ImageAsset`, `CtaContent`, …                                                                                                                     |
-| Static assets           | `public/images/`                              | `brand/` (logo and mark SVGs), `clients/`, `lead-sources/`                                                                                                                          |
+| Area                    | Path                                          | What lives there                                                                                                                                                               |
+| ----------------------- | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Routes + SEO files      | `src/app/`                                    | `layout.tsx`, `page.tsx`, `globals.css`, `icon.ico`, `apple-icon`, `opengraph-image`, `twitter-image`, `manifest`, `robots`, `sitemap`. **No UI logic.**                       |
+| Site chrome             | `src/layout/site-header/`, `site-footer/`     | Header (glass pill nav, mobile nav, theme sync) and footer, each with its own `*.content.ts`                                                                                   |
+| Page sections           | `src/sections/<name>/`                        | In page order: `hero`, `trusted-by`, `story` (pinned "Meet Rohan"), `industries`, `meta-loop`, `why-speed`, `faq`, `closing-cta`; plus `legal` (privacy, terms, data deletion) |
+| Shared UI               | `src/components/ui/`                          | `Button`, `Badge`, `Chip`, `TrustBadge`, `Eyebrow`, `Logo`, `Container`, `Section`, `SectionHeading`, `RevealOnScroll` — **used by 2+ places only**                            |
+| Icons / SEO / providers | `src/components/icons/`, `seo/`, `providers/` | Inline SVG icons, `JsonLd`, `SmoothScrollProvider`                                                                                                                             |
+| Config                  | `src/config/site.ts`, `src/config/env.ts`     | Identity, shared CTA links, SEO defaults. `env.ts` is the **only** file that reads `process.env`                                                                               |
+| Design tokens           | `src/styles/theme.css`                        | Every colour, radius, shadow, tracking value (`@theme`)                                                                                                                        |
+| Reset + globals         | `src/styles/base.css`, `utilities.css`        | Preflight replacement; `below-lg`/`below-md` variants; `header-day` variant                                                                                                    |
+| Library code            | `src/lib/`                                    | `cn`, `css-vars`, `animations/` (GSAP entry, reveal presets, hooks), `seo/` (metadata + JSON-LD builders)                                                                      |
+| Shared types            | `src/types/links.ts`, `content.ts`            | `Href`, `SectionId`, `LinkGroup`, `ImageAsset`, `CtaContent`, …                                                                                                                |
+| Static assets           | `public/images/`                              | `brand/` (logo and mark SVGs), `clients/`, `lead-sources/`                                                                                                                     |
 
-Section folder anatomy (`src/sections/roi-calculator/` is the fullest example):
+Section folder anatomy (`src/sections/industries/` and `src/sections/why-speed/` are good examples):
 
 ```
-RoiCalculator.tsx              root — server component, composes the section
-RoiCalculatorForm.tsx          client leaf (state)
-RangeSlider.tsx  CountUpNumber.tsx  StatCard.tsx
-roi-calculator.content.ts      every string, label, asset, slider definition (as const)
-roi-calculator.types.ts        local types
-roi-calculator.css             keyframes / @utility only Tailwind can't express
-calculate-annual-recovery.ts   pure logic
+WhySpeed.tsx                   root — server component, composes the section
+SpeedRace.tsx                  client leaf (the stepped race animation)
+TimelineCard.tsx               presentational piece of the leaf
+why-speed.content.ts           every string, label, asset (as const)
+why-speed.types.ts             local types
+speed-race.ts                  pure step logic (+ speed-race.test.ts)
 index.ts                       exports the root (+ any *.schema.ts builder)
 ```
 
@@ -81,7 +80,7 @@ toolchain reason. Off Vercel, `@vercel/analytics` and `speed-insights` are not r
 - **Imports:** always `@/…` absolute inside `src`. Sections are imported through their
   `index.ts` (`@/sections/faq`), never by deep path from outside the folder.
 - **Copy and links never live in components.** Strings, labels, image assets go in the section's
-  `*.content.ts` (typed, `as const`); shared destinations (the WhatsApp demo link, `#roi`, socials)
+  `*.content.ts` (typed, `as const`); shared destinations (the WhatsApp demo link, `#why-speed`, socials)
   in `src/config/site.ts`. A component that contains a sentence or an `href` literal is a defect.
 - **Colocate on first write.** A helper, type or style used by one section lives in that
   section's folder. Promote to `src/components/ui` or `src/lib` only when a second section
@@ -93,11 +92,9 @@ toolchain reason. Off Vercel, `@vercel/analytics` and `speed-insights` are not r
   a client one — pass data (a `unit: "currency"` string, not a formatter).
 - **Types:** strict + `noUncheckedIndexedAccess`; `readonly` on content/props interfaces; typed
   routes are on, so every `href` must be a real `Route` (`/`, `#anchor`, or an absolute URL).
-- **Numbers** go through `src/lib/format-number.ts` (`en-US`, fixed) so server and client render
-  the same string — never call `toLocaleString()` without a locale. The one exception is
-  `formatInrCompact`, which groups rupees in `en-IN` (₹48,000 · ₹2.9L · ₹1.2Cr, pinned by tests)
-  and is just as deterministic.
-- **Derive, don't sync.** Computed values (`calculateAnnualRecovery`) are derived in render, not
+- **Numbers** shown on the page come from content files as fixed strings, so server and client
+  render the same text; never call `toLocaleString()` without a locale.
+- **Derive, don't sync.** Computed values (the race step in `speed-race.ts`) are derived in render, not
   `useEffect` + `setState`; the React Compiler and `react-hooks/set-state-in-effect` both assume it.
 
 ## Styling — Tailwind v4, CSS-first

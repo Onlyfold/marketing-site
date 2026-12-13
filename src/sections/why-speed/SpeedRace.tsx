@@ -1,0 +1,100 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { useInView } from "@/lib/animations/use-in-view";
+import { useMotionOk } from "@/lib/animations/use-motion-ok";
+import { cn } from "@/lib/cn";
+import {
+  FINISHED_STEP,
+  RACE_TICK_MS,
+  fastFilled,
+  nextStep,
+  slowLabelIndex,
+  slowPercent,
+} from "./speed-race";
+import { TimelineCard } from "./TimelineCard";
+import type { whySpeedContent } from "./why-speed.content";
+
+interface SpeedRaceProps {
+  readonly race: typeof whySpeedContent.race;
+  readonly without: typeof whySpeedContent.without;
+  readonly withOnlyfold: typeof whySpeedContent.withOnlyfold;
+}
+
+/**
+ * The race strip and the two timelines, stepping together every 1400ms while the section is on
+ * screen and motion is allowed. On first render and with reduced motion they rest finished:
+ * both bars full and both endings visible.
+ */
+export function SpeedRace({ race, without, withOnlyfold }: SpeedRaceProps) {
+  const ref = useRef<HTMLDivElement>(null);
+  const animated = useMotionOk();
+  const inView = useInView(ref);
+  const [step, setStep] = useState(FINISHED_STEP);
+  const [started, setStarted] = useState(false);
+
+  // First time on screen with motion: play from the top.
+  if (animated && inView && !started) {
+    setStarted(true);
+    setStep(0);
+  }
+
+  const running = animated && inView;
+  useEffect(() => {
+    if (!running) return;
+    const timer = setInterval(
+      () => setStep((current) => nextStep(current)),
+      RACE_TICK_MS,
+    );
+    return () => clearInterval(timer);
+  }, [running]);
+
+  // Without motion everything rests finished, even if motion was switched off mid-loop.
+  const shown = animated ? step : FINISHED_STEP;
+  const crawling = shown !== 0 && shown !== FINISHED_STEP;
+  const fastDone = fastFilled(shown);
+
+  return (
+    <div ref={ref}>
+      <div
+        aria-hidden="true"
+        className="mt-11 grid grid-cols-[150px_1fr_120px] items-center gap-x-[18px] gap-y-3.5 rounded-card bg-white px-6 py-5 ring-1 ring-forest/10 ring-inset below-md:grid-cols-[84px_1fr_56px] below-md:gap-x-2.5 below-md:p-4"
+      >
+        <span className="text-sm font-semibold text-forest/80">
+          {race.slowName}
+        </span>
+        <span className="h-2.5 overflow-hidden rounded-pill bg-forest/8">
+          <span
+            className={cn(
+              "block h-full rounded-pill bg-amber ease-linear motion-reduce:transition-none",
+              crawling ? "transition-[width] duration-1400" : "transition-none",
+            )}
+            style={{ width: `${slowPercent(shown)}%` }}
+          />
+        </span>
+        <span className="text-right text-sm font-semibold text-amber-ink tabular-nums">
+          {shown === 0
+            ? race.slowPending
+            : race.slowLabels[slowLabelIndex(shown)]}
+        </span>
+        <span className="text-sm font-semibold text-forest">
+          {race.fastName}
+        </span>
+        <span className="h-2.5 overflow-hidden rounded-pill bg-forest/8">
+          <span
+            className="block h-full rounded-pill bg-green-deep transition-[width] duration-500 ease-nav motion-reduce:transition-none"
+            style={{ width: fastDone ? "100%" : "0%" }}
+          />
+        </span>
+        <span className="text-right text-sm font-semibold text-green-deep tabular-nums">
+          {fastDone ? race.fastDone : race.fastPending}
+        </span>
+      </div>
+
+      <div className="mt-5 grid grid-cols-2 gap-5 below-md:mt-3.5 below-md:grid-cols-1 below-md:gap-3.5">
+        <TimelineCard tone="without" {...without} step={shown} />
+        <TimelineCard tone="with" {...withOnlyfold} step={shown} />
+      </div>
+    </div>
+  );
+}
