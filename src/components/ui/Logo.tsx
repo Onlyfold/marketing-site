@@ -8,10 +8,17 @@ interface LogoProps {
   readonly tone: ThemeName;
   readonly href?: Href;
   readonly className?: string;
+  /** Replaces the default 28px height, e.g. for a header that resizes its mark. */
+  readonly imageClassName?: string;
 }
 
 /** Onlyfold AI wordmark: white on night grounds, forest on day grounds. 28px tall. */
-export function Logo({ tone, href = "/", className }: LogoProps) {
+export function Logo({
+  tone,
+  href = "/",
+  className,
+  imageClassName,
+}: LogoProps) {
   const { src, width, height, alt } = logoContent[tone];
 
   return (
@@ -23,7 +30,7 @@ export function Logo({ tone, href = "/", className }: LogoProps) {
         alt={alt}
         // The inactive tone is display:none; eager so it is fetched before the header flips.
         loading="eager"
-        className="h-7 w-auto"
+        className={cn("h-7 w-auto", imageClassName)}
       />
     </Link>
   );

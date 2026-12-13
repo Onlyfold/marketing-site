@@ -9,7 +9,7 @@ interface LegalLayoutProps {
 
 export function LegalLayout({ content }: LegalLayoutProps) {
   return (
-    <article data-header-theme="day" className="py-12 md:py-20">
+    <article data-header-theme="day" className="pt-28 pb-12 md:pt-32 md:pb-20">
       <Container className="max-w-4xl">
         {/* Top Back Link */}
         <div className="mb-6">

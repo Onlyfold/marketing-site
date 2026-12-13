@@ -3,11 +3,12 @@
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef } from "react";
+import { ArrowRightIcon } from "@/components/icons/ArrowRightIcon";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { Button } from "@/components/ui/Button";
 import { TrustBadge } from "@/components/ui/TrustBadge";
 import { cn } from "@/lib/cn";
-import { headerLabels } from "./site-header.content";
+import { headerLabels, menuNote } from "./site-header.content";
 import type { NavAction, NavItem } from "./site-header.types";
 
 interface MobileNavProps {
@@ -19,9 +20,12 @@ interface MobileNavProps {
 }
 
 const LINK_CLASS =
-  "border-b border-white/12 px-1 py-4 text-[26px]/8 font-medium tracking-[-0.6px] text-white transition-colors duration-200 ease-base hover:text-sage focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage";
+  "flex h-16 items-center justify-between border-b border-white/10 text-[28px] font-medium tracking-[-0.6px] text-white transition-colors duration-200 ease-base hover:text-sage focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage";
 
-/** Full-screen night menu below `lg`. Inert while closed; focuses its first link on open. */
+/**
+ * Full-screen night menu below `lg`. The header bar (logo and close button) stays above it.
+ * Inert while closed; focuses its first link on open.
+ */
 export function MobileNav({
   id,
   isOpen,
@@ -43,8 +47,9 @@ export function MobileNav({
     <motion.div
       id={id}
       className={cn(
-        "fixed inset-0 z-40 flex flex-col gap-6 overflow-y-auto bg-ink px-6 pt-24 pb-8 lg:hidden",
-        !isOpen && "pointer-events-none",
+        "fixed inset-0 z-40 flex flex-col overflow-y-auto bg-ink px-5 pt-[100px] pb-7 lg:hidden",
+        // The header wrapper ignores pointer events; the open menu must not.
+        isOpen ? "pointer-events-auto" : "pointer-events-none",
       )}
       initial={{ opacity: 0, y: hiddenY }}
       animate={{ opacity: isOpen ? 1 : 0, y: isOpen ? 0 : hiddenY }}
@@ -63,23 +68,26 @@ export function MobileNav({
             onClick={onNavigate}
           >
             {item.label}
+            <ArrowRightIcon className="size-[18px] text-sage" />
           </Link>
         ))}
       </nav>
 
-      <div className="mt-6 flex flex-col gap-4">
-        <Button
-          href={action.href}
-          size="lg"
-          icon={<WhatsAppIcon className="size-4" />}
-          onClick={onNavigate}
-        >
-          {action.label}
-        </Button>
+      <div className="mt-auto flex flex-col gap-3 pt-8">
         <div className="flex flex-wrap gap-2">
           <TrustBadge kind="meta" />
           <TrustBadge kind="whatsapp" />
         </div>
+        <Button
+          href={action.href}
+          size="lg"
+          icon={<WhatsAppIcon className="size-[18px]" />}
+          className="h-14 text-[17px]"
+          onClick={onNavigate}
+        >
+          {action.label}
+        </Button>
+        <p className="text-center text-[13px] text-white/62">{menuNote}</p>
       </div>
     </motion.div>
   );

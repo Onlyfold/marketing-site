@@ -15,6 +15,8 @@ export const siteConfig = {
   name: "Onlyfold AI",
   url: env.siteUrl,
   title: "Onlyfold AI | Don't lose leads you've already paid for",
+  /** The one-line pitch used wherever a tagline is shown. */
+  tagline: "Your AI sales rep on WhatsApp.",
   description:
     "AI that replies, qualifies and follows up on WhatsApp, so your team only talks to buyers.",
   locale: "en_US",
@@ -31,7 +33,9 @@ export const siteConfig = {
     home: "/",
     demo: whatsAppChatUrl(contact.phone, "I'd like a demo of Onlyfold AI"),
     story: "#story",
+    industries: "#industries",
     metaLoop: "#meta-loop",
+    // Removed by the why-speed task; the hero and ROI section still link here until then.
     roi: "#roi",
     faq: "#faq",
     privacy: "/privacy",

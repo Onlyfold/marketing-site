@@ -1,5 +1,5 @@
 export const trustBadgeLabels = {
-  meta: "Meta Tech Provider",
+  meta: "Meta Partner",
   whatsapp: "Official WhatsApp Business API",
   setup: "Done-for-you setup",
 } as const;

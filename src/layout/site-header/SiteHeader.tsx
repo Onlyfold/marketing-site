@@ -5,26 +5,46 @@ import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { Button } from "@/components/ui/Button";
 import { Logo } from "@/components/ui/Logo";
+import { cn } from "@/lib/cn";
 import { siteConfig } from "@/config/site";
 import { DesktopNav } from "./DesktopNav";
 import { HeaderThemeSync } from "./HeaderThemeSync";
 import { lockHeaderTheme, unlockHeaderTheme } from "./header-theme";
 import { MenuToggleButton } from "./MenuToggleButton";
 import { MobileNav } from "./MobileNav";
-import { navAction, navItems } from "./site-header.content";
+import { menuAction, navAction, navItems } from "./site-header.content";
+import { useScrolledPast } from "./use-scrolled-past";
 
 const DESKTOP_QUERY = "(min-width: 64rem)";
+/** Scrolled past this many px the full-width bar becomes the glass pill. */
+const STUCK_AFTER_PX = 24;
+
+const LOGO_CLASS =
+  "h-[22px] ease-nav transition-[height] duration-450 lg:h-[26px] group-data-[stuck=true]/header:h-[22px]";
+
+const BAR_CLASS = [
+  // Top state: transparent bar, 72px (88px from lg). Mobile-first so `lg` never half-applies.
+  "pointer-events-auto relative z-50 flex h-[72px] w-full items-center gap-1.5 rounded-pill pr-2 pl-5 lg:h-[88px] lg:px-12",
+  // Width, height, margin and padding ease out together; colours settle faster.
+  "ease-nav [transition-duration:.55s,.45s,.45s,.45s,.3s,.3s] [transition-property:width,height,margin-top,padding,background-color,box-shadow]",
+  // Pill: 300px on desktop, nearly full width below lg. Glass is white, a little more over day.
+  "group-data-[stuck=true]/header:mt-2.5 group-data-[stuck=true]/header:h-[52px] group-data-[stuck=true]/header:w-[min(360px,calc(100%-32px))] group-data-[stuck=true]/header:pr-2 group-data-[stuck=true]/header:pl-[17px] group-data-[stuck=true]/header:lg:w-[300px]",
+  "group-data-[stuck=true]/header:bg-white/14 group-data-[stuck=true]/header:shadow-header-pill group-data-[stuck=true]/header:backdrop-blur-[22px] group-data-[stuck=true]/header:backdrop-saturate-[1.6] group-data-[stuck=true]/header:header-day:bg-white/22",
+].join(" ");
 
 /**
- * Fixed header: logo, a centred glass pill of section links and the demo button.
- * Night or day follows the section under it (`HeaderThemeSync`); below `lg` the pill
- * becomes a menu button that opens a night menu.
+ * Fixed header: a transparent bar (logo, four centred links, demo button) that becomes a
+ * small glass pill once the page scrolls past 24px. Night or day follows the section under it
+ * (`HeaderThemeSync`); below `lg` the links move into a full-screen night menu.
  */
 export function SiteHeader() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const menuId = useId();
   const toggleRef = useRef<HTMLButtonElement>(null);
   const lenis = useLenis();
+  const isScrolled = useScrolledPast(STUCK_AFTER_PX);
+  // The open menu shows the plain bar (logo and close button) over its own sheet.
+  const isStuck = isScrolled && !isMenuOpen;
 
   // The open menu is always night, so the header must be too, whatever is scrolled under it.
   useEffect(() => {
@@ -77,47 +97,52 @@ export function SiteHeader() {
   return (
     <header
       onKeyDown={handleKeyDown}
-      className="fixed inset-x-0 top-0 z-50 grid grid-cols-[1fr_auto] items-center gap-4 px-4 py-3 lg:grid-cols-[1fr_auto_1fr] lg:px-6 lg:py-4"
+      data-stuck={isStuck}
+      className="group/header pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center"
     >
       <HeaderThemeSync />
 
-      <div className="relative z-50 justify-self-start">
+      <div className={BAR_CLASS}>
         <Logo
           tone="night"
           href={siteConfig.links.home}
           className="header-day:hidden"
+          imageClassName={LOGO_CLASS}
         />
         <Logo
           tone="day"
           href={siteConfig.links.home}
           className="hidden header-day:inline-flex"
+          imageClassName={LOGO_CLASS}
         />
-      </div>
 
-      <DesktopNav items={navItems} />
+        <DesktopNav items={navItems} isStuck={isStuck} />
 
-      <div className="relative z-50 flex items-center gap-2 justify-self-end">
-        <Button
-          href={navAction.href}
-          size="sm"
-          icon={<WhatsAppIcon className="size-4" />}
-          className="header-day:bg-forest header-day:text-white header-day:hover:bg-forest-hover header-day:focus-visible:outline-green-deep"
-        >
-          {navAction.label}
-        </Button>
-        <MenuToggleButton
-          isOpen={isMenuOpen}
-          buttonRef={toggleRef}
-          controls={menuId}
-          onClick={() => setIsMenuOpen((open) => !open)}
-        />
+        <div className="ml-auto flex items-center gap-2">
+          <Button
+            href={navAction.href}
+            icon={<WhatsAppIcon className="size-4" />}
+            className={cn(
+              "h-10 px-4 text-sm [transition-property:background-color,color,transform,box-shadow,height,padding,font-size] [transition-duration:.3s,.3s,.2s,.2s,.45s,.45s,.45s] ease-nav group-data-[stuck=true]/header:h-9 group-data-[stuck=true]/header:px-[15px] group-data-[stuck=true]/header:text-[13.5px] header-day:bg-forest header-day:text-white header-day:hover:bg-forest-hover header-day:focus-visible:outline-green-deep",
+              isMenuOpen && "hidden",
+            )}
+          >
+            {navAction.label}
+          </Button>
+          <MenuToggleButton
+            isOpen={isMenuOpen}
+            buttonRef={toggleRef}
+            controls={menuId}
+            onClick={() => setIsMenuOpen((open) => !open)}
+          />
+        </div>
       </div>
 
       <MobileNav
         id={menuId}
         isOpen={isMenuOpen}
         items={navItems}
-        action={navAction}
+        action={menuAction}
         onNavigate={closeMenu}
       />
     </header>

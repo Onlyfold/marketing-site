@@ -66,6 +66,7 @@
     0 4px 12px rgb(20 36 31 / 0.08), 0 44px 100px -12px rgb(20 36 31 / 0.24);
   --shadow-dark: 0 4px 24px rgb(0 0 0 / 0.4);
   --shadow-bubble: 0 1px 0.5px rgb(11 20 26 / 0.13);
+  --shadow-header-pill: 0 12px 32px -10px rgb(20 36 31 / 0.2);
 
   /* --- Typography: sizes are Tailwind's defaults; the design relies on line-height: normal --- */
   --text-xs--line-height: normal;
@@ -109,6 +110,8 @@
 
   /* CSS `ease` (Tailwind's ease-in-out is a different curve) */
   --ease-base: ease;
+  /* The header's bar-to-pill morph (ease-out-expo-like) */
+  --ease-nav: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @theme inline {
