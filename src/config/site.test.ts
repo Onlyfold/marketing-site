@@ -27,3 +27,14 @@ describe("siteConfig", () => {
     expect(JSON.stringify(siteConfig)).not.toContain("OnlyFold");
   });
 });
+
+describe("seo copy", () => {
+  it("uses the one tagline in the title, description and OG alt", () => {
+    expect(siteConfig.tagline).toBe("Your AI sales rep on WhatsApp.");
+    expect(siteConfig.title).toContain(siteConfig.tagline.replace(/\.$/, ""));
+    expect(siteConfig.description).toContain(siteConfig.tagline);
+    expect(siteConfig.seo.ogImageAlt).toContain(
+      siteConfig.tagline.replace(/\.$/, ""),
+    );
+  });
+});

@@ -1,24 +1,46 @@
 import Link from "next/link";
-import type { LinkGroup } from "@/types/links";
+import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
+import { EnvelopeIcon } from "./EnvelopeIcon";
+import type { FooterColumn } from "./site-footer.content";
 
-export function FooterLinkColumn({ heading, links }: LinkGroup) {
+const LINK =
+  "flex items-center gap-2 rounded-sm text-body text-white/85 transition-colors duration-200 ease-base hover:text-sage focus-visible:text-sage focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sage";
+
+export function FooterLinkColumn({ heading, links }: FooterColumn) {
   return (
-    <div>
-      <h2 className="mb-4 text-label font-semibold tracking-label text-sage uppercase">
+    <div className="flex min-w-[150px] flex-col gap-3">
+      <h2 className="mb-1 text-label font-semibold tracking-label text-sage uppercase">
         {heading}
       </h2>
-      <ul className="flex flex-col gap-2.5">
-        {links.map((link) => (
-          <li key={link.label}>
-            <Link
-              href={link.href}
-              className="rounded-sm text-sm/5 text-white/78 transition-colors duration-200 ease-base hover:text-white focus-visible:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sage"
-            >
-              {link.label}
-            </Link>
-          </li>
-        ))}
-      </ul>
+      {links.map(({ label, href, icon }) => {
+        const content = (
+          <>
+            {icon === "whatsapp" && (
+              <WhatsAppIcon variant="color" className="size-4" />
+            )}
+            {icon === "email" && <EnvelopeIcon className="size-4 text-sage" />}
+            {label}
+          </>
+        );
+
+        return href.startsWith("/") ? (
+          <Link key={label} href={href} className={LINK}>
+            {content}
+          </Link>
+        ) : (
+          <a
+            key={label}
+            href={href}
+            className={LINK}
+            {...(href.startsWith("https://") && {
+              target: "_blank",
+              rel: "noopener noreferrer",
+            })}
+          >
+            {content}
+          </a>
+        );
+      })}
     </div>
   );
 }

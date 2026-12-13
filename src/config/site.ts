@@ -14,14 +14,12 @@ const contact = {
 export const siteConfig = {
   name: "Onlyfold AI",
   url: env.siteUrl,
-  title: "Onlyfold AI | Don't lose leads you've already paid for",
+  title: "Onlyfold AI | Your AI sales rep on WhatsApp",
   /** The one-line pitch used wherever a tagline is shown. */
   tagline: "Your AI sales rep on WhatsApp.",
   description:
-    "AI that replies, qualifies and follows up on WhatsApp, so your team only talks to buyers.",
+    "Your AI sales rep on WhatsApp. It replies in seconds, qualifies in minutes and follows up until they buy, so your team only talks to buyers.",
   locale: "en_US",
-  /** Locale used for every number shown on the page (deterministic across server and client). */
-  numberLocale: "en-US",
 
   contact,
 
@@ -61,7 +59,7 @@ export const siteConfig = {
     ],
     /** e.g. "@onlyfold" — omitted from twitter cards when undefined. */
     twitterHandle: undefined as string | undefined,
-    ogImageAlt: "Onlyfold AI — Don't lose leads you've already paid for.",
+    ogImageAlt: "Onlyfold AI — Your AI sales rep on WhatsApp.",
   },
 
   smoothScroll: {

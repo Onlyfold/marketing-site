@@ -1,45 +1,42 @@
-"use client";
-
-import { useId, useState } from "react";
-import { PlusIcon } from "@/components/icons/PlusIcon";
+import { useId } from "react";
 import { cn } from "@/lib/cn";
 import type { FaqItemContent } from "./faq.content";
 
 interface FaqAccordionItemProps extends FaqItemContent {
-  readonly defaultOpen?: boolean;
+  readonly isOpen: boolean;
+  readonly onToggle: () => void;
 }
 
-/** One disclosure; items open independently and the answer stays in the HTML when closed. */
+/** One disclosure; the answer stays in the HTML when closed (inert, zero height). */
 export function FaqAccordionItem({
   question,
   answer,
-  defaultOpen = false,
+  isOpen,
+  onToggle,
 }: FaqAccordionItemProps) {
-  const [isOpen, setIsOpen] = useState(defaultOpen);
   const panelId = useId();
   const buttonId = useId();
 
   return (
-    <li className="rounded-chip bg-white ring-1 ring-forest/12 ring-inset">
+    <li className="rounded-card bg-white ring-1 ring-forest/10 ring-inset">
       <h3>
         <button
           id={buttonId}
           type="button"
-          onClick={() => setIsOpen((open) => !open)}
+          onClick={onToggle}
           aria-expanded={isOpen}
           aria-controls={panelId}
-          className="flex w-full cursor-pointer items-center justify-between gap-4 rounded-chip px-5 py-[22px] text-left text-[18px]/6 font-medium tracking-[-0.18px] text-forest focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-green-deep md:px-6"
+          className="flex min-h-14 w-full cursor-pointer items-center gap-4 rounded-card px-4 py-3.5 text-left text-[16px]/[1.35] font-medium text-forest focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-deep md:min-h-16 md:px-[22px] md:py-[18px] md:text-[18px]/[1.35]"
         >
           {question}
           <span
+            aria-hidden="true"
             className={cn(
-              "grid size-8 shrink-0 place-items-center rounded-pill transition-[transform,background-color,color] duration-300 ease-base motion-reduce:transition-none",
-              isOpen
-                ? "rotate-45 bg-green-deep text-white"
-                : "bg-paper text-forest",
+              "ml-auto grid size-7 shrink-0 place-items-center rounded-pill text-[18px]/none transition-colors duration-300 ease-base motion-reduce:transition-none",
+              isOpen ? "bg-forest text-white" : "bg-forest/6 text-forest",
             )}
           >
-            <PlusIcon className="size-3.5" />
+            {isOpen ? "−" : "+"}
           </span>
         </button>
       </h3>
@@ -54,7 +51,7 @@ export function FaqAccordionItem({
         )}
       >
         <div className="overflow-hidden">
-          <p className="max-w-[680px] px-5 pb-[22px] text-body text-forest/80 md:px-6">
+          <p className="max-w-[640px] px-4 pb-4 text-[15px]/6 text-forest/80 md:px-[22px] md:pb-5 md:text-[16px]/6">
             {answer}
           </p>
         </div>

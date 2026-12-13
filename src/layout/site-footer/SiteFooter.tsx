@@ -2,54 +2,41 @@ import { Container } from "@/components/ui/Container";
 import { Logo } from "@/components/ui/Logo";
 import { TrustBadge } from "@/components/ui/TrustBadge";
 import { FooterLinkColumn } from "./FooterLinkColumn";
-import { footerContent, footerLinkGroups } from "./site-footer.content";
-
-const CONTACT_LINK =
-  "rounded-sm transition-colors duration-200 ease-base hover:text-white focus-visible:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sage";
+import { footerColumns, footerContent } from "./site-footer.content";
 
 export function SiteFooter() {
-  const { contact } = footerContent;
-
   return (
     <footer
       data-header-theme="night"
-      className="bg-ink px-5 pt-16 pb-8 text-white/62 md:px-6"
+      className="bg-ink px-5 pb-8 text-white md:px-6 md:pb-10"
     >
       <Container className="max-w-[1200px] px-0 md:px-0">
-        <div className="grid gap-8 md:grid-cols-[2fr_repeat(3,1fr)]">
-          <div className="grid max-w-[300px] content-start gap-4">
-            <Logo tone="night" />
-            <p className="text-sm/5">{footerContent.tagline}</p>
-            <TrustBadge
-              kind={footerContent.badge}
-              tone="night"
-              className="justify-self-start"
-            />
-            <p className="text-sm/5 text-white/78">
-              <a href={contact.phone.href} className={CONTACT_LINK}>
-                {contact.phone.label}
-              </a>
-              <span aria-hidden="true"> · </span>
-              <a href={contact.email.href} className={CONTACT_LINK}>
-                {contact.email.label}
-              </a>
-            </p>
+        <div className="flex flex-wrap items-start justify-between gap-10 border-t border-white/12 pt-14">
+          <div className="flex max-w-[420px] flex-col gap-4">
+            <Logo tone="night" className="self-start" />
+            <p className="text-[20px]/7 font-medium">{footerContent.tagline}</p>
+            <ul className="flex flex-wrap gap-2.5">
+              {footerContent.badges.map((kind) => (
+                <li key={kind}>
+                  <TrustBadge kind={kind} tone="night" />
+                </li>
+              ))}
+            </ul>
           </div>
 
           <nav
             aria-label={footerContent.navLabel}
-            className="grid gap-8 md:col-span-3 md:grid-cols-subgrid"
+            className="flex flex-wrap gap-10 md:gap-[72px]"
           >
-            {footerLinkGroups.map((group) => (
-              <FooterLinkColumn key={group.id} {...group} />
+            {footerColumns.map((column) => (
+              <FooterLinkColumn key={column.id} {...column} />
             ))}
           </nav>
         </div>
 
-        <div className="mt-12 flex flex-wrap justify-between gap-4 border-t border-white/12 pt-6 text-label/[18px]">
-          <span>{footerContent.copyright}</span>
-          <span>{footerContent.madeIn}</span>
-        </div>
+        <p className="mt-12 text-[14px] text-white/62">
+          {footerContent.copyright}
+        </p>
       </Container>
     </footer>
   );

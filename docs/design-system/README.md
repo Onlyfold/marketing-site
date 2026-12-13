@@ -1,3 +1,5 @@
+> **Superseded for the home page by `docs/design/v2/`** (the v2 boards). This folder is the v1 design-system snapshot.
+
 Onlyfold AI runs sales and customer support on WhatsApp for Indian businesses that close deals in chat. The look is calm and grown-up, taken from Mira Mace's system: deep forest green, one sage accent, DM Sans at medium weight with tight tracking, generous space, and product UI shown as real-looking screens. It is deliberately not WhatsApp green and not an AI gradient. Every competitor is one of those.
 
 ## Content fundamentals

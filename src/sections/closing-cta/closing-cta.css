@@ -1,8 +1,8 @@
-/* Night ground with a soft sage glow rising from the bottom centre. */
+/* Soft sage glow rising behind the heading. */
 @utility bg-gradient-closing-cta {
   background-image: radial-gradient(
-    60% 80% at 50% 100%,
+    closest-side,
     color-mix(in srgb, var(--color-sage) 14%, transparent),
-    transparent 70%
+    transparent
   );
 }

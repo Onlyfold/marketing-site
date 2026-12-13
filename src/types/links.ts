@@ -21,12 +21,6 @@ export interface LinkItem {
   readonly href: Href;
 }
 
-export interface LinkGroup {
-  readonly id: string;
-  readonly heading: string;
-  readonly links: readonly LinkItem[];
-}
-
 export type SocialId = "linkedin" | "x" | "youtube" | "facebook";
 
 export interface SocialLink extends LinkItem {

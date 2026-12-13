@@ -2,11 +2,14 @@ import { siteConfig } from "@/config/site";
 import type { CtaContent } from "@/types/content";
 
 export const closingCtaContent = {
-  title: "Every lead you don't close, a competitor will.",
-  body: "See Onlyfold AI on your own leads in a 15-minute demo.",
+  title: {
+    lead: "Every lead you don’t close,",
+    accent: "a competitor will.",
+  },
+  body: "First to reply. First to follow up. First to close.",
   cta: {
-    label: "Book your demo",
+    label: "Book a free demo",
     href: siteConfig.links.demo,
   } satisfies CtaContent,
-  trust: ["meta", "whatsapp", "setup"],
+  micro: "Opens WhatsApp · Live in 12–24 hours · No code",
 } as const;

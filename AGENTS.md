@@ -14,11 +14,12 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 Public marketing site for Onlyfold AI, an AI sales and customer-support system on WhatsApp. One
 static page (`/`) plus the legal pages and SEO routes, deployed on Vercel. The look is the
-forest/sage design system in `docs/design-system/` (live: https://claude.ai/artifact/AN66Z9jkHmDUPHdaT76T1L;
-tokens summarised in `DESIGN_SYSTEM.md`); the build spec is
-`docs/superpowers/specs/2026-12-13-landing-rebrand-design.md`. Match the design's previews and
-the two whole-page references (`HomeDesktop`, `HomeMobile`) unless a change is explicitly
-requested. No backend, no forms, no auth: every CTA is a link.
+forest/sage design system (tokens summarised in `DESIGN_SYSTEM.md`). The current design is the v2
+boards in `docs/design/v2/` (`*.dc.html`; `Mobile*.dc.html` are the 390px layouts; copy lives in each
+board's `renderVals()`); the plan is `docs/superpowers/plans/2026-12-14-landing-v2.md`. The older
+`docs/design-system/` and `docs/superpowers/specs/2026-12-13-landing-rebrand-design.md` are the v1
+snapshot and still govern anything the v2 boards do not change. Match the boards unless a change is
+explicitly requested. No backend, no forms, no auth: every CTA is a link.
 
 ## Repo Map
 
@@ -73,7 +74,7 @@ toolchain reason. Off Vercel, `@vercel/analytics` and `speed-insights` are not r
 ## Code Conventions
 
 - **Naming:** folders and non-component files `kebab-case`, named for what the thing _is on the
-  page_ (`trusted-by`, not `logo-bar`; `roi-calculator`, not `calculator`). Components
+  page_ (`trusted-by`, not `logo-bar`; `why-speed`, not `race-widget`). Components
   `PascalCase.tsx`, one export per file, file name = component name, acronyms in PascalCase
   (`Faq`, `Cta`). Hooks `use-<thing>.ts` → `useThing`. Client components are named for what they
   do (`HeroIntro`), never `*Client`; the `"use client"` directive is the marker.
@@ -86,9 +87,10 @@ toolchain reason. Off Vercel, `@vercel/analytics` and `speed-insights` are not r
   section's folder. Promote to `src/components/ui` or `src/lib` only when a second section
   imports it; waiting for a second caller is the rule, not the exception.
 - **Server by default.** Only components that hold state or run GSAP/motion carry
-  `"use client"` (`SiteHeader`, `HeaderThemeSync`, `MobileNav`, `HeroIntro`, `StoryScroller`,
-  `RevealOnScroll`, `RoiCalculatorForm`, `CountUpNumber`, `FaqAccordionItem`,
-  `SmoothScrollProvider`). Never pass a function from a server component to
+  `"use client"` (`SiteHeader`, `HeaderThemeSync`, `MobileNav`, `HeroIntro`, `LeadJourney`,
+  `StoryScroller`, `QualifyChat`, `RepAlert`, `IndustryTour`, `MetaCompare`, `SpeedRace`,
+  `FaqList`, `RevealOnScroll`, `SmoothScrollProvider`). Looping animations share the hooks in
+  `src/lib/animations` (`use-in-view`, `use-motion-ok`, `use-hover-focus-pause`). Never pass a function from a server component to
   a client one — pass data (a `unit: "currency"` string, not a formatter).
 - **Types:** strict + `noUncheckedIndexedAccess`; `readonly` on content/props interfaces; typed
   routes are on, so every `href` must be a real `Route` (`/`, `#anchor`, or an absolute URL).
@@ -119,10 +121,10 @@ toolchain reason. Off Vercel, `@vercel/analytics` and `speed-insights` are not r
 - Section-owned CSS (`<section>.css`) holds only keyframes (`@theme --animate-*`), section
   gradients (`@utility bg-gradient-<section>`) and pseudo-element styling, and is `@import`ed
   from `globals.css` so it compiles in the same Tailwind graph.
-- **Credentials and status labels:** "Meta Tech Provider" and "Official WhatsApp Business API"
+- **Credentials and status labels:** "Meta Partner" and "Official WhatsApp Business API"
   are always a `TrustBadge` (glass pill with the mark), never plain text or a headline. Status
-  and industry labels are `Chip` (`accent | hot | done | neutral | industry`); `hot` always
-  carries the word "Hot". Meta blue (`meta-blue`) appears only on Meta's own mark, and `wa-*`
+  labels are `Chip` (`accent | hot | amber | done | neutral`); `hot` always carries the word
+  "Hot". The industry labels are card buttons (`IndustryCard`), not chips. Meta blue (`meta-blue`) appears only on Meta's own mark, and `wa-*`
   only inside the WhatsApp mockups. No gradients other than the soft sage radial glows
   (`bg-gradient-<section>` utilities).
 - **Font:** DM Sans through `next/font/google` as a variable font with the `opsz` axis (static
@@ -143,9 +145,13 @@ toolchain reason. Off Vercel, `@vercel/analytics` and `speed-insights` are not r
   readable or focusable content animate `opacity` only: `autoAlpha` sets `visibility: hidden`,
   which drops the content from the tab order until it scrolls in. `autoAlpha` is fine for the
   above-the-fold hero intro and for `aria-hidden` decorative visuals (the `StoryScroller` stage).
+- The story pins with GSAP ScrollTrigger, not CSS `position: sticky`: `body` has `overflow-x:
+hidden`, which makes it the sticky container and the stage would never stick.
 - Below `lg`, with reduced motion, or without scripting, the story un-pins and stacks all four
   beats with their visuals; nothing may stay at `autoAlpha: 0`.
 - `motion/react` is used only by `MobileNav`; there is no shared preset file.
+- **Breakpoint exception:** `MetaCompare` uses `sm:` on purpose (two-column panels from 640px).
+  It is the only place that does; everything else is `md:`/`lg:` or `below-lg`/`below-md`.
 - Lenis: `SmoothScrollProvider` disables Lenis's own RAF and drives it from GSAP's ticker so
   ScrollTrigger stays in sync. The instance must be read with `useLenis()` from inside
   `<ReactLenis>` — the ref is only populated after a state update, and an effect that reads the
@@ -158,7 +164,8 @@ toolchain reason. Off Vercel, `@vercel/analytics` and `speed-insights` are not r
 
 Mobile nav is `inert` + `aria-hidden` when closed, and the page behind it is `inert` while it is
 open. FAQ triggers have `aria-expanded/controls`
-with `role="region"` panels. Sliders are `<label htmlFor>`-ed with `aria-valuetext`. Decorative
+with `role="region"` panels. Industry cards and the Meta toggle are buttons with `aria-pressed`;
+using one stops its auto-advance. Decorative
 emoji and icons are `aria-hidden`. One `<h1>`, one `<h2>` per section, `<h3>` inside.
 
 ## SEO
@@ -189,18 +196,18 @@ Console and run the Rich Results Test.
 
 ## Known Placeholders
 
-- **Meta Tech Provider badge:** `TrustBadge` renders a text chip with a mark until the official
+- **Meta Partner badge:** `TrustBadge` renders a text chip with a mark until the official
   badge file exists.
 - **Demo video:** removed; there is no "Watch the demo" link until a real video exists.
 - **Testimonials:** not shown; the old quotes are unattributed. Add a quote strip only once they
   are confirmed real.
-- Social links (`siteConfig.socials`) and the footer's About and Customer stories links are `#`.
-  Change them in `src/config/site.ts` and `site-footer.content.ts` — nowhere else.
+- Social links (`siteConfig.socials`) are `#`; the footer does not show them, and the
+  Organization JSON-LD `sameAs` skips `#` entries. Fill them in `src/config/site.ts` only.
 
 ## Development Cycle
 
 1. **Read before writing:** the section folder you are touching, its `*.content.ts`, and the
-   matching component in `docs/design-system/components/<Name>/` (preview + README).
+   matching board in `docs/design/v2/` (desktop and `Mobile*`).
 2. **Implement** inside the section folder; add tokens to `theme.css`, not components.
 3. **`pnpm format && pnpm check`** — clean, no warnings.
 4. **Visual parity:** compare against the design previews at 1440 / 1024 / 768 / 375 for every section
@@ -217,7 +224,7 @@ Console and run the Rich Results Test.
 - **Commit only when asked**, and stage only the files of the change you were asked for.
 - Conventional commits: `type(scope): short description`. Types `feat` · `fix` · `refactor` ·
   `style` · `chore` · `docs` · `deps` · `seo` · `perf`. Scopes: a section (`hero`, `faq`,
-  `roi-calculator`, …), `header`, `footer`, `ui`, `styles`, `config`, `seo`, `deps`. Body optional:
+  `why-speed`, …), `header`, `footer`, `ui`, `styles`, `config`, `seo`, `deps`. Body optional:
   short bullets, one per logical change.
 - PR body: why, what, how it was verified (parity widths checked, interaction pass). **Never
   merge a PR unless the user explicitly says to merge that PR**; merging deploys production.
