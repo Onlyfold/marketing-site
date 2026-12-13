@@ -88,7 +88,7 @@ export function MetaCompare({ compare }: MetaCompareProps) {
               aria-pressed={active}
               onClick={() => pick(option)}
               className={cn(
-                "h-10 cursor-pointer rounded-pill px-[18px] text-center text-sm/10 font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-deep below-md:px-3 below-md:text-[13px]/10",
+                "min-h-10 cursor-pointer rounded-pill px-[18px] py-1 text-center text-sm/[1.25] font-semibold text-balance focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-deep below-md:px-2.5 below-md:text-[13px]/[1.25]",
                 active ? "bg-forest text-white" : "text-forest",
               )}
             >
