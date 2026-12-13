@@ -8,7 +8,7 @@ const twMerge = extendTailwindMerge({
     theme: {
       tracking: ["display", "h3", "label"],
       radius: ["chip", "card", "card-lg", "pill"],
-      shadow: ["soft", "float", "dark"],
+      shadow: ["soft", "float", "dark", "bubble"],
     },
     classGroups: {
       // Custom `--text-*` sizes from theme.css; without them twMerge reads `text-h2` as a colour.

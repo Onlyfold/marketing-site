@@ -6,7 +6,7 @@ import { softwareApplicationSchema } from "@/lib/seo/software-application.schema
 import { webPageSchema, websiteSchema } from "@/lib/seo/website.schema";
 import { ClosingCta } from "@/sections/closing-cta";
 import { Faq, faqPageSchema } from "@/sections/faq";
-import { Hero, heroVideoSchema } from "@/sections/hero";
+import { Hero } from "@/sections/hero";
 import { HowItWorks } from "@/sections/how-it-works";
 import { Industries } from "@/sections/industries";
 import { Integrations } from "@/sections/integrations";
@@ -35,7 +35,6 @@ export default function HomePage() {
           webPageSchema(),
           softwareApplicationSchema(),
           faqPageSchema(),
-          heroVideoSchema(),
         ]}
       />
     </>

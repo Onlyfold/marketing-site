@@ -1,12 +1,7 @@
 import type { ImageAsset } from "@/types/content";
 
-export const trustedByContent = {
-  eyebrow: "TRUSTED BY EXPERTS.",
-  title: "Used by the leaders.",
-} as const;
-
-/** Client logos shown in the marquee. Heights are fixed at 60px; widths set the aspect. */
-export const clientLogos: readonly ImageAsset[] = [
+/** Client logos shown in the marquee. Each renders in a fixed 120×48 tile. */
+const logos: readonly ImageAsset[] = [
   {
     src: "/images/clients/clat-prep.png",
     alt: "Clat Prep",
@@ -33,3 +28,8 @@ export const clientLogos: readonly ImageAsset[] = [
     height: 60,
   },
 ];
+
+export const trustedByContent = {
+  label: "Trusted by teams who sell on WhatsApp",
+  logos,
+} as const;

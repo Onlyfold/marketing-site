@@ -99,9 +99,6 @@
   /* --- Shadows, named by use --- */
   --shadow-nav: 0 4px 20px rgb(0 0 0 / 0.05);
   --shadow-dropdown: 0 10px 40px rgb(0 0 0 / 0.1);
-  --shadow-video: 0 20px 40px rgb(0 0 0 / 0.1);
-  --shadow-play: 0 4px 20px rgb(0 0 0 / 0.15);
-  --shadow-modal: 0 25px 50px -12px rgb(0 0 0 / 0.5);
   --shadow-icon-tile: 0 4px 15px rgb(0 0 0 / 0.2);
   --shadow-card: 0 4px 6px rgb(0 0 0 / 0.02);
   --shadow-card-hover: 0 12px 24px rgb(0 0 0 / 0.08);
@@ -123,6 +120,7 @@
   --shadow-float:
     0 4px 12px rgb(20 36 31 / 0.08), 0 44px 100px -12px rgb(20 36 31 / 0.24);
   --shadow-dark: 0 4px 24px rgb(0 0 0 / 0.4);
+  --shadow-bubble: 0 1px 0.5px rgb(11 20 26 / 0.13);
 
   /* --- Breakpoints (md=48rem and lg=64rem defaults match the design's min-width rules) --- */
   --breakpoint-xs: 30rem;

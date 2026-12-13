@@ -29,12 +29,12 @@ before grepping.
 | Page sections           | `src/sections/<name>/`                        | In page order: `hero`, `trusted-by`, `how-it-works`, `industries`, `integrations`, `roi-calculator`, `faq`, `closing-cta`                                |
 | Shared UI               | `src/components/ui/`                          | `Button`, `Badge`, `Eyebrow`, `Container`, `Section`, `SectionHeading`, `RevealOnScroll` — **used by 2+ places only**                                    |
 | Icons / SEO / providers | `src/components/icons/`, `seo/`, `providers/` | Inline SVG icons, `JsonLd`, `SmoothScrollProvider`                                                                                                       |
-| Config                  | `src/config/site.ts`, `src/config/env.ts`     | Identity, shared CTA links, video id, SEO defaults. `env.ts` is the **only** file that reads `process.env`                                               |
+| Config                  | `src/config/site.ts`, `src/config/env.ts`     | Identity, shared CTA links, SEO defaults. `env.ts` is the **only** file that reads `process.env`                                                         |
 | Design tokens           | `src/styles/theme.css`                        | Every colour, radius, shadow, tracking value (`@theme`)                                                                                                  |
 | Reset + globals         | `src/styles/base.css`, `utilities.css`        | Preflight replacement; `below-*` variants; text-gradient utility                                                                                         |
 | Library code            | `src/lib/`                                    | `cn`, `format-number`, `css-vars`, `animations/` (GSAP entry, hooks, motion presets), `seo/` (metadata + JSON-LD builders)                               |
 | Shared types            | `src/types/links.ts`, `content.ts`            | `Href`, `SectionId`, `LinkGroup`, `ImageAsset`, `CtaContent`, …                                                                                          |
-| Static assets           | `public/images/`                              | `brand-logo.png`, `footer-logo.png`, `hero-video-poster.png`, `clients/`, `lead-sources/`                                                                |
+| Static assets           | `public/images/`                              | `brand-logo.png`, `footer-logo.png`, `clients/`, `lead-sources/`                                                                                         |
 
 Section folder anatomy (`src/sections/roi-calculator/` is the fullest example):
 
@@ -73,13 +73,13 @@ toolchain reason. Off Vercel, `@vercel/analytics` and `speed-insights` are not r
 - **Imports:** always `@/…` absolute inside `src`. Sections are imported through their
   `index.ts` (`@/sections/faq`), never by deep path from outside the folder.
 - **Copy and links never live in components.** Strings, labels, image assets go in the section's
-  `*.content.ts` (typed, `as const`); shared destinations (`#demo`, `#trial`, socials, video id)
+  `*.content.ts` (typed, `as const`); shared destinations (`#demo`, `#trial`, socials)
   in `src/config/site.ts`. A component that contains a sentence or an `href` literal is a defect.
 - **Colocate on first write.** A helper, type or style used by one section lives in that
   section's folder. Promote to `src/components/ui` or `src/lib` only when a second section
   imports it; waiting for a second caller is the rule, not the exception.
 - **Server by default.** Only components that hold state or run GSAP/motion carry
-  `"use client"` (`SiteHeader`, `NavDropdown`, `MobileNav`, `HeroIntro`, `VideoModal`,
+  `"use client"` (`SiteHeader`, `NavDropdown`, `MobileNav`, `HeroIntro`,
   `RevealOnScroll`, `ProcessSteps`, `RoiCalculatorForm`, `RecoveryResult`, `FaqAccordion`,
   `FaqAccordionItem`, `SmoothScrollProvider`). Never pass a function from a server component to
   a client one — pass data (a `unit: "currency"` string, not a formatter).
@@ -125,15 +125,13 @@ toolchain reason. Off Vercel, `@vercel/analytics` and `speed-insights` are not r
   `<ReactLenis>` — the ref is only populated after a state update, and an effect that reads the
   ref on mount sees `undefined`, which leaves wheel scrolling dead (that bug shipped once). Do
   not add a second RAF loop. Do not import `lenis/dist/lenis.css` (it disables pointer events
-  on iframes, killing the video modal).
+  on iframes).
 - Programmatic `scrollTo` bypasses Lenis; when testing scrolling, use a real wheel event.
 
 ## Accessibility Baseline
 
 Dropdowns open on hover, click and keyboard, close on Escape/blur, expose
-`aria-expanded/haspopup/controls`. Mobile nav is `inert` + `aria-hidden` when closed. Video
-poster is `<button aria-haspopup="dialog">`; the modal is `role="dialog" aria-modal`, focuses
-Close on open, closes on Escape, restores focus. FAQ triggers have `aria-expanded/controls`
+`aria-expanded/haspopup/controls`. Mobile nav is `inert` + `aria-hidden` when closed. FAQ triggers have `aria-expanded/controls`
 with `role="region"` panels. Sliders are `<label htmlFor>`-ed with `aria-valuetext`. Decorative
 emoji and icons are `aria-hidden`. One `<h1>`, one `<h2>` per section, `<h3>` inside.
 
@@ -167,11 +165,6 @@ Console and run the Rich Results Test.
 - `siteConfig.links.demo` (`#demo`) and `.reviews` (`#reviews`) have no target section; nav
   dropdown anchors (`#tour-&-travel`, …) and every footer link (`#`) are placeholders. Change
   them in `src/config/site.ts`, `site-header.content.ts`, `site-footer.content.ts` — nowhere else.
-- `siteConfig.video.youtubeId` is the reference's placeholder video. Setting
-  `video.uploadDate` also enables the `VideoObject` schema.
-- The hero entrance animation hides the poster for ~1 s, which Lighthouse reports as LCP render
-  delay on throttled mobile. It is copied from the reference; shorten `delay`/`stagger` in
-  `HeroIntro.tsx` only if parity is no longer required.
 
 ## Development Cycle
 

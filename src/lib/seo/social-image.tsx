@@ -2,6 +2,7 @@ import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { siteConfig } from "@/config/site";
+import { trustBadgeLabels } from "@/components/ui/trust-badges.content";
 import { heroContent } from "@/sections/hero/hero.content";
 import { loadGoogleFont } from "./load-google-font";
 
@@ -25,7 +26,7 @@ async function brandLogoDataUrl(): Promise<string> {
 /** 1200×630 card shared by opengraph-image and twitter-image. */
 export async function renderSocialImage(): Promise<ImageResponse> {
   const headline = `${heroContent.headline.highlighted}${heroContent.headline.rest}`;
-  const eyebrow = heroContent.eyebrow;
+  const eyebrow = trustBadgeLabels.whatsapp;
   const description = siteConfig.description;
 
   const [logo, extraBold, medium] = await Promise.all([

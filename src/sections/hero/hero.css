@@ -1,0 +1,8 @@
+/* Night ground with a soft sage glow from the top centre. */
+@utility bg-gradient-hero {
+  background-image: radial-gradient(
+    70% 60% at 50% 0%,
+    color-mix(in srgb, var(--color-sage) 10%, transparent),
+    transparent 70%
+  );
+}

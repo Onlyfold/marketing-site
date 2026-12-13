@@ -1,12 +1,10 @@
 @theme {
-  --animate-marquee: marquee 25s linear infinite;
+  --animate-marquee: marquee 28s linear infinite;
 
+  /* Each row travels its own width plus the 72px (4.5rem) gap to the next row. */
   @keyframes marquee {
-    from {
-      transform: translateX(0);
-    }
     to {
-      transform: translateX(-50%);
+      transform: translateX(calc(-100% - 4.5rem));
     }
   }
 }
@@ -14,10 +12,10 @@
 /* Fades both ends of the marquee so logos glide in and out. */
 @utility mask-fade-x {
   mask-image: linear-gradient(
-    to right,
-    rgb(0 0 0 / 0) 0%,
-    rgb(0 0 0 / 1) 10%,
-    rgb(0 0 0 / 1) 90%,
-    rgb(0 0 0 / 0) 100%
+    90deg,
+    transparent,
+    rgb(0 0 0) 12%,
+    rgb(0 0 0) 88%,
+    transparent
   );
 }

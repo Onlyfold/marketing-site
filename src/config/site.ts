@@ -39,14 +39,6 @@ export const siteConfig = {
     dataDeletion: "/data-deletion",
   } satisfies Record<string, Href>,
 
-  video: {
-    /** Placeholder id from the reference site — replace with the real product video. */
-    youtubeId: "dQw4w9WgXcQ",
-    title: "Onlyfold product demo",
-    /** ISO 8601 date. When set, a VideoObject schema is emitted for rich results. */
-    uploadDate: undefined as string | undefined,
-  },
-
   socials: [
     { id: "linkedin", label: "LinkedIn", href: "#" },
     { id: "x", label: "X (Twitter)", href: "#" },
