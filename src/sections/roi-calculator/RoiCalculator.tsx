@@ -15,7 +15,7 @@ export function RoiCalculator() {
       theme="day"
       className="bg-paper px-5 py-24 md:px-6 md:py-32"
     >
-      <Container className="px-0 md:px-0">
+      <Container className="max-w-[1200px] px-0 md:px-0">
         <SectionHeading
           eyebrow={heading.eyebrow}
           title={heading.title}
