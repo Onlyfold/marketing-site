@@ -17,7 +17,7 @@ export function JourneyQualify() {
       </div>
       <div className="flex gap-1.5 [animation-delay:900ms] motion-safe:animate-rise">
         {qualify.chips.map((chip) => (
-          <Chip key={chip.label} variant={chip.variant}>
+          <Chip key={chip.label} variant={chip.variant} className="font-normal">
             {chip.label}
           </Chip>
         ))}

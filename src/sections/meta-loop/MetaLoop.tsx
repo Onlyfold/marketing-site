@@ -21,7 +21,7 @@ export function MetaLoop() {
       <Container className="grid max-w-[1200px] items-center gap-16 px-0 md:px-0 lg:grid-cols-[5fr_6fr] below-md:gap-8">
         <div>
           <RevealOnScroll>
-            <TrustBadge kind={badge} tone="day" />
+            <TrustBadge kind={badge} tone="day" size="md" />
           </RevealOnScroll>
           <SectionHeading
             eyebrow={eyebrow}

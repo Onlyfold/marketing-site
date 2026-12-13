@@ -35,7 +35,7 @@ const VARIANTS: Record<ChipVariant, Record<ThemeName, string>> = {
   },
 };
 
-/** Status label. A dot precedes the word; the word always carries the meaning. */
+/** Status label (v2 boards: 12px text in a 4px 10px pill, no leading dot). The word carries the meaning. */
 export function Chip({
   variant,
   tone = "night",
@@ -46,12 +46,11 @@ export function Chip({
     <span
       className={cn(
         "inline-flex items-center rounded-pill whitespace-nowrap",
-        "h-[26px] gap-1 px-2.5 text-xs/4 font-semibold tracking-[0.2px]",
+        "px-2.5 py-1 text-xs font-semibold",
         VARIANTS[variant][tone],
         className,
       )}
     >
-      <span aria-hidden="true" className="size-1.5 rounded-pill bg-current" />
       {children}
     </span>
   );

@@ -71,7 +71,11 @@ export function QualifyChat() {
             )}
           >
             {chips.map((chip) => (
-              <Chip key={chip.label} variant={chip.variant}>
+              <Chip
+                key={chip.label}
+                variant={chip.variant}
+                className="py-[5px]"
+              >
                 {chip.label}
               </Chip>
             ))}

@@ -18,7 +18,7 @@ export function SiteFooter() {
             <ul className="flex flex-wrap gap-2.5">
               {footerContent.badges.map((kind) => (
                 <li key={kind}>
-                  <TrustBadge kind={kind} tone="night" />
+                  <TrustBadge kind={kind} tone="night" size="sm" />
                 </li>
               ))}
             </ul>

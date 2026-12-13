@@ -61,7 +61,7 @@ export function IndustryChat({ industry, stage, labels }: IndustryChatProps) {
             <Chip
               variant="done"
               tone="day"
-              className="mt-auto h-auto self-center px-3.5 py-1.5 text-[13px]/[normal] motion-safe:animate-chat-rise"
+              className="mt-auto self-center px-3.5 py-1.5 text-[13px]/[normal] motion-safe:animate-chat-rise"
             >
               {industry.outcome}
             </Chip>

@@ -22,7 +22,9 @@ export function JourneyCapture() {
           <div className="text-sm font-medium">{capture.name}</div>
           <div className="text-xs text-white/62">{capture.detail}</div>
         </div>
-        <Chip variant="accent">{capture.status}</Chip>
+        <Chip variant="accent" className="font-normal">
+          {capture.status}
+        </Chip>
       </div>
       <div className="flex items-center gap-1.5 text-label text-sage [animation-delay:350ms] motion-safe:animate-rise">
         <CheckIcon className="size-3.5" />
