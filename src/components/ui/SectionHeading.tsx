@@ -46,7 +46,7 @@ export function SectionHeading({
       {eyebrow && <Eyebrow tone={tone}>{eyebrow}</Eyebrow>}
       <h2
         className={cn(
-          "text-h2 font-medium tracking-display text-balance below-md:text-h2-sm",
+          "text-h2 font-medium tracking-h2 text-balance below-md:text-h2-sm",
           TONES[tone].title,
           titleClassName,
         )}

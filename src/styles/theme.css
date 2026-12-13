@@ -44,6 +44,7 @@
   --color-wa-bubble-out: #d9fdd3;
   --color-wa-ink: #111b21;
   --color-wa-typing: #8696a0; /* typing-indicator dots */
+  --color-wa-time: #667781; /* message timestamps */
   --color-phone-frame: #0b0f0e; /* story phone bezel */
 
   /* Story grounds, one per beat: night steps lighter, beat 4 is day */
@@ -70,6 +71,7 @@
   /* Story mockups */
   --radius-icon: 6px;
   --radius-bubble: 9px;
+  --radius-message: 10px; /* industries chat bubbles */
   --radius-tile: 14px;
   --radius-alert: 22px;
   --radius-screen: 36px;
@@ -89,6 +91,9 @@
   --shadow-story-card-day: 0 30px 60px rgb(21 30 28 / 0.16);
   --shadow-story-phone: 0 40px 80px rgb(0 0 0 / 0.4);
   --shadow-story-alert: 0 12px 30px rgb(0 0 0 / 0.35);
+  /* Industries: the selected card and the chat panel */
+  --shadow-industry-card: 0 16px 40px rgb(21 30 28 / 0.18);
+  --shadow-chat-panel: 0 24px 60px rgb(21 30 28 / 0.12);
 
   /* --- Typography: sizes are Tailwind's defaults; the design relies on line-height: normal --- */
   --text-xs--line-height: normal;
@@ -110,8 +115,8 @@
   --text-display-sm--line-height: 44px;
   --text-h2: 48px;
   --text-h2--line-height: 56px;
-  --text-h2-sm: 34px;
-  --text-h2-sm--line-height: 40px;
+  --text-h2-sm: 32px;
+  --text-h2-sm--line-height: 38px;
   --text-h3: 22px;
   --text-h3--line-height: 28px;
   --text-body-lg: 18px;
@@ -126,6 +131,7 @@
   --text-beat-sm--line-height: 36px;
 
   --tracking-display: -0.03em;
+  --tracking-h2: -1.44px;
   --tracking-h3: -0.01em;
   --tracking-label: 0.08em;
   --tracking-beat: -1.2px;

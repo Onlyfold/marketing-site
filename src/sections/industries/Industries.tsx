@@ -1,34 +1,44 @@
-import { Chip } from "@/components/ui/Chip";
 import { Container } from "@/components/ui/Container";
-import { Eyebrow } from "@/components/ui/Eyebrow";
 import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
 import { Section } from "@/components/ui/Section";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 import { industriesContent } from "./industries.content";
+import { IndustryTour } from "./IndustryTour";
 
-/** Centred row of industry chips on the mist ground the story ends on. No h2: the title is a label. */
+/** Day section: eight industry cards that tour themselves, driving a WhatsApp chat beside them. */
 export function Industries() {
-  const { title, industries } = industriesContent;
+  const {
+    eyebrow,
+    title,
+    description,
+    pickerLabel,
+    notListed,
+    chat,
+    industries,
+  } = industriesContent;
 
   return (
     <Section
       id="industries"
       theme="day"
-      className="bg-mist px-5 pt-8 pb-24 md:px-6 md:pb-32"
+      className="overflow-hidden bg-mist px-6 py-30 text-forest below-md:px-5 below-md:pt-16 below-md:pb-18"
     >
-      <Container className="px-0 md:px-0">
-        <RevealOnScroll className="flex flex-col items-center gap-6">
-          <Eyebrow tone="day" className="text-center">
-            {title}
-          </Eyebrow>
-          <ul className="mx-auto flex max-w-[820px] flex-wrap justify-center gap-2">
-            {industries.map((industry) => (
-              <li key={industry}>
-                <Chip variant="industry" tone="day">
-                  {industry}
-                </Chip>
-              </li>
-            ))}
-          </ul>
+      <Container className="max-w-[1200px] px-0 md:px-0">
+        <SectionHeading
+          eyebrow={eyebrow}
+          title={title}
+          description={description}
+          tone="day"
+          titleClassName="max-w-[720px]"
+          descriptionClassName="max-w-[600px] text-body-lg/[27px] below-md:text-body"
+        />
+        <RevealOnScroll>
+          <IndustryTour
+            industries={industries}
+            pickerLabel={pickerLabel}
+            chat={chat}
+            notListed={notListed}
+          />
         </RevealOnScroll>
       </Container>
     </Section>
