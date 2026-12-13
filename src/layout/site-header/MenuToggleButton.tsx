@@ -1,4 +1,6 @@
 import { cn } from "@/lib/cn";
+import { GLASS_SURFACE_CLASS } from "./nav-link-styles";
+import { headerLabels } from "./site-header.content";
 
 interface MenuToggleButtonProps {
   readonly isOpen: boolean;
@@ -6,10 +8,7 @@ interface MenuToggleButtonProps {
   readonly onClick: () => void;
 }
 
-const LINE_CLASS =
-  "h-0.5 w-full rounded-[2px] bg-core-navy transition-all duration-300 ease-base";
-
-/** Hamburger that morphs into a close icon. Hidden on large screens. */
+/** 40px glass button that swaps its two bars for a cross. Hidden from `lg`. */
 export function MenuToggleButton({
   isOpen,
   controls,
@@ -18,25 +17,24 @@ export function MenuToggleButton({
   return (
     <button
       type="button"
-      className="z-60 flex h-[18px] w-6 flex-col justify-between lg:hidden"
+      className={cn(
+        "grid size-10 cursor-pointer place-items-center rounded-pill text-white transition-colors duration-200 ease-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage lg:hidden header-day:text-forest header-day:focus-visible:outline-green-deep",
+        GLASS_SURFACE_CLASS,
+      )}
       aria-expanded={isOpen}
       aria-controls={controls}
-      aria-label={isOpen ? "Close menu" : "Open menu"}
+      aria-label={isOpen ? headerLabels.closeMenu : headerLabels.openMenu}
       onClick={onClick}
     >
-      <span
-        className={cn(
-          LINE_CLASS,
-          isOpen && "[transform:rotate(45deg)_translate(5px,6px)]",
-        )}
-      />
-      <span className={cn(LINE_CLASS, isOpen && "opacity-0")} />
-      <span
-        className={cn(
-          LINE_CLASS,
-          isOpen && "[transform:rotate(-45deg)_translate(5px,-6px)]",
-        )}
-      />
+      <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+        <path
+          d={isOpen ? "M4 4l12 12M16 4L4 16" : "M3 6h14M3 14h14"}
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+        />
+      </svg>
     </button>
   );
 }

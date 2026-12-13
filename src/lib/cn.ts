@@ -4,6 +4,12 @@ import { extendTailwindMerge } from "tailwind-merge";
 /** Merges class names and resolves conflicting Tailwind utilities (last one wins). */
 const twMerge = extendTailwindMerge({
   extend: {
+    // Custom tokens from theme.css, registered in the theme scales their groups read.
+    theme: {
+      tracking: ["display", "h3", "label"],
+      radius: ["chip", "card", "card-lg", "pill"],
+      shadow: ["soft", "float", "dark"],
+    },
     classGroups: {
       // Custom `--text-*` sizes from theme.css; without them twMerge reads `text-h2` as a colour.
       "font-size": [

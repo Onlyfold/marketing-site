@@ -1,31 +1,48 @@
 "use client";
 
-import Image from "next/image";
-import Link from "next/link";
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
+import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { Button } from "@/components/ui/Button";
-import { Container } from "@/components/ui/Container";
+import { Logo } from "@/components/ui/Logo";
 import { siteConfig } from "@/config/site";
-import { cn } from "@/lib/cn";
 import { DesktopNav } from "./DesktopNav";
+import { HeaderThemeSync } from "./HeaderThemeSync";
+import { lockHeaderTheme, unlockHeaderTheme } from "./header-theme";
 import { MenuToggleButton } from "./MenuToggleButton";
 import { MobileNav } from "./MobileNav";
-import { brandLogo, navActions, navItems } from "./site-header.content";
+import { navAction, navItems } from "./site-header.content";
 
-const SCROLLED_AFTER_PX = 20;
+const DESKTOP_QUERY = "(min-width: 64rem)";
 
-/** Fixed header: transparent at the top of the page, frosted white once scrolled. */
+/**
+ * Fixed header: logo, a centred glass pill of section links and the demo button.
+ * Night or day follows the section under it (`HeaderThemeSync`); below `lg` the pill
+ * becomes a menu button that opens a night menu.
+ */
 export function SiteHeader() {
-  const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const menuId = useId();
   const headerRef = useRef<HTMLElement>(null);
 
+  // The open menu is always night, so the header must be too, whatever is scrolled under it.
   useEffect(() => {
-    const update = () => setIsScrolled(window.scrollY > SCROLLED_AFTER_PX);
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    return () => window.removeEventListener("scroll", update);
+    if (!isMenuOpen) {
+      return;
+    }
+    lockHeaderTheme("night");
+    return unlockHeaderTheme;
+  }, [isMenuOpen]);
+
+  // The menu only exists below `lg`; close it when the viewport grows past that.
+  useEffect(() => {
+    const media = window.matchMedia(DESKTOP_QUERY);
+    const closeOnDesktop = (event: MediaQueryListEvent) => {
+      if (event.matches) {
+        setIsMenuOpen(false);
+      }
+    };
+    media.addEventListener("change", closeOnDesktop);
+    return () => media.removeEventListener("change", closeOnDesktop);
   }, []);
 
   const closeMenu = () => setIsMenuOpen(false);
@@ -43,48 +60,46 @@ export function SiteHeader() {
     <header
       ref={headerRef}
       onKeyDown={handleKeyDown}
-      className={cn(
-        "fixed top-0 left-0 z-50 w-full py-5 transition-[background-color,box-shadow] duration-300 ease-base",
-        isScrolled
-          ? "bg-white/90 py-4 shadow-nav backdrop-blur-[10px]"
-          : "bg-white/0",
-      )}
+      className="fixed inset-x-0 top-0 z-50 grid grid-cols-[1fr_auto] items-center gap-4 px-4 py-3 lg:grid-cols-[1fr_auto_1fr] lg:px-6 lg:py-4"
     >
-      <Container className="flex items-center justify-between">
-        <Link
+      <HeaderThemeSync />
+
+      <div className="relative z-50 justify-self-start">
+        <Logo
+          tone="night"
           href={siteConfig.links.home}
-          aria-label={`${siteConfig.name} home`}
+          className="header-day:hidden"
+        />
+        <Logo
+          tone="day"
+          href={siteConfig.links.home}
+          className="hidden header-day:inline-flex"
+        />
+      </div>
+
+      <DesktopNav items={navItems} />
+
+      <div className="relative z-50 flex items-center gap-2 justify-self-end">
+        <Button
+          href={navAction.href}
+          size="sm"
+          icon={<WhatsAppIcon className="size-4" />}
+          className="header-day:bg-forest header-day:text-white header-day:hover:bg-forest-hover header-day:focus-visible:outline-green-deep"
         >
-          <Image {...brandLogo} alt={brandLogo.alt} className="h-8 w-auto" />
-        </Link>
-
-        <DesktopNav items={navItems} />
-
-        <div className="hidden items-center gap-4 md:flex">
-          {navActions.map((action) => (
-            <Button
-              key={action.label}
-              variant={action.variant}
-              tone="day"
-              href={action.href}
-            >
-              {action.label}
-            </Button>
-          ))}
-        </div>
-
+          {navAction.label}
+        </Button>
         <MenuToggleButton
           isOpen={isMenuOpen}
           controls={menuId}
           onClick={() => setIsMenuOpen((open) => !open)}
         />
-      </Container>
+      </div>
 
       <MobileNav
         id={menuId}
         isOpen={isMenuOpen}
         items={navItems}
-        actions={navActions}
+        action={navAction}
         onNavigate={closeMenu}
       />
     </header>
