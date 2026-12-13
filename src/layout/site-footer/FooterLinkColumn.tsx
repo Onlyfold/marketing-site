@@ -9,9 +9,10 @@ const LINK =
 export function FooterLinkColumn({ heading, links }: FooterColumn) {
   return (
     <div className="flex min-w-[150px] flex-col gap-3">
-      <h2 className="mb-1 text-label font-semibold tracking-label text-sage uppercase">
+      {/* A label, not a heading: the closing CTA owns this part of the outline. */}
+      <p className="mb-1 text-label font-semibold tracking-eyebrow text-sage uppercase">
         {heading}
-      </h2>
+      </p>
       {links.map(({ label, href, icon }) => {
         const content = (
           <>

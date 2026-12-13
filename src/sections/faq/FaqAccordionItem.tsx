@@ -29,15 +29,15 @@ export function FaqAccordionItem({
           className="flex min-h-14 w-full cursor-pointer items-center gap-4 rounded-card px-4 py-3.5 text-left text-[16px]/[1.35] font-medium text-forest focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-deep md:min-h-16 md:px-[22px] md:py-[18px] md:text-[18px]/[1.35]"
         >
           {question}
+          {/* The +/− is drawn by CSS from data-glyph, so the h3's text is the question alone. */}
           <span
             aria-hidden="true"
+            data-glyph={isOpen ? "−" : "+"}
             className={cn(
-              "ml-auto grid size-7 shrink-0 place-items-center rounded-pill text-[18px]/none transition-colors duration-300 ease-base motion-reduce:transition-none",
+              "ml-auto grid size-7 shrink-0 place-items-center rounded-pill text-[18px]/none transition-colors duration-300 ease-base before:content-[attr(data-glyph)] motion-reduce:transition-none",
               isOpen ? "bg-forest text-white" : "bg-forest/6 text-forest",
             )}
-          >
-            {isOpen ? "−" : "+"}
-          </span>
+          />
         </button>
       </h3>
       <div
