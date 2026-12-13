@@ -5,9 +5,9 @@ import { gsap, ScrollTrigger, useGSAP } from "@/lib/animations/gsap";
 import { isUnderHeaderLine, setHeaderTheme } from "@/layout/site-header";
 import type { ThemeName } from "@/types/links";
 
-/** Same condition as the `story-pin:` CSS variant (which also requires scripting). */
+/** Same condition as the `story-pin:` CSS variant in story.css; keep them identical. */
 const PIN_QUERY =
-  "(min-width: 64rem) and (prefers-reduced-motion: no-preference)";
+  "(min-width: 64rem) and (min-height: 40rem) and (prefers-reduced-motion: no-preference) and (scripting: enabled)";
 
 /** Timeline length: one unit per beat, boundaries at 1, 2 and 3. */
 const BEATS = 4;

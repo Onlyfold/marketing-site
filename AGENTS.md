@@ -81,7 +81,7 @@ toolchain reason. Off Vercel, `@vercel/analytics` and `speed-insights` are not r
 - **Imports:** always `@/…` absolute inside `src`. Sections are imported through their
   `index.ts` (`@/sections/faq`), never by deep path from outside the folder.
 - **Copy and links never live in components.** Strings, labels, image assets go in the section's
-  `*.content.ts` (typed, `as const`); shared destinations (`#demo`, `#trial`, socials)
+  `*.content.ts` (typed, `as const`); shared destinations (the WhatsApp demo link, `#roi`, socials)
   in `src/config/site.ts`. A component that contains a sentence or an `href` literal is a defect.
 - **Colocate on first write.** A helper, type or style used by one section lives in that
   section's folder. Promote to `src/components/ui` or `src/lib` only when a second section
@@ -103,7 +103,9 @@ toolchain reason. Off Vercel, `@vercel/analytics` and `speed-insights` are not r
 ## Styling — Tailwind v4, CSS-first
 
 - Tokens are the only source of colour, radius, shadow and tracking: add to
-  `src/styles/theme.css`, never write a hex value in a component or arbitrary class.
+  `src/styles/theme.css`, never write a hex value in a component or arbitrary class. The only
+  exceptions are places that cannot read CSS variables: `social-image.tsx`, `themeColor` in
+  `build-metadata.ts` and `theme_color` in `manifest.ts` (copies of `--color-ink`).
 - **Preflight is intentionally not imported.** It changes line-heights and image display and
   breaks parity with the design. `base.css` is the reset. The first line of `globals.css`
   declares layer order (`theme, base, components, utilities`) — without it, `base` is declared
@@ -169,8 +171,9 @@ emoji and icons are `aria-hidden`. One `<h1>`, one `<h2>` per section, `<h3>` in
   images (1200×630, DM Sans fetched from Google Fonts at build, falls back to the default font),
   apple icon, manifest, robots and sitemap.
 - JSON-LD is one `@graph` composed in `page.tsx`: `Organization`, `WebSite`, `WebPage`,
-  `SoftwareApplication` from `src/lib/seo/`, plus section-owned `faq.schema.ts` and
-  `hero.schema.ts` that read the same content the page renders — schema can never drift from copy.
+  `SoftwareApplication` from `src/lib/seo/`, plus the section-owned `faq.schema.ts`,
+  which reads the same content the page renders. Shared descriptions come from `siteConfig`, so
+  schema can never drift from copy.
 - Previews are `noindex` + `Disallow: /` automatically (`VERCEL_ENV !== "production"`).
 - `next/image`: use `preload` (not the deprecated `priority`) and a real `sizes`; keep source
   PNGs unchanged — the optimizer serves AVIF/WebP.

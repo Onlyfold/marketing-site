@@ -9,7 +9,8 @@ export default function manifest(): MetadataRoute.Manifest {
     start_url: "/",
     display: "standalone",
     background_color: "#ffffff",
-    theme_color: "#191841",
+    // Copy of --color-ink in theme.css; metadata cannot read CSS vars.
+    theme_color: "#151e1c",
     icons: [
       { src: "/icon.ico", sizes: "16x16 32x32 48x48", type: "image/x-icon" },
       { src: "/apple-icon", sizes: "180x180", type: "image/png" },

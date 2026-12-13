@@ -1,9 +1,9 @@
 /*
- * The story pins only on wide screens with motion allowed and scripts running.
+ * The story pins only on wide, tall-enough screens with motion allowed and scripts running.
  * `story-pin:` is the CSS half of StoryScroller's `gsap.matchMedia` query: it lays the
  * beats over one another and hides all but the first before GSAP takes over.
  */
-@custom-variant story-pin (@media (width >= 64rem) and (prefers-reduced-motion: no-preference) and (scripting: enabled));
+@custom-variant story-pin (@media (width >= 64rem) and (height >= 40rem) and (prefers-reduced-motion: no-preference) and (scripting: enabled));
 
 @theme {
   --animate-story-dash: story-dash 1.2s linear infinite;

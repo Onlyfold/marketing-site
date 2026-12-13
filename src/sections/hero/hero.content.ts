@@ -13,8 +13,7 @@ export const heroContent = {
     highlighted: "Don't lose leads",
     rest: " you've already paid for.",
   },
-  description:
-    "AI that replies, qualifies and follows up on WhatsApp, so your team only talks to buyers.",
+  description: siteConfig.description,
   primaryCta: {
     label: "Book a free demo",
     href: siteConfig.links.demo,
