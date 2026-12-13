@@ -43,8 +43,12 @@ export function SiteHeader() {
     lenis?.stop();
     const root = document.documentElement;
     root.style.overflow = "hidden";
+    // Keep keyboard focus (and assistive tech) in the menu, not in the page behind it.
+    const page = document.querySelectorAll("main, footer");
+    page.forEach((element) => element.setAttribute("inert", ""));
     return () => {
       root.style.overflow = "";
+      page.forEach((element) => element.removeAttribute("inert"));
       lenis?.start();
     };
   }, [isMenuOpen, lenis]);
