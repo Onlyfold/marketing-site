@@ -11,7 +11,10 @@ import type { StoryStep } from "./story.types";
 
 /** Same condition as the `story-pin:` CSS variant in story.css; keep them identical. */
 const PIN_QUERY =
-  "(min-width: 64rem) and (min-height: 40rem) and (prefers-reduced-motion: no-preference) and (scripting: enabled)";
+  "(prefers-reduced-motion: no-preference) and (scripting: enabled) and (((width >= 64rem) and (height >= 40rem)) or ((width < 64rem) and (height >= 34rem)))";
+
+/** Narrow pinned stage (`story-pin-phone:`): each visual is fitted to its own cell. */
+const PHONE_QUERY = "(width < 64rem)";
 
 const BEATS = 4;
 
@@ -21,6 +24,19 @@ const SCROLL_PER_BEAT = 0.85;
 /** Widest and tallest visual (beat 1's sources, the phones); the stage scales them to fit. */
 const VISUAL_WIDTH = 560;
 const VISUAL_HEIGHT = 600;
+/**
+ * Each visual's size (width, height) at full scale, for the narrow stage. The phones (beats 2
+ * and 3) count only their top 470px: on a short screen their empty lower half is cropped
+ * (`data-cropped`, faded out in CSS) rather than shrinking the whole phone to fit.
+ */
+const VISUAL_SIZE: Record<StoryStep, readonly [number, number]> = {
+  1: [560, 440],
+  2: [330, 470],
+  3: [330, 470],
+  4: [420, 418],
+};
+/** The phones' full height, to tell whether the narrow stage crops them. */
+const PHONE_HEIGHT = 600;
 /** Vertical room kept for the header pill and breathing space around the visual. */
 const HEADER_ROOM = 160;
 
@@ -49,12 +65,13 @@ function beatAt(progress: number): StoryStep {
 }
 
 /**
- * The story's stage. On wide screens with motion allowed it is a full-height stage that GSAP
- * pins (not CSS sticky: `overflow-x: hidden` on `body` would make it the sticky container)
- * for `SCROLL_PER_BEAT` viewports per beat: scrolling steps it through the beats
+ * The story's stage. With motion allowed on a tall-enough screen it is a full-height stage
+ * that GSAP pins (not CSS sticky: `overflow-x: hidden` on `body` would make it the sticky
+ * container) for `SCROLL_PER_BEAT` viewports per beat: scrolling steps it through the beats
  * (`data-beat`), the ground steps with them (`data-ground`, 0 = ink until the stage locks),
- * and the copy and visuals cross-fade in CSS. Elsewhere it is a plain wrapper and the beats
- * stack, each on its own ground.
+ * and the copy and visuals cross-fade in CSS. Wide screens set copy and visual side by side;
+ * narrow ones put the copy on top and fit each visual into the room left below it.
+ * Elsewhere it is a plain wrapper and the beats stack, each on its own ground.
  *
  * It also decides which visuals play (StoryPlayContext, and `data-playing` on the beat for
  * the CSS sequences), only with motion allowed: pinned, the beat on stage while the section
@@ -98,6 +115,26 @@ export function StoryScroller({ children }: { readonly children: ReactNode }) {
         };
 
         const fit = () => {
+          if (window.matchMedia(PHONE_QUERY).matches) {
+            for (const cell of element.querySelectorAll<HTMLElement>(
+              "[data-story-visual]",
+            )) {
+              const visualStep = stepOf(cell);
+              const [width, height] = VISUAL_SIZE[visualStep];
+              const scale = Math.min(
+                1,
+                cell.clientWidth / width,
+                cell.clientHeight / height,
+              );
+              cell.style.setProperty("--story-fit", scale.toFixed(3));
+              cell.toggleAttribute(
+                "data-cropped",
+                (visualStep === 2 || visualStep === 3) &&
+                  PHONE_HEIGHT * scale > cell.clientHeight + 1,
+              );
+            }
+            return;
+          }
           const column = element.querySelector<HTMLElement>(
             "[data-story-visual]",
           );
@@ -142,6 +179,12 @@ export function StoryScroller({ children }: { readonly children: ReactNode }) {
         return () => {
           ScrollTrigger.removeEventListener("refresh", fit);
           element.style.removeProperty("--story-fit");
+          for (const cell of element.querySelectorAll<HTMLElement>(
+            "[data-story-visual]",
+          )) {
+            cell.style.removeProperty("--story-fit");
+            cell.removeAttribute("data-cropped");
+          }
           setBeat(1);
           setGround(0);
           setPlaying(NONE);
@@ -229,7 +272,7 @@ export function StoryScroller({ children }: { readonly children: ReactNode }) {
       ref={stage}
       data-beat={beat}
       data-ground={ground}
-      className="group/story relative story-pin:flex story-pin:h-svh story-pin:items-center story-pin:overflow-hidden story-pin:bg-ink story-pin:transition-colors story-pin:duration-450 story-pin:data-[ground=1]:bg-story-1 story-pin:data-[ground=2]:bg-story-2 story-pin:data-[ground=3]:bg-story-3 story-pin:data-[ground=4]:bg-story-4"
+      className="group/story relative story-pin:flex story-pin:h-svh story-pin:items-center story-pin:overflow-hidden story-pin:bg-ink story-pin:transition-colors story-pin:duration-450 story-pin:data-[ground=1]:bg-story-1 story-pin:data-[ground=2]:bg-story-2 story-pin:data-[ground=3]:bg-story-3 story-pin:data-[ground=4]:bg-story-4 story-pin-phone:items-stretch"
     >
       {/* Pinned only: one glow that drifts and turns green with the ground. */}
       <div

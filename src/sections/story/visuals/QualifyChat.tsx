@@ -24,7 +24,7 @@ export function QualifyChat() {
   const playing = tick !== null;
 
   return (
-    <div className="h-[600px] w-[330px] flex-none rounded-phone bg-phone-frame p-2.5 shadow-story-phone below-md:[zoom:0.82]">
+    <div className="h-[600px] w-[330px] flex-none rounded-phone bg-phone-frame p-2.5 shadow-story-phone below-md:[zoom:0.82] story-pin:[zoom:1]">
       <div className="flex h-full flex-col overflow-hidden rounded-screen bg-wa-wallpaper">
         <div className="flex items-center gap-2.5 bg-wa-header px-4 pt-9 pb-3 text-white">
           <span className="size-[34px] flex-none rounded-pill bg-sage" />

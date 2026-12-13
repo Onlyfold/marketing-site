@@ -1,10 +1,13 @@
 /*
- * The story pins only on wide, tall-enough screens with motion allowed and scripts running.
- * `story-pin:` is the CSS half of StoryScroller's `gsap.matchMedia` query: it lays the four
- * beats over one another in one sticky stage before any script runs. Elsewhere the beats
- * stack, each on its own ground, showing their finished visuals.
+ * The story pins on any screen tall enough for it (40rem from `lg`, 34rem below) with motion
+ * allowed and scripts running. `story-pin:` is the CSS half of StoryScroller's
+ * `gsap.matchMedia` query: it lays the four beats over one another in one pinned stage before
+ * any script runs. `story-pin-phone:` (declared after it, so it wins) restacks that stage for
+ * narrow screens: the copy on top, the visual below. Elsewhere (reduced motion, no script, a
+ * short screen) the beats stack, each on its own ground, showing their finished visuals.
  */
-@custom-variant story-pin (@media (width >= 64rem) and (height >= 40rem) and (prefers-reduced-motion: no-preference) and (scripting: enabled));
+@custom-variant story-pin (@media (prefers-reduced-motion: no-preference) and (scripting: enabled) and (((width >= 64rem) and (height >= 40rem)) or ((width < 64rem) and (height >= 34rem))));
+@custom-variant story-pin-phone (@media (width < 64rem) and (height >= 34rem) and (prefers-reduced-motion: no-preference) and (scripting: enabled));
 
 @theme {
   /* Copy and cards rising into place (board `.in`). */
@@ -76,4 +79,9 @@
       opacity: 1;
     }
   }
+}
+
+/* A phone cropped by the narrow pinned stage fades out at the bottom instead of being cut. */
+@utility mask-fade-bottom {
+  mask-image: linear-gradient(180deg, rgb(0 0 0) 82%, transparent);
 }

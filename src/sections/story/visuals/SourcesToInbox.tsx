@@ -112,7 +112,7 @@ export function SourcesToInbox() {
         </div>
       </div>
 
-      <div className="w-[380px] max-w-full rounded-card-lg bg-white p-[22px] text-forest shadow-story-card group-data-[playing]/beat:animate-story-in below-md:w-full">
+      <div className="w-[380px] max-w-full rounded-card-lg bg-white p-[22px] text-forest shadow-story-card group-data-[playing]/beat:animate-story-in below-md:w-full story-pin:w-[380px]">
         <div className="flex items-center gap-3">
           <span className="grid size-11 flex-none place-items-center rounded-pill bg-forest font-semibold text-sage">
             {lead.initials}

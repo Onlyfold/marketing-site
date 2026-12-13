@@ -26,7 +26,7 @@ export function RepAlert() {
   const frame = alertFrame(tick);
 
   return (
-    <div className="h-[600px] w-[330px] flex-none rounded-phone bg-phone-frame p-2.5 shadow-story-phone below-md:[zoom:0.82]">
+    <div className="h-[600px] w-[330px] flex-none rounded-phone bg-phone-frame p-2.5 shadow-story-phone below-md:[zoom:0.82] story-pin:[zoom:1]">
       <div className="h-full overflow-hidden rounded-screen bg-forest-sunken px-3.5 pt-14 text-center text-white">
         <div className="text-[15px] opacity-75">{date}</div>
         <div className="text-[76px]/[84px] font-medium tracking-lock-clock">

@@ -12,7 +12,7 @@ const stepDelay = (index: number) => ({
 /** Beat 4: every follow-up done, ending booked. Ticks in step by step while beat 4 plays. */
 export function FollowUpTimeline() {
   return (
-    <div className="w-[420px] max-w-full rounded-card-lg bg-white p-6 text-forest shadow-story-card-day below-md:w-full">
+    <div className="w-[420px] max-w-full rounded-card-lg bg-white p-6 text-forest shadow-story-card-day below-md:w-full story-pin:w-[420px]">
       <div className="flex items-center gap-3">
         <span className="grid size-10 flex-none place-items-center rounded-pill bg-forest text-sm font-semibold text-sage">
           {initials}
