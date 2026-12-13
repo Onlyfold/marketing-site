@@ -46,7 +46,7 @@
   --color-capi-leads-ink: #1d4ed8; /* CAPI "Leads" pill icon */
   --color-capi-data-surface: #f4e8ff; /* CAPI "Conversion Data" pill background */
   --color-capi-data-ink: #6d28a6; /* CAPI "Conversion Data" pill text */
-  --color-indigo-cta: #5541d7; /* slider fill + calculator CTA */
+  --color-indigo-cta: #5541d7; /* legacy Button "indigo" variant */
   --color-glow-purple: #c00cff; /* industries glow, footer divider end */
   --color-glow-blue: #0592f9; /* industries glow */
   --color-line-cyan: #00d2ff; /* footer divider start */
