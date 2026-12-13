@@ -1,0 +1,29 @@
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+
+const css = readFileSync("src/styles/theme.css", "utf8");
+const token = (name: string) =>
+  css
+    .match(new RegExp(`--${name}:\\s*([^;]+);`))?.[1]
+    ?.trim()
+    .toLowerCase();
+
+describe("brand tokens", () => {
+  it.each([
+    ["color-ink", "#151e1c"],
+    ["color-forest", "#22332e"],
+    ["color-forest-panel", "#243530"],
+    ["color-sage", "#8fd3b4"],
+    ["color-green", "#2e8b6a"],
+    ["color-green-deep", "#2e6b57"],
+    ["color-mist", "#f1f3f2"],
+    ["color-paper", "#f5f5f5"],
+    ["color-line", "#e5e5e5"],
+    ["color-mint", "#dcfce7"],
+    ["color-glass", "rgb(41 58 50 / 0.8)"],
+  ])("%s is %s", (name, value) => expect(token(name)).toBe(value));
+
+  it("uses DM Sans", () => {
+    expect(css).toMatch(/--font-sans:\s*var\(--font-dm-sans\)/);
+  });
+});

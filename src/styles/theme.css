@@ -53,6 +53,21 @@
   --color-line-cyan: #00d2ff; /* footer divider start */
   --color-line-blue: #3a7bd5; /* footer divider middle */
 
+  /* Forest/sage brand system (rebrand) */
+  --color-ink: #151e1c;
+  --color-forest: #22332e;
+  --color-forest-panel: #243530;
+  --color-glass: rgb(41 58 50 / 0.8);
+  --color-sage: #8fd3b4;
+  --color-green: #2e8b6a;
+  --color-green-deep: #2e6b57;
+  --color-mist: #f1f3f2;
+  --color-paper: #f5f5f5;
+  --color-line: #e5e5e5;
+  --color-mint: #dcfce7;
+  --color-hot: #b4531f;
+  --color-hot-soft: #fbebdd;
+
   /* WhatsApp UI mockup tokens (How It Works conversation visual) */
   --color-wa-header: #075e54;
   --color-wa-green: #25d366;
@@ -73,6 +88,9 @@
   --radius-xl: 16px;
   --radius-2xl: 24px;
   --radius-pill: 9999px;
+  --radius-chip: 12px;
+  --radius-card: 20px;
+  --radius-card-lg: 28px;
 
   /* --- Shadows, named by use --- */
   --shadow-nav: 0 4px 20px rgb(0 0 0 / 0.05);
@@ -96,6 +114,12 @@
   --shadow-btn-indigo: 0 10px 25px rgb(85 65 215 / 0.4);
   --shadow-btn-indigo-hover: 0 15px 30px rgb(85 65 215 / 0.5);
 
+  --shadow-soft:
+    0 2px 6px rgb(20 36 31 / 0.06), 0 28px 64px -8px rgb(20 36 31 / 0.14);
+  --shadow-float:
+    0 4px 12px rgb(20 36 31 / 0.08), 0 44px 100px -12px rgb(20 36 31 / 0.24);
+  --shadow-dark: 0 4px 24px rgb(0 0 0 / 0.4);
+
   /* --- Breakpoints (md=48rem and lg=64rem defaults match the design's min-width rules) --- */
   --breakpoint-xs: 30rem;
 
@@ -112,17 +136,38 @@
   --text-6xl--line-height: normal;
   --text-7xl--line-height: normal;
 
+  /* Forest/sage type scale (size / line-height) */
+  --text-display: 60px;
+  --text-display--line-height: 64px;
+  --text-display-sm: 40px;
+  --text-display-sm--line-height: 44px;
+  --text-h2: 48px;
+  --text-h2--line-height: 56px;
+  --text-h2-sm: 34px;
+  --text-h2-sm--line-height: 40px;
+  --text-h3: 22px;
+  --text-h3--line-height: 28px;
+  --text-body-lg: 18px;
+  --text-body-lg--line-height: 26px;
+  --text-body: 16px;
+  --text-body--line-height: 24px;
+  --text-label: 13px;
+  --text-label--line-height: 16px;
+
   --tracking-eyebrow: 2px;
   --tracking-badge: 1.5px;
   --tracking-footer-heading: 1px;
   --tracking-headline: -0.02em;
+  --tracking-display: -0.03em;
+  --tracking-h3: -0.01em;
+  --tracking-label: 0.08em;
 
   /* CSS `ease` (Tailwind's ease-in-out is a different curve) */
   --ease-base: ease;
 }
 
 @theme inline {
-  --font-sans: var(--font-inter), Arial, Helvetica, sans-serif;
+  --font-sans: var(--font-dm-sans), Arial, Helvetica, sans-serif;
 }
 
 :root {

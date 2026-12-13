@@ -12,6 +12,9 @@
 @custom-variant below-md (@media (width <= 48rem));
 @custom-variant below-xs (@media (width <= 30rem));
 
+/* Header colour theme, set on <html> by the story scrub (see site-header). */
+@custom-variant header-day (:root[data-header-theme="day"] &);
+
 @utility bg-gradient-main-dark {
   background-image: var(--gradient-main-dark);
 }
