@@ -138,8 +138,11 @@
 
   /* CSS `ease` (Tailwind's ease-in-out is a different curve) */
   --ease-base: ease;
-  /* The header's bar-to-pill morph (ease-out-expo-like) */
+  /* Small eased-out moves (story progress bar, race bars) */
   --ease-nav: cubic-bezier(0.22, 1, 0.36, 1);
+  /* The header's bar-to-pill morph: a gentle start and a soft landing, so the collapse reads
+     as one continuous move rather than a snap (ease-nav front-loads ~70% of it). */
+  --ease-morph: cubic-bezier(0.45, 0, 0.15, 1);
 }
 
 @theme {

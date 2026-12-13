@@ -19,8 +19,8 @@ export function DesktopNav({
     <nav
       aria-label={headerLabels.primaryNav}
       className={cn(
-        "absolute left-1/2 hidden -translate-x-1/2 gap-1.5 transition-[opacity,visibility] delay-120 duration-300 ease-base lg:flex",
-        isStuck && "invisible opacity-0 delay-0 duration-120",
+        "absolute left-1/2 hidden -translate-x-1/2 gap-1.5 transition-[opacity,visibility] delay-300 duration-400 ease-base lg:flex",
+        isStuck && "invisible opacity-0 delay-0 duration-250",
       )}
     >
       {items.map((item) => (

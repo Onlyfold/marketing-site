@@ -30,8 +30,6 @@ const SIZES: Record<
     readonly withMark: string;
     readonly meta: string;
     readonly whatsapp: string;
-    /** The hero's mark carries the white glyph; the smaller ones are the bubble alone. */
-    readonly whatsappVariant: "color" | "bubble";
   }
 > = {
   lg: {
@@ -39,28 +37,24 @@ const SIZES: Record<
     withMark: "pr-4 pl-3",
     meta: "h-3 w-5",
     whatsapp: "size-4",
-    whatsappVariant: "color",
   },
   md: {
     badge: "h-[34px] gap-2 text-sm",
     withMark: "pr-3.5 pl-2.5",
     meta: "h-3 w-5",
     whatsapp: "size-4",
-    whatsappVariant: "color",
   },
   sm: {
     badge: "h-[34px] gap-2 text-[13px]",
     withMark: "pr-3.5 pl-2.5",
     meta: "h-[11px] w-[18px]",
     whatsapp: "size-3.5",
-    whatsappVariant: "bubble",
   },
   xs: {
     badge: "h-8 gap-1.5 text-[12.5px]",
     withMark: "pr-3 pl-2.5",
     meta: "h-[11px] w-[18px]",
     whatsapp: "size-[13px]",
-    whatsappVariant: "bubble",
   },
 };
 
@@ -87,7 +81,7 @@ export function TrustBadge({
         <MetaIcon className={cn("flex-none text-meta-blue", styles.meta)} />
       ) : (
         <WhatsAppIcon
-          variant={styles.whatsappVariant}
+          variant="color"
           className={cn("flex-none", styles.whatsapp)}
         />
       )}

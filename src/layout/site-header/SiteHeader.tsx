@@ -20,13 +20,13 @@ const STUCK_AFTER_PX = 24;
 
 // Stuck: 20px in the mobile pill (MobileNav board), 22px in the desktop pill.
 const LOGO_CLASS =
-  "h-[22px] ease-nav transition-[height] duration-450 lg:h-[26px] group-data-[stuck=true]/header:h-5 group-data-[stuck=true]/header:lg:h-[22px]";
+  "h-[22px] ease-morph transition-[height] duration-700 lg:h-[26px] group-data-[stuck=true]/header:h-5 group-data-[stuck=true]/header:lg:h-[22px]";
 
 const BAR_CLASS = [
   // Top state: transparent bar, 72px (88px from lg). Mobile-first so `lg` never half-applies.
   "pointer-events-auto relative z-50 flex h-[72px] w-full items-center gap-1.5 rounded-pill pr-2 pl-5 lg:h-[88px] lg:px-12",
-  // Width, height, margin and padding ease out together; colours settle faster.
-  "ease-nav [transition-duration:.55s,.45s,.45s,.45s,.3s,.3s] [transition-property:width,height,margin-top,padding,background-color,box-shadow]",
+  // Width, height, margin and padding morph together on one gentle curve; the glass fades in alongside.
+  "ease-morph [transition-duration:.8s,.7s,.7s,.7s,.5s,.5s,.5s] [transition-property:width,height,margin-top,padding,background-color,box-shadow,backdrop-filter]",
   // Pill: 370px (MobileNav board) with 10px side insets on narrower screens, centred, below lg;
   // 300px from lg (HeaderStates board).
   "group-data-[stuck=true]/header:mt-2.5 group-data-[stuck=true]/header:h-[52px] group-data-[stuck=true]/header:w-[min(370px,calc(100%-20px))] group-data-[stuck=true]/header:pr-1.5 group-data-[stuck=true]/header:pl-[18px] group-data-[stuck=true]/header:lg:w-[300px] group-data-[stuck=true]/header:lg:pr-2 group-data-[stuck=true]/header:lg:pl-[17px]",
@@ -124,7 +124,7 @@ export function SiteHeader() {
           <Button
             href={navAction.href}
             className={cn(
-              "h-10 px-4 text-sm [transition-property:background-color,color,transform,box-shadow,height,padding,font-size] [transition-duration:.3s,.3s,.2s,.2s,.45s,.45s,.45s] ease-nav group-data-[stuck=true]/header:px-3.5 group-data-[stuck=true]/header:text-[13.5px] group-data-[stuck=true]/header:lg:h-9 group-data-[stuck=true]/header:lg:px-[15px] header-day:bg-forest header-day:text-white header-day:hover:bg-forest-hover header-day:focus-visible:outline-green-deep",
+              "h-10 px-4 text-sm [transition-property:background-color,color,transform,box-shadow,height,padding,font-size] [transition-duration:.3s,.3s,.2s,.2s,.7s,.7s,.7s] ease-morph group-data-[stuck=true]/header:px-3.5 group-data-[stuck=true]/header:text-[13.5px] group-data-[stuck=true]/header:lg:h-9 group-data-[stuck=true]/header:lg:px-[15px] header-day:bg-forest header-day:text-white header-day:hover:bg-forest-hover header-day:focus-visible:outline-green-deep",
               isMenuOpen && "hidden",
             )}
           >

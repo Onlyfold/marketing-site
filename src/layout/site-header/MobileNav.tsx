@@ -81,7 +81,7 @@ export function MobileNav({
         <Button
           href={action.href}
           size="lg"
-          icon={<WhatsAppIcon variant="bubble" className="size-[18px]" />}
+          icon={<WhatsAppIcon variant="color" className="size-[18px]" />}
           className="h-14 gap-2.5 text-[17px]"
           onClick={onNavigate}
         >
