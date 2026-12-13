@@ -73,8 +73,10 @@ export function ClientLogoMarquee({
   readonly clients: readonly ClientWordmark[];
 }) {
   return (
-    <div className="w-[936px] max-w-full overflow-hidden mask-fade-x">
-      <div className="flex w-max text-white will-change-transform hover:[animation-play-state:paused] motion-safe:animate-marquee">
+    <div className="w-[936px] max-w-full overflow-hidden mask-fade-x below-md:[--fade:6%]">
+      {/* Phones draw the strip at 65% (a 135px cell per logo), so about three logos show at once;
+          the loop runs faster by the same factor to keep the board's on-screen pace. */}
+      <div className="flex w-max text-white will-change-transform hover:[animation-play-state:paused] motion-safe:animate-marquee below-md:[zoom:0.65] below-md:[animation-duration:25s]">
         <WordmarkRow clients={clients} />
         <WordmarkRow clients={clients} hidden />
       </div>

@@ -10,13 +10,13 @@
   }
 }
 
-/* Fades both ends of the marquee so logos glide in and out. */
+/* Fades both ends of the marquee so logos glide in and out (`--fade` is the width of each fade). */
 @utility mask-fade-x {
   mask-image: linear-gradient(
     90deg,
     transparent,
-    rgb(0 0 0) 12%,
-    rgb(0 0 0) 88%,
+    rgb(0 0 0) var(--fade, 12%),
+    rgb(0 0 0) calc(100% - var(--fade, 12%)),
     transparent
   );
 }
