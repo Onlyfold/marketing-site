@@ -11,7 +11,7 @@ interface TimelineCardProps {
   readonly step: number;
 }
 
-/** One ending of the night: rows that land one by one, then the outcome. */
+/** One ending of the night (from `md`): rows that land one by one, then the outcome. */
 export function TimelineCard({
   tone,
   title,
@@ -25,7 +25,7 @@ export function TimelineCard({
   return (
     <div
       className={cn(
-        "rounded-card-lg p-7 below-md:rounded-card-md below-md:p-5",
+        "rounded-card-lg p-7",
         night
           ? "bg-forest text-white"
           : "bg-white ring-1 ring-forest/10 ring-inset",
@@ -57,13 +57,13 @@ export function TimelineCard({
             <li
               key={row.time}
               className={cn(
-                "grid grid-cols-[96px_20px_1fr] items-start gap-3 pb-[18px] transition-[opacity,translate] duration-400 motion-reduce:transition-none below-md:grid-cols-[64px_12px_1fr] below-md:gap-2.5",
+                "grid grid-cols-[96px_20px_1fr] items-start gap-3 pb-[18px] transition-[opacity,translate] duration-400 motion-reduce:transition-none",
                 shown ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0",
               )}
             >
               <span
                 className={cn(
-                  "text-sm font-semibold tabular-nums below-md:text-[13px]",
+                  "text-sm font-semibold tabular-nums",
                   night ? "text-white/62" : "text-forest/68",
                 )}
               >
