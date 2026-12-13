@@ -137,7 +137,12 @@ export function MetaCompare({ compare }: MetaCompareProps) {
           <h3 className="text-xs font-semibold tracking-caps text-forest/68 uppercase">
             {compare.findsTitle}
           </h3>
-          <div aria-hidden="true" className="mt-3.5 grid grid-cols-4 gap-2.5">
+          {/* Six across while the panels stack (two rows, so both panels and the toggle fit one
+              phone screen); four across once the panels sit side by side. */}
+          <div
+            aria-hidden="true"
+            className="mt-3.5 grid grid-cols-6 gap-2 sm:grid-cols-4 sm:gap-2.5"
+          >
             {people.map((buyer, index) => (
               <span
                 key={index}
