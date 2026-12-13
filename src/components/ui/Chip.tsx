@@ -48,7 +48,7 @@ export function Chip({
       className={cn(
         "inline-flex items-center rounded-pill whitespace-nowrap",
         isIndustry
-          ? "h-10 px-[18px] text-sm font-medium"
+          ? "h-10 px-[18px] text-sm font-medium tracking-[0.2px]"
           : "h-[26px] gap-1 px-2.5 text-xs/4 font-semibold tracking-[0.2px]",
         VARIANTS[variant][tone],
         className,
