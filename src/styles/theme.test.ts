@@ -27,6 +27,12 @@ describe("brand tokens", () => {
     ["color-story-4", "#dce6e0"],
   ])("%s is %s", (name, value) => expect(token(name)).toBe(value));
 
+  it("frosts the mobile header pill over day grounds (MobileNav board)", () => {
+    expect(token("shadow-header-pill-day")?.replace(/\s+/g, " ")).toBe(
+      "0 8px 24px rgb(21 30 28 / 0.1), inset 0 0 0 1px rgb(34 51 46 / 0.08)",
+    );
+  });
+
   it("uses DM Sans", () => {
     expect(css).toMatch(/--font-sans:\s*var\(--font-dm-sans\)/);
   });

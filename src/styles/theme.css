@@ -86,6 +86,9 @@
   --shadow-stage: 0 40px 80px rgb(0 0 0 / 0.35);
   --shadow-traveller: 0 6px 20px rgb(0 0 0 / 0.35);
   --shadow-header-pill: 0 12px 32px -10px rgb(20 36 31 / 0.2);
+  /* Mobile pill over a day ground: soft drop plus a hairline ring (MobileNav board) */
+  --shadow-header-pill-day:
+    0 8px 24px rgb(21 30 28 / 0.1), inset 0 0 0 1px rgb(34 51 46 / 0.08);
   --shadow-story-card: 0 30px 60px rgb(0 0 0 / 0.35);
   --shadow-story-card-day: 0 30px 60px rgb(21 30 28 / 0.16);
   --shadow-story-phone: 0 40px 80px rgb(0 0 0 / 0.4);

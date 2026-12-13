@@ -75,14 +75,14 @@ export function MobileNav({
 
       <div className="mt-auto flex flex-col gap-3 pt-8">
         <div className="flex flex-wrap gap-2">
-          <TrustBadge kind="meta" />
-          <TrustBadge kind="whatsapp" />
+          <TrustBadge kind="meta" size="xs" />
+          <TrustBadge kind="whatsapp" size="xs" />
         </div>
         <Button
           href={action.href}
           size="lg"
-          icon={<WhatsAppIcon className="size-[18px]" />}
-          className="h-14 text-[17px]"
+          icon={<WhatsAppIcon variant="bubble" className="size-[18px]" />}
+          className="h-14 gap-2.5 text-[17px]"
           onClick={onNavigate}
         >
           {action.label}

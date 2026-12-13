@@ -2,7 +2,6 @@
 
 import { useLenis } from "lenis/react";
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
-import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { Button } from "@/components/ui/Button";
 import { Logo } from "@/components/ui/Logo";
 import { cn } from "@/lib/cn";
@@ -19,17 +18,19 @@ const DESKTOP_QUERY = "(min-width: 64rem)";
 /** Scrolled past this many px the full-width bar becomes the glass pill. */
 const STUCK_AFTER_PX = 24;
 
+// Stuck: 20px in the mobile pill (MobileNav board), 22px in the desktop pill.
 const LOGO_CLASS =
-  "h-[22px] ease-nav transition-[height] duration-450 lg:h-[26px] group-data-[stuck=true]/header:h-[22px]";
+  "h-[22px] ease-nav transition-[height] duration-450 lg:h-[26px] group-data-[stuck=true]/header:h-5 group-data-[stuck=true]/header:lg:h-[22px]";
 
 const BAR_CLASS = [
   // Top state: transparent bar, 72px (88px from lg). Mobile-first so `lg` never half-applies.
   "pointer-events-auto relative z-50 flex h-[72px] w-full items-center gap-1.5 rounded-pill pr-2 pl-5 lg:h-[88px] lg:px-12",
   // Width, height, margin and padding ease out together; colours settle faster.
   "ease-nav [transition-duration:.55s,.45s,.45s,.45s,.3s,.3s] [transition-property:width,height,margin-top,padding,background-color,box-shadow]",
-  // Pill: 300px on desktop, nearly full width below lg. Glass is white, a little more over day.
-  "group-data-[stuck=true]/header:mt-2.5 group-data-[stuck=true]/header:h-[52px] group-data-[stuck=true]/header:w-[min(360px,calc(100%-32px))] group-data-[stuck=true]/header:pr-2 group-data-[stuck=true]/header:pl-[17px] group-data-[stuck=true]/header:lg:w-[300px]",
-  "group-data-[stuck=true]/header:bg-white/14 group-data-[stuck=true]/header:shadow-header-pill group-data-[stuck=true]/header:backdrop-blur-[22px] group-data-[stuck=true]/header:backdrop-saturate-[1.6] group-data-[stuck=true]/header:header-day:bg-white/22",
+  // Pill: 10px side insets below lg (MobileNav board), 300px from lg (HeaderStates board).
+  "group-data-[stuck=true]/header:mt-2.5 group-data-[stuck=true]/header:h-[52px] group-data-[stuck=true]/header:w-[calc(100%-20px)] group-data-[stuck=true]/header:pr-1.5 group-data-[stuck=true]/header:pl-[18px] group-data-[stuck=true]/header:lg:w-[300px] group-data-[stuck=true]/header:lg:pr-2 group-data-[stuck=true]/header:lg:pl-[17px]",
+  // Glass is white: faint over night; over day a frosted .62 with a hairline ring below lg, .22 from lg.
+  "group-data-[stuck=true]/header:bg-white/14 group-data-[stuck=true]/header:shadow-header-pill group-data-[stuck=true]/header:backdrop-blur-[22px] group-data-[stuck=true]/header:backdrop-saturate-[1.6] group-data-[stuck=true]/header:header-day:bg-white/62 group-data-[stuck=true]/header:header-day:shadow-header-pill-day group-data-[stuck=true]/header:header-day:lg:bg-white/22 group-data-[stuck=true]/header:header-day:lg:shadow-header-pill",
 ].join(" ");
 
 /**
@@ -118,12 +119,11 @@ export function SiteHeader() {
 
         <DesktopNav items={navItems} isStuck={isStuck} />
 
-        <div className="ml-auto flex items-center gap-2">
+        <div className="ml-auto flex items-center gap-1.5">
           <Button
             href={navAction.href}
-            icon={<WhatsAppIcon className="size-4" />}
             className={cn(
-              "h-10 px-4 text-sm [transition-property:background-color,color,transform,box-shadow,height,padding,font-size] [transition-duration:.3s,.3s,.2s,.2s,.45s,.45s,.45s] ease-nav group-data-[stuck=true]/header:h-9 group-data-[stuck=true]/header:px-[15px] group-data-[stuck=true]/header:text-[13.5px] header-day:bg-forest header-day:text-white header-day:hover:bg-forest-hover header-day:focus-visible:outline-green-deep",
+              "h-10 px-4 text-sm [transition-property:background-color,color,transform,box-shadow,height,padding,font-size] [transition-duration:.3s,.3s,.2s,.2s,.45s,.45s,.45s] ease-nav group-data-[stuck=true]/header:px-3.5 group-data-[stuck=true]/header:text-[13.5px] group-data-[stuck=true]/header:lg:h-9 group-data-[stuck=true]/header:lg:px-[15px] header-day:bg-forest header-day:text-white header-day:hover:bg-forest-hover header-day:focus-visible:outline-green-deep",
               isMenuOpen && "hidden",
             )}
           >
