@@ -21,34 +21,34 @@ describe("chatFrame", () => {
     });
   });
 
-  it("starts empty, then types before each message lands", () => {
+  it("opens on Rohan's first message, then types before each message lands", () => {
     expect(chatFrame(0, messages)).toEqual({
-      shown: 0,
+      shown: 1,
       typing: null,
       chips: false,
     });
     expect(chatFrame(1, messages)).toEqual({
-      shown: 0,
-      typing: "in",
-      chips: false,
-    });
-    expect(chatFrame(2, messages)).toEqual({
       shown: 1,
       typing: "out",
       chips: false,
     });
-    expect(chatFrame(6, messages)).toEqual({
+    expect(chatFrame(2, messages)).toEqual({
+      shown: 2,
+      typing: "in",
+      chips: false,
+    });
+    expect(chatFrame(5, messages)).toEqual({
       shown: 5,
       typing: null,
       chips: false,
     });
   });
 
-  it("holds the chips for the last four ticks of the cycle", () => {
+  it("holds the chips for the last five ticks of the cycle", () => {
     const withChips = Array.from({ length: CHAT_LOOP.ticks }, (_, tick) =>
       chatFrame(tick, messages),
     ).filter((frame) => frame.chips);
-    expect(withChips).toHaveLength(4);
+    expect(withChips).toHaveLength(5);
     expect(CHAT_LOOP.intervalMs * withChips.length).toBeGreaterThanOrEqual(
       3000,
     );
