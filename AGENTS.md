@@ -28,7 +28,7 @@ before grepping.
 
 | Area                    | Path                                          | What lives there                                                                                                                                                               |
 | ----------------------- | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Routes + SEO files      | `src/app/`                                    | `layout.tsx`, `page.tsx`, `globals.css`, `icon.ico`, `apple-icon`, `opengraph-image`, `twitter-image`, `manifest`, `robots`, `sitemap`. **No UI logic.**                       |
+| Routes + SEO files      | `src/app/`                                    | `layout.tsx`, `page.tsx`, `globals.css`, `favicon.ico`, `icon.svg`, `apple-icon.png`, `opengraph-image`, `twitter-image`, `manifest`, `robots`, `sitemap`. **No UI logic.**    |
 | Site chrome             | `src/layout/site-header/`, `site-footer/`     | Header (glass pill nav, mobile nav, theme sync) and footer, each with its own `*.content.ts`                                                                                   |
 | Page sections           | `src/sections/<name>/`                        | In page order: `hero`, `trusted-by`, `story` (pinned "Meet Rohan"), `industries`, `meta-loop`, `why-speed`, `faq`, `closing-cta`; plus `legal` (privacy, terms, data deletion) |
 | Shared UI               | `src/components/ui/`                          | `Button`, `Badge`, `Chip`, `TrustBadge`, `Eyebrow`, `Logo`, `Container`, `Section`, `SectionHeading`, `RevealOnScroll` — **used by 2+ places only**                            |
@@ -38,7 +38,7 @@ before grepping.
 | Reset + globals         | `src/styles/base.css`, `utilities.css`        | Preflight replacement; `below-lg`/`below-md` variants; `header-day` variant                                                                                                    |
 | Library code            | `src/lib/`                                    | `cn`, `css-vars`, `animations/` (GSAP entry, reveal presets, hooks), `seo/` (metadata + JSON-LD builders)                                                                      |
 | Shared types            | `src/types/links.ts`, `content.ts`            | `Href`, `SectionId`, `ImageAsset`, `CtaContent`, …                                                                                                                             |
-| Static assets           | `public/images/`                              | `brand/` (logo and mark SVGs), `lead-sources/`                                                                                                                                 |
+| Static assets           | `public/images/`                              | `brand/` (logo and mark SVGs, manifest icons), `lead-sources/`                                                                                                                 |
 
 Section folder anatomy (`src/sections/industries/` and `src/sections/why-speed/` are good examples):
 
@@ -179,7 +179,9 @@ section, `<h3>` inside.
 - Metadata: `src/lib/seo/build-metadata.ts` from `siteConfig` (canonical, OG, Twitter, robots
   directives, Search Console verification). Route files in `src/app/` generate the OG/Twitter
   images (1200×630, DM Sans fetched from Google Fonts at build, falls back to the default font),
-  apple icon, manifest, robots and sitemap.
+  manifest, robots and sitemap. The favicon, `icon.svg`, `apple-icon.png` and the manifest PNGs are
+  static exports of the design system's **Avatars and app icons** group (sage mark on ink); replace
+  them from there, never redraw them.
 - JSON-LD is one `@graph` composed in `page.tsx`: `Organization`, `WebSite`, `WebPage`,
   `SoftwareApplication` from `src/lib/seo/`, plus the section-owned `faq.schema.ts`,
   which reads the same content the page renders. Shared descriptions come from `siteConfig`, so
