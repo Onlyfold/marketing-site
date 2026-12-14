@@ -91,6 +91,6 @@ export const whySpeedContent = {
     description:
       "Share last month's numbers. We'll show what instant replies are worth.",
     label: "Get my leak report",
-    href: siteConfig.links.demo,
+    href: siteConfig.links.leakReport,
   },
 } as const;
