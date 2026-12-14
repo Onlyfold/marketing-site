@@ -2,52 +2,49 @@ import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { siteConfig } from "@/config/site";
+import { trustBadgeLabels } from "@/components/ui/trust-badges.content";
 import { heroContent } from "@/sections/hero/hero.content";
 import { loadGoogleFont } from "./load-google-font";
 
 export const SOCIAL_IMAGE_SIZE = { width: 1200, height: 630 } as const;
 
+/** Hex copies of the theme tokens: `ImageResponse` cannot read CSS variables. */
 const COLORS = {
-  navy: "#191841",
-  blue: "#0708ee",
-  purple: "#af4fed",
-  orange: "#eb5854",
-  grey: "#484b58",
+  ink: "#151e1c",
+  sage: "#8fd3b4",
+  white: "#ffffff",
+  body: "rgb(255 255 255 / 0.72)",
 } as const;
 
 async function brandLogoDataUrl(): Promise<string> {
   const file = await readFile(
-    path.join(process.cwd(), "public/images/brand-logo.svg"),
+    path.join(process.cwd(), "public/images/brand/onlyfold-logo-white.svg"),
   );
   return `data:image/svg+xml;base64,${file.toString("base64")}`;
 }
 
 /** 1200×630 card shared by opengraph-image and twitter-image. */
 export async function renderSocialImage(): Promise<ImageResponse> {
-  const headline = `${heroContent.headline.highlighted}${heroContent.headline.rest}`;
-  const eyebrow = heroContent.eyebrow;
+  const { highlighted, rest } = heroContent.headline;
+  const headline = `${highlighted}${rest}`;
+  const eyebrow = trustBadgeLabels.whatsapp;
   const description = siteConfig.description;
 
-  const [logo, extraBold, medium] = await Promise.all([
+  const [logo, medium] = await Promise.all([
     brandLogoDataUrl(),
-    loadGoogleFont("Inter", 800, headline),
-    loadGoogleFont("Inter", 500, `${eyebrow}${description}`),
+    loadGoogleFont("DM Sans", 500, `${headline}${eyebrow}${description}`),
   ]);
 
-  const fonts = [
-    extraBold && {
-      name: "Inter",
-      data: extraBold,
-      weight: 800 as const,
-      style: "normal" as const,
-    },
-    medium && {
-      name: "Inter",
-      data: medium,
-      weight: 500 as const,
-      style: "normal" as const,
-    },
-  ].filter((font) => font !== undefined);
+  const fonts = medium
+    ? [
+        {
+          name: "DM Sans",
+          data: medium,
+          weight: 500 as const,
+          style: "normal" as const,
+        },
+      ]
+    : [];
 
   return new ImageResponse(
     <div
@@ -58,13 +55,13 @@ export async function renderSocialImage(): Promise<ImageResponse> {
         flexDirection: "column",
         justifyContent: "space-between",
         padding: "72px 80px",
-        background: "#ffffff",
-        fontFamily: "Inter",
-        color: COLORS.navy,
+        background: COLORS.ink,
+        fontFamily: "DM Sans",
+        color: COLORS.white,
       }}
     >
       {/* eslint-disable-next-line @next/next/no-img-element -- Satori renders plain <img> */}
-      <img src={logo} alt="" width={254} height={60} />
+      <img src={logo} alt="" width={254} height={49} />
 
       <div style={{ display: "flex", flexDirection: "column", gap: 28 }}>
         <div
@@ -72,7 +69,7 @@ export async function renderSocialImage(): Promise<ImageResponse> {
             fontSize: 22,
             fontWeight: 500,
             letterSpacing: 4,
-            color: COLORS.blue,
+            color: COLORS.sage,
             textTransform: "uppercase",
           }}
         >
@@ -80,37 +77,29 @@ export async function renderSocialImage(): Promise<ImageResponse> {
         </div>
         <div
           style={{
+            display: "flex",
+            flexDirection: "column",
             fontSize: 76,
-            fontWeight: 800,
+            fontWeight: 500,
             lineHeight: 1.05,
-            letterSpacing: -2,
+            letterSpacing: -2.3,
             maxWidth: 1000,
           }}
         >
-          {headline}
+          <span style={{ color: COLORS.sage }}>{highlighted}</span>
+          <span>{rest.trim()}</span>
         </div>
         <div
           style={{
             fontSize: 30,
             fontWeight: 500,
-            color: COLORS.grey,
+            color: COLORS.body,
             maxWidth: 900,
           }}
         >
           {description}
         </div>
       </div>
-
-      <div
-        style={{
-          position: "absolute",
-          left: 0,
-          right: 0,
-          bottom: 0,
-          height: 16,
-          background: `linear-gradient(90deg, ${COLORS.navy}, ${COLORS.blue}, ${COLORS.purple}, ${COLORS.orange})`,
-        }}
-      />
     </div>,
     { ...SOCIAL_IMAGE_SIZE, fonts },
   );

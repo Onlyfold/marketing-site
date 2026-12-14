@@ -11,13 +11,13 @@ export interface RevealPreset {
 
 export const REVEAL_PRESETS: Record<RevealVariant, RevealPreset> = {
   "fade-up": {
-    from: { y: 50, autoAlpha: 0 },
-    to: { y: 0, autoAlpha: 1, duration: 0.8, ease: "power3.out" },
+    from: { y: 50, opacity: 0 },
+    to: { y: 0, opacity: 1, duration: 0.8, ease: "power3.out" },
     start: "top 80%",
   },
   "scale-up": {
-    from: { scale: 0.8, autoAlpha: 0 },
-    to: { scale: 1, autoAlpha: 1, duration: 0.6, ease: "back.out(1.7)" },
+    from: { scale: 0.8, opacity: 0 },
+    to: { scale: 1, opacity: 1, duration: 0.6, ease: "back.out(1.7)" },
     start: "top 85%",
   },
 };

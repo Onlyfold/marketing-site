@@ -1,35 +1,46 @@
-import type { ImageAsset } from "@/types/content";
+export type WordmarkDecoration = "arc" | "triangle";
 
-export const trustedByContent = {
-  eyebrow: "TRUSTED BY EXPERTS.",
-  title: "Used by the leaders.",
-} as const;
+export interface ClientWordmark {
+  readonly name: string;
+  readonly text: string;
+  /** Tailwind classes for the wordmark's own type style. */
+  readonly className: string;
+  readonly decoration?: WordmarkDecoration;
+}
 
-/** Client logos shown in the marquee. Heights are fixed at 60px; widths set the aspect. */
-export const clientLogos: readonly ImageAsset[] = [
+/** Client wordmarks, set as styled text. Each sits in a 208x56 cell. */
+const clients: readonly ClientWordmark[] = [
   {
-    src: "/images/clients/clat-prep.png",
-    alt: "Clat Prep",
-    width: 120,
-    height: 60,
-  },
-  { src: "/images/clients/aim.png", alt: "AIM", width: 100, height: 60 },
-  {
-    src: "/images/clients/raw-defence.png",
-    alt: "RAW Defence",
-    width: 120,
-    height: 60,
+    name: "Clat Prep",
+    text: "CLAT PREP.",
+    className: "font-serif text-[22px] font-bold tracking-[0.5px]",
   },
   {
-    src: "/images/clients/epic-tickets.png",
-    alt: "Epic Tickets",
-    width: 140,
-    height: 60,
+    name: "AiM",
+    text: "AiM",
+    className: "text-[30px] font-extrabold tracking-[-0.5px]",
+    decoration: "arc",
   },
   {
-    src: "/images/clients/andromeda.png",
-    alt: "Andromeda",
-    width: 150,
-    height: 60,
+    name: "RAW Defence",
+    text: "RAW DEFENCE",
+    className: "text-[20px] font-extrabold tracking-[2.5px] italic",
+  },
+  {
+    name: "Epic Tickets",
+    text: "EPIC TICKETS",
+    className: "text-[21px] font-extrabold tracking-[-0.3px]",
+  },
+  {
+    name: "Andromeda",
+    text: "ANDROMEDA",
+    className: "text-base font-medium tracking-[4px]",
+    decoration: "triangle",
   },
 ];
+
+export const trustedByContent = {
+  regionLabel: "Customers",
+  label: "Trusted by brands who sell on WhatsApp",
+  clients,
+} as const;

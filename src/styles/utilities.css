@@ -8,62 +8,18 @@
 /* Declared widest first: Tailwind emits variants in declaration order, so the
    narrowest breakpoint is emitted last and wins when several apply. */
 @custom-variant below-lg (@media (width <= 64rem));
-@custom-variant below-calc (@media (width <= 56.25rem));
 @custom-variant below-md (@media (width <= 48rem));
-@custom-variant below-xs (@media (width <= 30rem));
 
-@utility bg-gradient-main-dark {
-  background-image: var(--gradient-main-dark);
-}
+/* Header colour theme, set on <html> by client JS (see site-header). Before hydration
+   (or without JS) the attribute is absent, so fall back to the first element in <main>:
+   a day-ground page such as the legal pages gets the day header from the first paint. */
+@custom-variant header-day (:root:is([data-header-theme="day"], :not([data-header-theme]):has(main > [data-header-theme="day"]:first-child)) &);
 
-@utility bg-gradient-main-4 {
-  background-image: var(--gradient-main-4);
-}
+/* Sideways card rows on phones (industries, hero journey) scroll without a visible scrollbar. */
+@utility scrollbar-none {
+  scrollbar-width: none;
 
-@utility bg-gradient-secondary-1 {
-  background-image: var(--gradient-secondary-1);
-}
-
-@utility bg-gradient-secondary-2 {
-  background-image: var(--gradient-secondary-2);
-}
-
-@utility bg-gradient-secondary-3 {
-  background-image: var(--gradient-secondary-3);
-}
-
-@utility bg-gradient-secondary-4 {
-  background-image: var(--gradient-secondary-4);
-}
-
-@utility bg-gradient-secondary-6 {
-  background-image: var(--gradient-secondary-6);
-}
-
-@utility bg-gradient-secondary-7 {
-  background-image: var(--gradient-secondary-7);
-}
-
-@utility bg-gradient-cta-premium {
-  background-image: var(--gradient-cta-premium);
-}
-
-@utility bg-gradient-cta-action {
-  background-image: var(--gradient-cta-action);
-}
-
-@utility bg-gradient-brand-3 {
-  background-image: var(--gradient-brand-3);
-}
-
-@utility bg-gradient-brand-4 {
-  background-image: var(--gradient-brand-4);
-}
-
-@utility text-gradient-brand {
-  background-image: var(--gradient-text-brand);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }

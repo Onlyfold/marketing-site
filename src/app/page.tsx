@@ -6,12 +6,12 @@ import { softwareApplicationSchema } from "@/lib/seo/software-application.schema
 import { webPageSchema, websiteSchema } from "@/lib/seo/website.schema";
 import { ClosingCta } from "@/sections/closing-cta";
 import { Faq, faqPageSchema } from "@/sections/faq";
-import { Hero, heroVideoSchema } from "@/sections/hero";
-import { HowItWorks } from "@/sections/how-it-works";
+import { Hero } from "@/sections/hero";
 import { Industries } from "@/sections/industries";
-import { Integrations } from "@/sections/integrations";
-import { RoiCalculator } from "@/sections/roi-calculator";
+import { MetaLoop } from "@/sections/meta-loop";
+import { Story } from "@/sections/story";
 import { TrustedBy } from "@/sections/trusted-by";
+import { WhySpeed } from "@/sections/why-speed";
 
 export default function HomePage() {
   return (
@@ -20,10 +20,10 @@ export default function HomePage() {
       <main>
         <Hero />
         <TrustedBy />
-        <HowItWorks />
+        <Story />
         <Industries />
-        <Integrations />
-        <RoiCalculator />
+        <MetaLoop />
+        <WhySpeed />
         <Faq />
         <ClosingCta />
       </main>
@@ -35,7 +35,6 @@ export default function HomePage() {
           webPageSchema(),
           softwareApplicationSchema(),
           faqPageSchema(),
-          heroVideoSchema(),
         ]}
       />
     </>

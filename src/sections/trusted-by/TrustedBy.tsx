@@ -1,22 +1,19 @@
-import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
-import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
 import { ClientLogoMarquee } from "./ClientLogoMarquee";
-import { clientLogos, trustedByContent } from "./trusted-by.content";
+import { trustedByContent } from "./trusted-by.content";
 
-/** Social proof strip below the hero (not a landmark section — no anchor on the reference site). */
+/** Logo strip that continues the hero's night ground (a labelled region with no nav anchor). */
 export function TrustedBy() {
   return (
-    <RevealOnScroll className="bg-background pt-16 pb-24 text-center">
-      <Container>
-        <div className="mb-12 flex flex-col items-center gap-2">
-          <Eyebrow tone="grey">{trustedByContent.eyebrow}</Eyebrow>
-          <h2 className="text-3xl font-bold text-core-navy">
-            {trustedByContent.title}
-          </h2>
-        </div>
-        <ClientLogoMarquee logos={clientLogos} />
-      </Container>
-    </RevealOnScroll>
+    <section
+      aria-label={trustedByContent.regionLabel}
+      data-header-theme="night"
+      className="flex flex-col items-center gap-10 bg-ink px-5 py-22.5 below-md:gap-7 below-md:px-0 below-md:pt-14 below-md:pb-16"
+    >
+      <Eyebrow className="text-center leading-[19px] below-md:text-xs">
+        {trustedByContent.label}
+      </Eyebrow>
+      <ClientLogoMarquee clients={trustedByContent.clients} />
+    </section>
   );
 }

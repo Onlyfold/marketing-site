@@ -1,0 +1,235 @@
+{
+  "v": 3,
+  "createdOnFiles": { "v": 1, "at": "2026-12-14T10:00:00Z" },
+  "title": "Onlyfold AI home page v2",
+  "launch": { "view": "canvas" },
+  "pages": [],
+  "boards": {
+    "Main.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 1260,
+      "title": "1 \u00b7 Header, hero, logo strip",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Industries.dc.html": {
+      "x": 0,
+      "y": 2800,
+      "w": 1440,
+      "h": 900,
+      "title": "6 \u00b7 Industries (click a card)",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Beat.dc.html": {
+      "x": 0,
+      "y": 1700,
+      "w": 1440,
+      "h": 820,
+      "title": "2 \u00b7 Story beat 1 (ground step 1)",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Story-2.dc.html": {
+      "x": 1520,
+      "y": 1700,
+      "w": 1440,
+      "h": 820,
+      "title": "3 \u00b7 Story beat 2",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Story-3.dc.html": {
+      "x": 3040,
+      "y": 1700,
+      "w": 1440,
+      "h": 820,
+      "title": "4 \u00b7 Story beat 3",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Story-4.dc.html": {
+      "x": 4560,
+      "y": 1700,
+      "w": 1440,
+      "h": 820,
+      "title": "5 \u00b7 Story beat 4",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Meta.dc.html": {
+      "x": 1520,
+      "y": 2800,
+      "w": 1440,
+      "h": 800,
+      "title": "7 \u00b7 Meta ads (animated before/after)",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Proof.dc.html": {
+      "x": 3040,
+      "y": 2800,
+      "w": 1440,
+      "h": 1420,
+      "title": "8 \u00b7 Why speed wins (replaces the ROI calculator)",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Closing.dc.html": {
+      "x": 4560,
+      "y": 2800,
+      "w": 1440,
+      "h": 1700,
+      "title": "9 \u00b7 FAQ, closing CTA, footer",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "HeaderStates.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 1200,
+      "h": 330,
+      "title": "1b \u00b7 Header on scroll"
+    },
+    "Mobile.dc.html": {
+      "x": 0,
+      "y": 5000,
+      "w": 390,
+      "h": 1250,
+      "title": "M1 \u00b7 Mobile hero (390)",
+      "is_interactive": true
+    },
+    "MobileNav.dc.html": {
+      "is_interactive": true,
+      "x": 470,
+      "y": 5000,
+      "w": 820,
+      "h": 844,
+      "title": "M2 \u00b7 Mobile header on scroll + menu"
+    },
+    "MobileStory.dc.html": {
+      "is_interactive": true,
+      "x": 1370,
+      "y": 5000,
+      "w": 390,
+      "h": 3680,
+      "title": "M3 \u00b7 Mobile story (stacked beats)"
+    },
+    "MobileIndustries.dc.html": {
+      "is_interactive": true,
+      "x": 1840,
+      "y": 5000,
+      "w": 390,
+      "h": 1000,
+      "title": "M4 \u00b7 Mobile industries (swipe chips)"
+    },
+    "MobileMeta.dc.html": {
+      "is_interactive": true,
+      "x": 2310,
+      "y": 5000,
+      "w": 390,
+      "h": 1300,
+      "title": "M5 \u00b7 Mobile Meta ads"
+    },
+    "MobileProof.dc.html": {
+      "is_interactive": true,
+      "x": 2780,
+      "y": 5000,
+      "w": 390,
+      "h": 2050,
+      "title": "M6 \u00b7 Mobile why speed wins"
+    },
+    "MobileClosing.dc.html": {
+      "is_interactive": true,
+      "x": 3250,
+      "y": 5000,
+      "w": 390,
+      "h": 2050,
+      "title": "M7 \u00b7 Mobile FAQ, CTA, footer"
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Beat.dc.html",
+    "Story-2.dc.html",
+    "Story-3.dc.html",
+    "Story-4.dc.html",
+    "Industries.dc.html",
+    "Meta.dc.html",
+    "Proof.dc.html",
+    "Closing.dc.html",
+    "HeaderStates.dc.html",
+    "Mobile.dc.html",
+    "MobileNav.dc.html",
+    "MobileStory.dc.html",
+    "MobileIndustries.dc.html",
+    "MobileMeta.dc.html",
+    "MobileProof.dc.html",
+    "MobileClosing.dc.html"
+  ],
+  "notes": {
+    "t1": {
+      "x": 0,
+      "y": -300,
+      "text": "Onlyfold AI home page v2: feedback round 1",
+      "kind": "title1",
+      "maxW": 3000
+    },
+    "sub": {
+      "x": 1520,
+      "y": 440,
+      "w": 420,
+      "size": "m",
+      "fill": "green",
+      "text": "Copy rule: every title and subtitle stays within two lines.\n\nHero subtitle options (A is used)\nA. Onlyfold AI replies in seconds, qualifies in minutes, and follows up until they buy.\nB. Every lead answered in seconds. Every buyer followed to the sale.\nC. Your AI sales rep on WhatsApp. Awake at 2 AM. Never misses a follow-up.\n\nOne tagline everywhere (footer, meta description, share image):\n\u201cYour AI sales rep on WhatsApp.\u201d"
+    },
+    "t2": {
+      "x": 0,
+      "y": 1440,
+      "text": "Story: one pinned stage, ground steps night \u2192 day like Mira",
+      "kind": "title1",
+      "maxW": 6000
+    },
+    "story": {
+      "x": 6080,
+      "y": 1700,
+      "w": 420,
+      "size": "m",
+      "fill": "teal",
+      "text": "How the story scrolls (from Mira)\n\n\u2022 Starts right under the logo strip: the hero fades into the pin, no empty gap.\n\u2022 One sticky stage, one step per beat. Ground steps #151e1c \u2192 #162622 \u2192 #1f3630 \u2192 #2c4a42, then flips to #dce6e0 on beat 4 with a 450 ms colour tween; text colour flips on the same step, so it is never grey-on-grey.\n\u2022 Copy cross-fades (opacity + 10px rise, 400 ms); visuals pop in.\n\u2022 Beat 3: a fresh lock screen with one notification. No chat behind it."
+    },
+    "t3": {
+      "x": 0,
+      "y": 2540,
+      "text": "Industries, Meta ads, proof, FAQ and footer",
+      "kind": "title1",
+      "maxW": 6000
+    },
+    "t4": {
+      "x": 0,
+      "y": 4760,
+      "text": "Mobile (390): every section, how it scrolls and where things sit",
+      "kind": "title1",
+      "maxW": 6000
+    },
+    "mob": {
+      "x": 3720,
+      "y": 5000,
+      "w": 460,
+      "size": "m",
+      "fill": "teal",
+      "text": "Mobile = the desktop design, reflowed\n\nEvery mobile board is the desktop board itself, rendered at 390px: same components, same copy, same animations. Only the layout adapts:\n\u2022 Columns stack (hero cards, story copy above its visual, Meta panels, proof timelines, stats, FAQ).\n\u2022 Industry cards become one swipeable row of the same cards; the chat sits below.\n\u2022 Header: the four links move into the menu (M2); logo, Book a demo and the menu button stay.\n\u2022 Type steps down: H1 64\u219240, H2 48\u219232, body 18\u219216. Side padding 20px, sections 64\u201372px apart, every tap target 44px+.\n\u2022 Story: no pinning on phones; the four beats stack with the same night \u2192 day grounds.\n\nChange a desktop board and its mobile board changes with it."
+    }
+  },
+  "designSystems": [
+    {
+      "title": "Onlyfold AI design system",
+      "namespace": "onlyfold-ai",
+      "artifact": "https://claude.ai/artifact/AN66Z9jkHmDUPHdaT76T1L",
+      "version": "1797180674-af8f",
+      "copiedAt": "2026-12-14T10:00:00Z"
+    }
+  ]
+}

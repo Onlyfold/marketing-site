@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Onlyfold AI: industries</title>
+    <script src="./support.js"></script>
+  </head>
+  <body>
+    <x-dc>
+      <helmet>
+        <link
+          href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap"
+          rel="stylesheet"
+        />
+        <style>
+          body {
+            margin: 0;
+            background: #f1f3f2;
+          }
+          .noscroll {
+            scrollbar-width: none;
+          }
+          .noscroll::-webkit-scrollbar {
+            display: none;
+          }
+          a {
+            color: #2e6b57;
+          }
+          a:hover {
+            color: #22332e;
+          }
+          @keyframes rise {
+            from {
+              opacity: 0;
+              transform: translateY(8px);
+            }
+            to {
+              opacity: 1;
+              transform: none;
+            }
+          }
+          .rise {
+            animation: rise 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+          }
+          .d1 {
+            animation-delay: 0.5s;
+          }
+          .d2 {
+            animation-delay: 1s;
+          }
+          .ind:hover {
+            transform: translateY(-3px);
+          }
+          .ind:focus-visible {
+            outline: 2px solid #2e6b57;
+            outline-offset: 2px;
+          }
+          @media (prefers-reduced-motion: reduce) {
+            .rise {
+              animation: none;
+            }
+          }
+        </style>
+      </helmet>
+      <section
+        id="industries"
+        style="font-family:'DM Sans',sans-serif;background:#f1f3f2;color:#22332e;padding:{{secPad}};overflow:hidden"
+      >
+        <div style="max-width: 1200px; margin: 0 auto">
+          <p
+            style="
+              margin: 0;
+              font-size: 13px;
+              letter-spacing: 1.4px;
+              text-transform: uppercase;
+              color: #2e6b57;
+              font-weight: 600;
+            "
+          >
+            Industries
+          </p>
+          <h2
+            style="margin:12px 0 0;max-width:720px;font-size:{{h2S}};line-height:{{h2L}};font-weight:500;letter-spacing:-1.44px;text-wrap:balance"
+          >
+            Built for teams that sell on WhatsApp.
+          </h2>
+          <p
+            style="margin:16px 0 0;max-width:600px;font-size:{{subS}};line-height:{{subL}};color:rgba(34,51,46,.8)"
+          >
+            Pick yours. See the first two minutes.
+          </p>
+          <div
+            style="margin-top:{{gridM}};display:flex;gap:{{rowGap}};flex-wrap:wrap;align-items:flex-start"
+          >
+            <div
+              class="noscroll"
+              style="flex:999 1 560px;min-width:0;{{listStyle}}"
+            >
+              <sc-for list="{{items}}" as="it" hint-placeholder-count="8">
+                <button
+                  type="button"
+                  class="ind"
+                  onClick="{{it.pick}}"
+                  aria-pressed="{{it.pressed}}"
+                  style="all:unset;cursor:pointer;box-sizing:border-box;min-height:96px;padding:18px;flex:{{it.cardFlex}};scroll-snap-align:start;border-radius:20px;background:{{it.bg}};box-shadow:{{it.ring}};display:flex;gap:14px;align-items:flex-start;transition:transform .25s,background .25s;position:relative;overflow:hidden"
+                >
+                  <span
+                    style="flex:none;width:40px;height:40px;border-radius:12px;background:{{it.iconBg}};color:{{it.iconInk}};display:grid;place-items:center"
+                    ><svg
+                      width="20"
+                      height="20"
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="{{it.icon}}"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      ></path></svg
+                  ></span>
+                  <span style="display: flex; flex-direction: column; gap: 4px"
+                    ><span
+                      style="font-size:17px;font-weight:600;color:{{it.ink}}"
+                      >{{it.name}}</span
+                    ><span
+                      style="font-size:14px;line-height:20px;color:{{it.sub}}"
+                      >{{it.moment}}</span
+                    ></span
+                  >
+                  <span
+                    aria-hidden="true"
+                    style="position:absolute;left:0;bottom:0;height:3px;background:#8fd3b4;width:{{it.bar}};opacity:{{it.barOp}};transition:width .75s linear"
+                  ></span>
+                </button>
+              </sc-for>
+            </div>
+            <div
+              style="flex:1 1 380px;max-width:{{panelMax}};border-radius:{{panelR}};background:#fff;box-shadow:inset 0 0 0 1px rgba(34,51,46,.12),0 24px 60px rgba(21,30,28,.12);overflow:hidden"
+            >
+              <div
+                style="
+                  background: #075e54;
+                  color: #fff;
+                  padding: 14px 18px;
+                  display: flex;
+                  align-items: center;
+                  gap: 10px;
+                "
+              >
+                <span
+                  style="
+                    width: 34px;
+                    height: 34px;
+                    border-radius: 50%;
+                    background: #8fd3b4;
+                    color: #151e1c;
+                    display: grid;
+                    place-items: center;
+                    font-weight: 600;
+                    font-size: 13px;
+                  "
+                  >{{cur.initials}}</span
+                ><span
+                  ><span
+                    style="display: block; font-weight: 600; font-size: 15px"
+                    >{{cur.biz}}</span
+                  ><span style="display: block; font-size: 12px; opacity: 0.8"
+                    >Replies instantly · Onlyfold AI</span
+                  ></span
+                >
+              </div>
+              <sc-for list="{{chat}}" as="c" hint-placeholder-count="1">
+                <div
+                  style="
+                    background: #efeae2;
+                    padding: 18px;
+                    min-height: 300px;
+                    display: flex;
+                    flex-direction: column;
+                    gap: 10px;
+                    color: #111b21;
+                    font-size: 15px;
+                    line-height: 21px;
+                  "
+                >
+                  <div
+                    class="rise"
+                    style="display:{{c.qD}};align-self:flex-start;max-width:82%;background:#fff;border-radius:10px;padding:8px 11px"
+                  >
+                    {{c.q}}<span
+                      style="
+                        display: block;
+                        text-align: right;
+                        font-size: 11px;
+                        color: #667781;
+                      "
+                      >{{c.t1}}</span
+                    >
+                  </div>
+                  <div
+                    style="display:{{c.tD}};align-self:flex-end;background:#d9fdd3;border-radius:10px;padding:10px 12px;gap:4px"
+                  >
+                    <span
+                      style="
+                        width: 6px;
+                        height: 6px;
+                        border-radius: 50%;
+                        background: #8696a0;
+                      "
+                    ></span
+                    ><span
+                      style="
+                        width: 6px;
+                        height: 6px;
+                        border-radius: 50%;
+                        background: #8696a0;
+                        opacity: 0.7;
+                      "
+                    ></span
+                    ><span
+                      style="
+                        width: 6px;
+                        height: 6px;
+                        border-radius: 50%;
+                        background: #8696a0;
+                        opacity: 0.4;
+                      "
+                    ></span>
+                  </div>
+                  <div
+                    class="rise"
+                    style="display:{{c.aD}};align-self:flex-end;max-width:82%;background:#d9fdd3;border-radius:10px;padding:8px 11px"
+                  >
+                    {{c.a}}<span
+                      style="
+                        display: block;
+                        text-align: right;
+                        font-size: 11px;
+                        color: #667781;
+                      "
+                      >{{c.t2}} ✓✓</span
+                    >
+                  </div>
+                  <div
+                    class="rise"
+                    style="display:{{c.oD}};margin-top:auto;align-self:center;font-size:13px;font-weight:600;padding:6px 14px;border-radius:999px;background:#dcfce7;color:#166534"
+                  >
+                    {{c.outcome}}
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+      </section>
+    </x-dc>
+    <script
+      type="text/x-dc"
+      data-dc-script
+      data-props='{"mobile":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":900}}'
+    >
+      class Component extends DCLogic {
+        componentDidMount() {
+          const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          this.setState({ picked: 0, k: reduce ? 3 : 0, reduce: reduce });
+          if (reduce) return;
+          // Each industry plays: question, answer, outcome, short hold, then the next industry. A click stops the tour.
+          this.timer = setInterval(() => {
+            const st = this.state || {};
+            const k = (st.k || 0) + 1;
+            if (k > 7 && !st.held) this.setState({ picked: ((st.picked || 0) + 1) % 8, k: 0 });
+            else this.setState({ k: Math.min(k, 8) });
+          }, 750);
+        }
+        componentWillUnmount() { clearInterval(this.timer); }
+        renderVals() {
+          const picked = (this.state && this.state.picked) || 0;
+          const k = (this.state && this.state.k !== undefined) ? this.state.k : 3;
+          const D = [
+            { name: 'Tour & Travel', moment: '11 PM Goa enquiry, qualified before morning.', icon: 'M3 12l18-8-6 17-3-7-9-2z', biz: 'Sunset Holidays', initials: 'SH', q: 'Manali trip for 2 in Feb, kitna hoga?', a: '6 nights from ₹38,000 for two. Which dates work for you?', outcome: 'Hot lead · sent to Neha', t1: '11:02 PM', t2: '11:02 PM' },
+            { name: 'Real Estate', moment: 'Facebook lead to Saturday site visit.', icon: 'M3 11l9-7 9 7v9H15v-6H9v6H3z', biz: 'Skyline Homes', initials: 'SK', q: '2BHK in Whitefield under 90L?', a: 'Three projects fit. Visit Saturday 11 AM or Sunday 4 PM?', outcome: 'Site visit booked', t1: '8:14 PM', t2: '8:14 PM' },
+            { name: 'Coaching & EdTech', moment: 'NEET parent books a demo class.', icon: 'M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5', biz: 'Apex Academy', initials: 'AA', q: 'NEET 2027 batch ki fees kya hai?', a: '₹1.2L for the year, EMI available. Free demo class tomorrow at 5?', outcome: 'Demo class booked', t1: '9:40 PM', t2: '9:40 PM' },
+            { name: 'Fintech', moment: 'Loan lead pre-checked before the call.', icon: 'M7 4h10M7 8h10M7 4c6 0 6 8 0 8l7 8', biz: 'Kred Finance', initials: 'KF', q: 'Need a 5L personal loan', a: 'Happy to help. Salaried or self-employed, and roughly what monthly income?', outcome: 'Eligible · call at 6 PM', t1: '7:21 PM', t2: '7:21 PM' },
+            { name: 'Healthcare', moment: 'Consult booked while the clinic sleeps.', icon: 'M3 12h4l2-4 3 8 2-4h7', biz: 'CarePlus Clinic', initials: 'CP', q: 'Knee pain for 2 weeks. Ortho available?', a: 'Dr. Rao has 10:30 AM tomorrow. Shall I book it for you?', outcome: 'Appointment booked', t1: '10:52 PM', t2: '10:52 PM' },
+            { name: 'B2B Services', moment: 'Enquiry routed to the right rep.', icon: 'M3 8h18v11H3zM8 8V5h8v3', biz: 'LedgerPro', initials: 'LP', q: 'Need GST filing for 3 entities', a: 'Got it. Monthly or quarterly? I will set up a call with Arjun.', outcome: 'Assigned to Arjun', t1: '4:05 PM', t2: '4:05 PM' },
+            { name: 'Consulting', moment: 'Website visitor to discovery call.', icon: 'M4 5h16v11H9l-5 4z', biz: 'Northstar Advisory', initials: 'NA', q: 'Do you help D2C brands with pricing?', a: 'Yes. Two quick questions, then I will book your discovery call.', outcome: 'Discovery call booked', t1: '1:30 PM', t2: '1:30 PM' },
+            { name: 'Events & Ticketing', moment: 'Group passes sold over chat.', icon: 'M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4zM14 7v10', biz: 'Epic Tickets', initials: 'ET', q: '6 passes for Saturday?', a: '6 GA passes, ₹9,000. Here is your payment link.', outcome: 'Paid · ₹9,000', t1: '6:48 PM', t2: '6:48 PM' }
+          ];
+          const items = D.map((d, i) => {
+            const on = i === picked;
+            return Object.assign({}, d, {
+              pick: () => this.setState({ picked: i, k: this.state && this.state.reduce ? 3 : 0, held: true }),
+              pressed: on ? 'true' : 'false',
+              bg: on ? '#22332e' : '#fff',
+              ring: on ? '0 16px 40px rgba(21,30,28,.18)' : 'inset 0 0 0 1px rgba(34,51,46,.12)',
+              ink: on ? '#fff' : '#22332e',
+              sub: on ? 'rgba(255,255,255,.75)' : 'rgba(34,51,46,.68)',
+              iconBg: on ? 'rgba(143,211,180,.16)' : 'rgba(46,139,106,.12)',
+              iconInk: on ? '#8fd3b4' : '#2e6b57',
+              cardFlex: this.props.mobile ? '0 0 264px' : '0 1 auto',
+              barOp: (this.state && (this.state.held || this.state.reduce)) ? 0 : 1,
+              bar: on ? (Math.min(100, Math.round(((this.state && this.state.k) || 0) / 7 * 100)) + '%') : '0%'
+            });
+          });
+          const cur = D[picked];
+          const v = (n) => k >= n;
+          const mob = !!this.props.mobile;
+          const L = mob
+            ? { mob: true, desk: false, secPad: '64px 20px 72px', h2S: '32px', h2L: '38px', subS: '16px', subL: '24px', gridM: '24px', rowGap: '16px', listStyle: 'display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:4px 20px 8px', panelMax: '100%', panelR: '24px' }
+            : { mob: false, desk: true, secPad: '120px 24px', h2S: '48px', h2L: '56px', subS: '18px', subL: '27px', gridM: '48px', rowGap: '32px', listStyle: 'display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px', panelMax: '420px', panelR: '28px' };
+          return { ...L, items: items, cur: cur, chat: [Object.assign({ key: picked, qD: v(1) ? 'block' : 'none', aD: v(2) ? 'block' : 'none', oD: v(3) ? 'block' : 'none', tD: k === 1 ? 'flex' : 'none' }, cur)], prog: Math.min(100, Math.round(k / 7 * 100)) + '%', progOp: (this.state && (this.state.held || this.state.reduce)) ? 0 : 1 };
+        }
+      }
+    </script>
+  </body>
+</html>

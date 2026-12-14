@@ -1,14 +1,5 @@
-"use client";
-
-import { AnimatePresence, motion } from "motion/react";
 import { useId } from "react";
-import { PlusIcon } from "@/components/icons/PlusIcon";
 import { cn } from "@/lib/cn";
-import {
-  expandTransition,
-  expandVariants,
-  rotateTransition,
-} from "@/lib/animations/motion-presets";
 import type { FaqItemContent } from "./faq.content";
 
 interface FaqAccordionItemProps extends FaqItemContent {
@@ -16,6 +7,7 @@ interface FaqAccordionItemProps extends FaqItemContent {
   readonly onToggle: () => void;
 }
 
+/** One disclosure; the answer stays in the HTML when closed (inert, zero height). */
 export function FaqAccordionItem({
   question,
   answer,
@@ -26,12 +18,7 @@ export function FaqAccordionItem({
   const buttonId = useId();
 
   return (
-    <li
-      className={cn(
-        "overflow-hidden rounded-lg border border-light-grey bg-white transition-[border-color,box-shadow] duration-300 ease-base",
-        isOpen && "border-electric-blue/20 shadow-faq-open",
-      )}
-    >
+    <li className="rounded-card bg-white ring-1 ring-forest/10 ring-inset">
       <h3>
         <button
           id={buttonId}
@@ -39,38 +26,36 @@ export function FaqAccordionItem({
           onClick={onToggle}
           aria-expanded={isOpen}
           aria-controls={panelId}
-          className="flex min-h-12 w-full items-center justify-between p-6 text-left text-lg font-semibold text-core-navy below-md:p-5 below-md:text-base"
+          className="flex min-h-14 w-full cursor-pointer items-center gap-4 rounded-card px-4 py-3.5 text-left text-[16px]/[1.35] font-medium text-forest focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-deep md:min-h-16 md:px-[22px] md:py-[18px] md:text-[18px]/[1.35]"
         >
           {question}
-          <motion.span
-            className="ml-4 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-electric-blue/5 text-electric-blue"
-            animate={{ rotate: isOpen ? 45 : 0 }}
-            transition={rotateTransition}
-          >
-            <PlusIcon />
-          </motion.span>
+          {/* The +/− is drawn by CSS from data-glyph, so the h3's text is the question alone. */}
+          <span
+            aria-hidden="true"
+            data-glyph={isOpen ? "−" : "+"}
+            className={cn(
+              "ml-auto grid size-7 shrink-0 place-items-center rounded-pill text-[18px]/none transition-colors duration-300 ease-base before:content-[attr(data-glyph)] motion-reduce:transition-none",
+              isOpen ? "bg-forest text-white" : "bg-forest/6 text-forest",
+            )}
+          />
         </button>
       </h3>
-
-      <AnimatePresence initial={false}>
-        {isOpen && (
-          <motion.div
-            id={panelId}
-            role="region"
-            aria-labelledby={buttonId}
-            variants={expandVariants}
-            initial="collapsed"
-            animate="expanded"
-            exit="collapsed"
-            transition={expandTransition}
-            className="overflow-hidden"
-          >
-            <p className="px-6 pb-6 text-base leading-[1.6] text-text-grey below-md:px-5 below-md:pb-5">
-              {answer}
-            </p>
-          </motion.div>
+      <div
+        id={panelId}
+        role="region"
+        aria-labelledby={buttonId}
+        inert={!isOpen}
+        className={cn(
+          "grid transition-[grid-template-rows] duration-[350ms] ease-base motion-reduce:transition-none",
+          isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
         )}
-      </AnimatePresence>
+      >
+        <div className="overflow-hidden">
+          <p className="max-w-[640px] px-4 pb-4 text-[15px]/6 text-forest/80 md:px-[22px] md:pb-5 md:text-[16px]/6">
+            {answer}
+          </p>
+        </div>
+      </div>
     </li>
   );
 }

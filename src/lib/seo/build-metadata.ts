@@ -67,5 +67,6 @@ export function buildMetadata(options?: MetadataOptions): Metadata {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#191841",
+  // Copy of --color-ink in theme.css; metadata cannot read CSS vars.
+  themeColor: "#151e1c",
 };

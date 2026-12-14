@@ -3,25 +3,22 @@ import type { Route } from "next";
 /** Any href the site links to: internal routes, same-page anchors or absolute URLs. */
 export type Href = Route;
 
-/** Ids of the on-page sections. Kept identical to the reference site for anchor parity. */
+/** Ids of the on-page sections. */
 export type SectionId =
   | "hero"
-  | "features"
+  | "story"
   | "industries"
-  | "integrations"
-  | "pricing"
+  | "meta-loop"
+  | "why-speed"
   | "faq"
-  | "trial";
+  | "closing-cta";
+
+/** Colour theme of a surface: dark (night) or light (day). */
+export type ThemeName = "night" | "day";
 
 export interface LinkItem {
   readonly label: string;
   readonly href: Href;
-}
-
-export interface LinkGroup {
-  readonly id: string;
-  readonly heading: string;
-  readonly links: readonly LinkItem[];
 }
 
 export type SocialId = "linkedin" | "x" | "youtube" | "facebook";

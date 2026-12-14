@@ -1,69 +1,60 @@
 /*
  * Design tokens. Every colour, radius, shadow and tracking value used on the site
  * is declared here so components never contain raw hex values.
- * Source of truth: Onlyfold brand guidelines + the original site's globals.css.
+ * Source of truth: the forest/sage design system in docs/design-system/.
  */
 @theme {
   /* --- Palette: replace Tailwind's defaults so only brand colours exist --- */
   --color-*: initial;
   --color-white: #ffffff;
-  --color-black: #000000;
   --color-transparent: transparent;
-
-  /* Primary (5) — Foundation, major surfaces, brand identity */
-  --color-core-navy: #191841;
-  --color-electric-blue: #0708ee;
-  --color-agentic-purple: #af4fed;
-  --color-smart-orange: #eb5854;
-  --color-onlyfold-teal: #88e2d2;
-
-  /* Secondary (3) — Use sparingly (≤ 1:2 ratio vs primary) */
-  --color-digital-magenta: #dc3fb6;
-  --color-fusion-gold: #f8a45d;
-  --color-quantum-indigo: #5741dc;
-
-  /* Specialty (5) — For specific accessibility, neutral or functional needs */
-  --color-deep-magenta: #a1378b;
-  --color-dark-blue: #2b4279;
-  --color-aqua-mint: #36d7ac;
-  --color-text-grey: #484b58;
-  --color-light-grey: #e8e8e8;
 
   /* Semantic */
   --color-background: #ffffff;
-  --color-foreground: var(--color-core-navy);
-  --color-surface: #fafafa; /* calculator + FAQ section background */
+  --color-foreground: var(--color-forest);
 
-  /* Section-specific accents */
-  --color-deep-navy: #181847; /* how-it-works gradient end */
-  --color-indigo-vivid: #4c36cf; /* integrations gradient highlight */
-  --color-capi-navy: #07143b; /* integrations outer deep navy */
-  --color-capi-cobalt: #0d3294; /* integrations center cobalt glow */
-  --color-meta-blue: #0081fb; /* Meta brand emblem */
-  --color-meta-blue-dark: #0064e0; /* Meta brand emblem shadow */
-  --color-capi-line: #6da5ff; /* CAPI conduit line */
-  --color-capi-leads-surface: #eef4ff; /* CAPI "Leads" pill background */
-  --color-capi-leads-ink: #1d4ed8; /* CAPI "Leads" pill icon */
-  --color-capi-data-surface: #f4e8ff; /* CAPI "Conversion Data" pill background */
-  --color-capi-data-ink: #6d28a6; /* CAPI "Conversion Data" pill text */
-  --color-midnight: #13112a; /* calculator card */
-  --color-indigo-cta: #5541d7; /* slider fill + calculator CTA */
-  --color-glow-purple: #c00cff; /* industries glow, footer divider end */
-  --color-glow-blue: #0592f9; /* industries glow */
-  --color-line-cyan: #00d2ff; /* footer divider start */
-  --color-line-blue: #3a7bd5; /* footer divider middle */
+  /* Meta's own mark only (never a brand accent) */
+  --color-meta-blue: #0081fb;
+
+  /* Forest/sage brand system (rebrand) */
+  --color-ink: #151e1c;
+  --color-forest: #22332e;
+  --color-forest-panel: #243530;
+  --color-glass: rgb(41 58 50 / 0.8);
+  --color-sage: #8fd3b4;
+  --color-green: #2e8b6a;
+  --color-green-deep: #2e6b57;
+  --color-mist: #f1f3f2;
+  --color-paper: #f5f5f5;
+  --color-line: #e5e5e5;
+  --color-mint: #dcfce7;
+  --color-mint-ink: #166534;
+  --color-forest-sunken: #1b2724;
+  --color-forest-stage: #1a2522; /* hero lead-journey stage */
+  --color-amber: #f2b66d; /* "Hot lead" chip on night */
+  --color-forest-hover: #2f4640;
+  --color-mist-hover: #e6ece9;
+  --color-amber-ink: #8a4f0e; /* amber chip text on day grounds */
 
   /* WhatsApp UI mockup tokens (How It Works conversation visual) */
   --color-wa-header: #075e54;
   --color-wa-green: #25d366;
-  --color-wa-mic: #00a884;
-  --color-wa-action: #027eb5;
   --color-wa-wallpaper: #efeae2;
   --color-wa-bubble-out: #d9fdd3;
-  --color-wa-divider: #e9edef;
-  --color-wa-tick: #53bdeb;
   --color-wa-ink: #111b21;
-  --color-wa-muted: #667781;
+  --color-wa-typing: #8696a0; /* typing-indicator dots */
+  --color-wa-time: #667781; /* message timestamps */
+  --color-phone-frame: #0b0f0e; /* story phone bezel */
+
+  /* Story grounds, one per beat: night steps lighter, beat 4 is day */
+  --color-story-1: #162622;
+  --color-story-2: #1f3630;
+  --color-story-3: #2c4a42;
+  --color-story-4: #dce6e0;
+
+  /* Lead-source tiles drawn inline (website and phone marks) */
+  --color-source-web: #7c3aed;
+  --color-source-call: #3b82f6;
 
   /* --- Radii (replaces Tailwind's scale so rounded-lg = 12px as in the design) --- */
   --radius-*: initial;
@@ -71,33 +62,33 @@
   --radius-md: 8px;
   --radius-lg: 12px;
   --radius-xl: 16px;
-  --radius-2xl: 24px;
   --radius-pill: 9999px;
+  --radius-card: 20px;
+  --radius-card-md: 24px;
+  --radius-card-lg: 28px;
+  /* Story mockups */
+  --radius-icon: 6px;
+  --radius-bubble: 9px;
+  --radius-message: 10px; /* industries chat bubbles */
+  --radius-tile: 14px;
+  --radius-alert: 22px;
+  --radius-screen: 36px;
+  --radius-phone: 44px;
 
   /* --- Shadows, named by use --- */
-  --shadow-nav: 0 4px 20px rgb(0 0 0 / 0.05);
-  --shadow-dropdown: 0 10px 40px rgb(0 0 0 / 0.1);
-  --shadow-video: 0 20px 40px rgb(0 0 0 / 0.1);
-  --shadow-play: 0 4px 20px rgb(0 0 0 / 0.15);
-  --shadow-modal: 0 25px 50px -12px rgb(0 0 0 / 0.5);
-  --shadow-icon-tile: 0 4px 15px rgb(0 0 0 / 0.2);
-  --shadow-card: 0 4px 6px rgb(0 0 0 / 0.02);
-  --shadow-card-hover: 0 12px 24px rgb(0 0 0 / 0.08);
-  --shadow-faq-open: 0 10px 30px rgb(0 0 0 / 0.03);
-  --shadow-calculator: 0 25px 50px -12px rgb(25 24 65 / 0.25);
-  --shadow-slider-thumb: 0 0 5px rgb(0 0 0 / 0.2);
-  --shadow-capi-card: 0 18px 40px rgb(6 14 48 / 0.45);
-  --shadow-capi-pill:
-    0 0 24px rgb(109 165 255 / 0.28), 0 8px 20px rgb(6 14 48 / 0.35);
-  --shadow-capi-bolt:
-    0 0 28px rgb(0 129 251 / 0.6), 0 8px 20px rgb(6 14 48 / 0.4);
-  --shadow-btn-primary: 0 4px 12px rgb(54 215 172 / 0.3);
-  --shadow-btn-white: 0 4px 12px rgb(255 255 255 / 0.2);
-  --shadow-btn-indigo: 0 10px 25px rgb(85 65 215 / 0.4);
-  --shadow-btn-indigo-hover: 0 15px 30px rgb(85 65 215 / 0.5);
-
-  /* --- Breakpoints (md=48rem and lg=64rem defaults match the design's min-width rules) --- */
-  --breakpoint-xs: 30rem;
+  --shadow-stage: 0 40px 80px rgb(0 0 0 / 0.35);
+  --shadow-traveller: 0 6px 20px rgb(0 0 0 / 0.35);
+  --shadow-header-pill: 0 12px 32px -10px rgb(20 36 31 / 0.2);
+  /* Mobile pill over a day ground: soft drop plus a hairline ring (MobileNav board) */
+  --shadow-header-pill-day:
+    0 8px 24px rgb(21 30 28 / 0.1), inset 0 0 0 1px rgb(34 51 46 / 0.08);
+  --shadow-story-card: 0 30px 60px rgb(0 0 0 / 0.35);
+  --shadow-story-card-day: 0 30px 60px rgb(21 30 28 / 0.16);
+  --shadow-story-phone: 0 40px 80px rgb(0 0 0 / 0.4);
+  --shadow-story-alert: 0 12px 30px rgb(0 0 0 / 0.35);
+  /* Industries: the selected card and the chat panel */
+  --shadow-industry-card: 0 16px 40px rgb(21 30 28 / 0.18);
+  --shadow-chat-panel: 0 24px 60px rgb(21 30 28 / 0.12);
 
   /* --- Typography: sizes are Tailwind's defaults; the design relies on line-height: normal --- */
   --text-xs--line-height: normal;
@@ -112,93 +103,53 @@
   --text-6xl--line-height: normal;
   --text-7xl--line-height: normal;
 
-  --tracking-eyebrow: 2px;
-  --tracking-badge: 1.5px;
-  --tracking-footer-heading: 1px;
-  --tracking-headline: -0.02em;
+  /* Forest/sage type scale (size / line-height) */
+  --text-hero: 64px;
+  --text-hero--line-height: 68px;
+  --text-display-sm: 40px;
+  --text-display-sm--line-height: 44px;
+  --text-h2: 48px;
+  --text-h2--line-height: 56px;
+  --text-h2-sm: 32px;
+  --text-h2-sm--line-height: 38px;
+  --text-body-lg: 18px;
+  --text-body-lg--line-height: 26px;
+  --text-body: 16px;
+  --text-body--line-height: 24px;
+  --text-label: 13px;
+  --text-label--line-height: 16px;
+  --text-beat: 40px;
+  --text-beat--line-height: 46px;
+  --text-beat-sm: 30px;
+  --text-beat-sm--line-height: 36px;
+
+  --tracking-display: -0.03em;
+  --tracking-h2: -1.44px;
+  --tracking-label: 0.08em; /* legal pages' document tag */
+  /* Uppercase labels, fixed px as on the boards (12px mobile eyebrows keep 1.04px too) */
+  --tracking-eyebrow: 1.04px;
+  --tracking-eyebrow-wide: 1.4px; /* Industries eyebrow */
+  --tracking-caps: 1px; /* panel labels: Meta compare, why-speed cards, story "Booked" */
+  --tracking-caps-wide: 1.2px; /* hero journey station tags */
+  --tracking-beat: -1.2px;
+  --tracking-lock-clock: -2px;
+  --tracking-stat: -1.6px;
+  --tracking-amount: -0.8px; /* hero journey close amount */
 
   /* CSS `ease` (Tailwind's ease-in-out is a different curve) */
   --ease-base: ease;
+  /* Small eased-out moves (story progress bar, race bars) */
+  --ease-nav: cubic-bezier(0.22, 1, 0.36, 1);
+  /* The header's bar-to-pill morph: a gentle start and a soft landing, so the collapse reads
+     as one continuous move rather than a snap (ease-nav front-loads ~70% of it). */
+  --ease-morph: cubic-bezier(0.45, 0, 0.15, 1);
+}
+
+@theme {
+  /* Client wordmark serif (CLAT PREP.) */
+  --font-serif: Georgia, "Times New Roman", serif;
 }
 
 @theme inline {
-  --font-sans: var(--font-inter), Arial, Helvetica, sans-serif;
-}
-
-:root {
-  /* Gradients are not a Tailwind theme namespace; exposed through @utility rules. */
-
-  /* Master Background Gradients */
-  --gradient-main-dark: linear-gradient(
-    120deg,
-    var(--color-core-navy),
-    var(--color-electric-blue)
-  );
-  --gradient-main-4: linear-gradient(
-    180deg,
-    var(--color-onlyfold-teal) 0%,
-    var(--color-agentic-purple) 33%,
-    var(--color-electric-blue) 66%,
-    var(--color-smart-orange) 100%
-  );
-
-  /* Secondary Gradients (120deg angle per brand guidelines) */
-  --gradient-secondary-1: linear-gradient(
-    120deg,
-    var(--color-electric-blue),
-    var(--color-onlyfold-teal)
-  );
-  --gradient-secondary-2: linear-gradient(
-    120deg,
-    var(--color-electric-blue),
-    var(--color-agentic-purple)
-  );
-  --gradient-secondary-3: linear-gradient(
-    120deg,
-    var(--color-aqua-mint),
-    var(--color-onlyfold-teal)
-  );
-  --gradient-secondary-4: linear-gradient(
-    120deg,
-    var(--color-agentic-purple),
-    var(--color-electric-blue)
-  );
-  --gradient-secondary-6: linear-gradient(
-    120deg,
-    var(--color-electric-blue),
-    var(--color-digital-magenta)
-  );
-  --gradient-secondary-7: linear-gradient(
-    120deg,
-    var(--color-light-grey),
-    var(--color-white)
-  );
-
-  /* Component CTA Gradients */
-  --gradient-cta-premium: linear-gradient(
-    120deg,
-    var(--color-electric-blue),
-    var(--color-core-navy)
-  );
-  --gradient-cta-action: linear-gradient(
-    120deg,
-    var(--color-electric-blue),
-    var(--color-smart-orange)
-  );
-  --gradient-capi-onlyfold: linear-gradient(
-    135deg,
-    var(--color-agentic-purple) 0%,
-    var(--color-quantum-indigo) 52%,
-    var(--color-aqua-mint) 100%
-  );
-
-  /* Legacy aliases for backwards compatibility */
-  --gradient-brand-3: var(--gradient-main-dark);
-  --gradient-brand-4: var(--gradient-main-4);
-  --gradient-text-brand: linear-gradient(
-    90deg,
-    var(--color-onlyfold-teal),
-    var(--color-agentic-purple),
-    var(--color-fusion-gold)
-  );
+  --font-sans: var(--font-dm-sans), Arial, Helvetica, sans-serif;
 }

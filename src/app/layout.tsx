@@ -1,7 +1,7 @@
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { DM_Sans } from "next/font/google";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
 import { env } from "@/config/env";
 import {
@@ -10,11 +10,13 @@ import {
 } from "@/lib/seo/build-metadata";
 import "./globals.css";
 
-const inter = Inter({
+const dmSans = DM_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  // Variable with the optical-size axis, as the design system loads it; static
+  // weights render large headings ~12% wider and break lines differently.
+  axes: ["opsz"],
   display: "swap",
-  variable: "--font-inter",
+  variable: "--font-dm-sans",
 });
 
 export const metadata: Metadata = buildMetadata();
@@ -22,7 +24,7 @@ export const viewport: Viewport = siteViewport;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={inter.variable}>
+    <html lang="en" className={dmSans.variable}>
       <body>
         <SmoothScrollProvider>{children}</SmoothScrollProvider>
         {/* Vercel-hosted scripts; skipped elsewhere so local production runs stay error-free. */}

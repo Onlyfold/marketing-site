@@ -1,44 +1,37 @@
-import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { AmbientGlow } from "./AmbientGlow";
-import { IndustryCard } from "./IndustryCard";
 import { industriesContent } from "./industries.content";
+import { IndustryTour } from "./IndustryTour";
 
+/** Day section: eight industry cards that tour themselves, driving a WhatsApp chat beside them. */
 export function Industries() {
-  const { heading, industries, cta } = industriesContent;
+  const { eyebrow, title, description, pickerLabel, chat, industries } =
+    industriesContent;
 
   return (
     <Section
       id="industries"
-      className="relative overflow-hidden bg-background py-32"
+      theme="day"
+      className="overflow-hidden bg-mist px-6 py-30 text-forest below-md:px-5 below-md:pt-16 below-md:pb-18"
     >
-      <AmbientGlow />
-
-      <Container className="relative z-[2]">
+      <Container className="max-w-[1200px] px-0 md:px-0">
         <SectionHeading
-          eyebrow={heading.eyebrow}
-          title={heading.title}
-          description={heading.description}
-          className="mx-auto mb-20 max-w-[700px]"
-          titleClassName="text-4xl leading-[1.2] text-core-navy below-md:text-3xl"
-          descriptionClassName="text-text-grey"
+          eyebrow={eyebrow}
+          title={title}
+          description={description}
+          tone="day"
+          eyebrowClassName="tracking-eyebrow-wide"
+          titleClassName="max-w-[720px]"
+          descriptionClassName="max-w-[600px] text-body-lg/[27px] below-md:text-body"
         />
-
-        <RevealOnScroll variant="scale-up">
-          <ul className="mx-auto grid max-w-[1000px] grid-cols-4 gap-6 below-lg:grid-cols-3 below-md:grid-cols-2 below-md:gap-4">
-            {industries.map((industry) => (
-              <IndustryCard key={industry.name} {...industry} />
-            ))}
-          </ul>
-        </RevealOnScroll>
-
-        <RevealOnScroll className="mt-16 flex justify-center">
-          <Button variant="outline" href={cta.href} className="px-10">
-            {cta.label}
-          </Button>
+        <RevealOnScroll>
+          <IndustryTour
+            industries={industries}
+            pickerLabel={pickerLabel}
+            chat={chat}
+          />
         </RevealOnScroll>
       </Container>
     </Section>

@@ -1,23 +1,22 @@
 @theme {
-  --animate-marquee: marquee 25s linear infinite;
+  /* Two identical rows sit side by side, so half the track is exactly one row (5 × 208 = 1040px).
+     39s is the board's pace: 0.8px every 30ms, about 26.7px/s. */
+  --animate-marquee: marquee 39s linear infinite;
 
   @keyframes marquee {
-    from {
-      transform: translateX(0);
-    }
     to {
       transform: translateX(-50%);
     }
   }
 }
 
-/* Fades both ends of the marquee so logos glide in and out. */
+/* Fades both ends of the marquee so logos glide in and out (`--fade` is the width of each fade). */
 @utility mask-fade-x {
   mask-image: linear-gradient(
-    to right,
-    rgb(0 0 0 / 0) 0%,
-    rgb(0 0 0 / 1) 10%,
-    rgb(0 0 0 / 1) 90%,
-    rgb(0 0 0 / 0) 100%
+    90deg,
+    transparent,
+    rgb(0 0 0) var(--fade, 12%),
+    rgb(0 0 0) calc(100% - var(--fade, 12%)),
+    transparent
   );
 }

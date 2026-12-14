@@ -1,76 +1,45 @@
 import { siteConfig } from "@/config/site";
-import type { CtaContent, ImageAsset } from "@/types/content";
-import type { LinkGroup } from "@/types/links";
+import type { LinkItem } from "@/types/links";
 
-export const footerLogo: ImageAsset = {
-  src: "/images/footer-logo.svg",
-  alt: "Onlyfold",
-  width: 167,
-  height: 32,
-};
+/** Year is a constant so the footer stays static (no `new Date()` at render). */
+const COPYRIGHT_YEAR = 2026;
+
+export interface FooterLink extends LinkItem {
+  readonly icon?: "whatsapp" | "email";
+}
+
+export interface FooterColumn {
+  readonly id: string;
+  readonly heading: string;
+  readonly links: readonly FooterLink[];
+}
 
 export const footerContent = {
-  tagline: "Turn conversations into closed deals.",
-  cta: {
-    label: "BOOK A FREE DEMO",
-    href: siteConfig.links.demo,
-  } satisfies CtaContent,
-  contact: {
-    phone: {
-      label: siteConfig.contact.phone,
-      href: `tel:${siteConfig.contact.phone}`,
-    },
-    email: {
-      label: siteConfig.contact.email,
-      href: `mailto:${siteConfig.contact.email}`,
-    },
-  },
-  followLabel: "Follow Us:",
-  copyrightOwner: "Onlyfold AI",
-  rightsNotice: "All rights reserved worldwide.",
+  tagline: siteConfig.tagline,
+  badges: ["meta", "whatsapp"],
+  copyright: `© ${COPYRIGHT_YEAR} Onlyfold AI. All rights reserved.`,
+  navLabel: "Footer",
 } as const;
 
-/** Footer link columns. Destinations are placeholders until the pages exist. */
-export const footerLinkGroups: readonly LinkGroup[] = [
+export const footerColumns: readonly FooterColumn[] = [
   {
-    id: "features",
-    heading: "FEATURES",
+    id: "contact",
+    heading: "Contact",
     links: [
-      { label: "Lead Management", href: "#" },
-      { label: "WhatsApp AI Bot", href: "#" },
-      { label: "Broadcast Lists", href: "#" },
-      { label: "Auto Triggers", href: "#" },
+      { label: "Book a demo", href: siteConfig.links.demo, icon: "whatsapp" },
+      {
+        label: siteConfig.contact.email,
+        href: `mailto:${siteConfig.contact.email}`,
+        icon: "email",
+      },
     ],
   },
   {
-    id: "comparisons",
-    heading: "COMPARISONS",
+    id: "legal",
+    heading: "Legal",
     links: [
-      { label: "Onlyfold vs Wati", href: "#" },
-      { label: "Onlyfold vs AISensy", href: "#" },
-    ],
-  },
-  {
-    id: "industries",
-    heading: "INDUSTRIES",
-    links: [
-      { label: "Coaching & EdTech", href: "#" },
-      { label: "Real Estate", href: "#" },
-      { label: "Fintech", href: "#" },
-      { label: "B2B Services", href: "#" },
-      { label: "Events & Ticketing", href: "#" },
-    ],
-  },
-  {
-    id: "company",
-    heading: "COMPANY",
-    links: [
-      { label: "About Us", href: "#" },
-      { label: "Contact Us", href: "#" },
-      { label: "Privacy Policy", href: siteConfig.links.privacy },
-      { label: "Terms of Service", href: siteConfig.links.terms },
-      { label: "Careers", href: "#" },
-      { label: "Blog", href: "#" },
+      { label: "Privacy policy", href: siteConfig.links.privacy },
+      { label: "Terms of service", href: siteConfig.links.terms },
     ],
   },
 ];

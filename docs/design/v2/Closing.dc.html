@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Onlyfold AI: FAQ, closing call to action and footer</title>
+    <script src="./support.js"></script>
+  </head>
+  <body>
+    <x-dc>
+      <helmet>
+        <link
+          href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap"
+          rel="stylesheet"
+        />
+        <style>
+          body {
+            margin: 0;
+            background: #f1f3f2;
+          }
+          a {
+            color: inherit;
+          }
+          a:hover {
+            color: #8fd3b4;
+          }
+          .q:focus-visible {
+            outline: 2px solid #2e6b57;
+            outline-offset: 2px;
+          }
+        </style>
+      </helmet>
+      <div style="font-family: &quot;DM Sans&quot;, sans-serif">
+        <section
+          id="faq"
+          style="background:#f1f3f2;color:#22332e;padding:{{secPad}}"
+        >
+          <div
+            style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:{{faqCols}};gap:{{faqGap}};align-items:start"
+          >
+            <div>
+              <p
+                style="
+                  margin: 0;
+                  font-size: 13px;
+                  letter-spacing: 1.04px;
+                  text-transform: uppercase;
+                  color: #2e6b57;
+                  font-weight: 600;
+                "
+              >
+                FAQ
+              </p>
+              <h2
+                style="margin:12px 0 0;font-size:{{h2S}};line-height:{{h2L}};font-weight:500;letter-spacing:-1.44px"
+              >
+                Questions founders ask.
+              </h2>
+              <p
+                style="
+                  margin: 16px 0 0;
+                  font-size: 17px;
+                  line-height: 25px;
+                  color: rgba(34, 51, 46, 0.8);
+                "
+              >
+                Something else? Ask us on WhatsApp.
+              </p>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 10px">
+              <sc-for list="{{faq}}" as="f" hint-placeholder-count="6">
+                <div
+                  style="
+                    border-radius: 20px;
+                    background: #fff;
+                    box-shadow: inset 0 0 0 1px rgba(34, 51, 46, 0.1);
+                  "
+                >
+                  <h3 style="margin: 0">
+                    <button
+                      type="button"
+                      class="q"
+                      onClick="{{f.toggle}}"
+                      aria-expanded="{{f.exp}}"
+                      style="all:unset;box-sizing:border-box;cursor:pointer;width:100%;min-height:{{f.qH}};padding:{{f.qP}};display:flex;align-items:center;gap:16px;font-size:{{f.qS}};line-height:1.35;font-weight:500;border-radius:20px"
+                    >
+                      {{f.q}}<span
+                        aria-hidden="true"
+                        style="margin-left:auto;flex:none;width:28px;height:28px;border-radius:50%;background:{{f.iconBg}};color:{{f.iconInk}};display:grid;place-items:center;font-size:18px;line-height:1"
+                        >{{f.sign}}</span
+                      >
+                    </button>
+                  </h3>
+                  <sc-if value="{{f.open}}" hint-placeholder-val="{{false}}"
+                    ><div
+                      role="region"
+                      style="padding:{{f.aP}};font-size:{{f.aS}};line-height:24px;color:rgba(34,51,46,.8);max-width:640px"
+                    >
+                      {{f.a}}
+                    </div></sc-if
+                  >
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </section>
+
+        <section
+          style="background:#151e1c;color:#fff;padding:{{ctaPad}};text-align:center;position:relative;overflow:hidden"
+        >
+          <div
+            aria-hidden="true"
+            style="
+              position: absolute;
+              left: 50%;
+              top: -120px;
+              width: 900px;
+              height: 600px;
+              transform: translateX(-50%);
+              background: radial-gradient(
+                closest-side,
+                rgba(143, 211, 180, 0.14),
+                rgba(143, 211, 180, 0)
+              );
+            "
+          ></div>
+          <div style="position: relative; max-width: 760px; margin: 0 auto">
+            <h2
+              style="margin:0;font-size:{{ctaS}};line-height:{{ctaL}};font-weight:500;letter-spacing:-1.2px;text-wrap:balance"
+            >
+              Every lead you don’t close,
+              <span style="color: #8fd3b4">a competitor will.</span>
+            </h2>
+            <p
+              style="margin:20px auto 0;max-width:540px;font-size:{{ctaSubS}};line-height:{{ctaSubL}};text-wrap:balance;color:rgba(255,255,255,.85)"
+            >
+              First to reply. First to follow up. First to close.
+            </p>
+            <div
+              style="margin-top: 36px; display: flex; justify-content: center"
+            >
+              <a
+                href="#demo"
+                style="flex:{{btnFlex}};justify-content:center;height:56px;padding:0 28px;border-radius:999px;background:#fff;color:#22332e;font-weight:600;font-size:17px;display:flex;align-items:center;gap:10px;text-decoration:none"
+                ><svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"
+                    fill="#25d366"
+                  ></path></svg
+                >Book a free demo</a
+              >
+            </div>
+            <p
+              style="
+                margin: 16px 0 0;
+                font-size: 14px;
+                color: rgba(255, 255, 255, 0.62);
+              "
+            >
+              Opens WhatsApp
+            </p>
+          </div>
+        </section>
+
+        <footer style="background:#151e1c;color:#fff;padding:{{footPad}}">
+          <div
+            style="
+              max-width: 1200px;
+              margin: 0 auto;
+              border-top: 1px solid rgba(255, 255, 255, 0.12);
+              padding-top: 56px;
+              display: flex;
+              justify-content: space-between;
+              gap: 40px;
+              flex-wrap: wrap;
+              align-items: flex-start;
+            "
+          >
+            <div
+              style="
+                display: flex;
+                flex-direction: column;
+                gap: 16px;
+                max-width: 420px;
+              "
+            >
+              <img
+                src="/_blob/0a413e0279d5dfc49eaadb1b8cab791e"
+                alt="Onlyfold AI"
+                style="height: 28px; width: auto; align-self: flex-start"
+              />
+              <p
+                style="
+                  margin: 0;
+                  font-size: 20px;
+                  line-height: 28px;
+                  font-weight: 500;
+                "
+              >
+                Your AI sales rep on WhatsApp.
+              </p>
+              <div style="display: flex; gap: 10px; flex-wrap: wrap">
+                <span
+                  style="
+                    height: 34px;
+                    padding: 0 14px 0 10px;
+                    border-radius: 999px;
+                    background: rgba(41, 58, 50, 0.8);
+                    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+                    font-size: 13px;
+                    font-weight: 500;
+                  "
+                  ><svg
+                    width="18"
+                    height="11"
+                    viewBox="0 0 40 24"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M4 19c0-9 4-15 8-15 5 0 8 8 11 12s5 7 8 7c3 0 5-3 5-8 0-6-3-11-7-11-4 0-6 4-9 9"
+                      fill="none"
+                      stroke="#0081fb"
+                      stroke-width="3.4"
+                      stroke-linecap="round"
+                    ></path></svg
+                  >Meta Partner</span
+                >
+                <span
+                  style="
+                    height: 34px;
+                    padding: 0 14px 0 10px;
+                    border-radius: 999px;
+                    background: rgba(41, 58, 50, 0.8);
+                    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+                    font-size: 13px;
+                    font-weight: 500;
+                  "
+                  ><svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"
+                      fill="#25d366"
+                    ></path></svg
+                  >Official WhatsApp Business API</span
+                >
+              </div>
+            </div>
+            <div style="display:flex;gap:{{colGap}};flex-wrap:wrap">
+              <div
+                style="
+                  display: flex;
+                  flex-direction: column;
+                  gap: 12px;
+                  min-width: 150px;
+                "
+              >
+                <span
+                  style="
+                    font-size: 13px;
+                    letter-spacing: 1.04px;
+                    text-transform: uppercase;
+                    color: #8fd3b4;
+                    font-weight: 600;
+                    margin-bottom: 4px;
+                  "
+                  >Contact</span
+                ><a
+                  href="#demo"
+                  style="
+                    font-size: 16px;
+                    color: rgba(255, 255, 255, 0.85);
+                    text-decoration: none;
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+                  "
+                  ><svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"
+                      fill="#25d366"
+                    ></path></svg
+                  >Book a demo</a
+                ><a
+                  href="mailto:support@onlyfold.com"
+                  style="
+                    font-size: 16px;
+                    color: rgba(255, 255, 255, 0.85);
+                    text-decoration: none;
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+                  "
+                  ><svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <rect
+                      x="3"
+                      y="5"
+                      width="18"
+                      height="14"
+                      rx="2.5"
+                      fill="none"
+                      stroke="#8fd3b4"
+                      stroke-width="1.8"
+                    ></rect>
+                    <path
+                      d="M4 7l8 6 8-6"
+                      fill="none"
+                      stroke="#8fd3b4"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    ></path></svg
+                  >support@onlyfold.com</a
+                >
+              </div>
+              <div
+                style="
+                  display: flex;
+                  flex-direction: column;
+                  gap: 12px;
+                  min-width: 150px;
+                "
+              >
+                <span
+                  style="
+                    font-size: 13px;
+                    letter-spacing: 1.04px;
+                    text-transform: uppercase;
+                    color: #8fd3b4;
+                    font-weight: 600;
+                    margin-bottom: 4px;
+                  "
+                  >Legal</span
+                ><a
+                  href="#privacy"
+                  style="
+                    font-size: 16px;
+                    color: rgba(255, 255, 255, 0.85);
+                    text-decoration: none;
+                  "
+                  >Privacy policy</a
+                ><a
+                  href="#terms"
+                  style="
+                    font-size: 16px;
+                    color: rgba(255, 255, 255, 0.85);
+                    text-decoration: none;
+                  "
+                  >Terms of service</a
+                >
+              </div>
+            </div>
+          </div>
+          <div
+            style="
+              max-width: 1200px;
+              margin: 48px auto 0;
+              font-size: 14px;
+              color: rgba(255, 255, 255, 0.62);
+            "
+          >
+            © 2026 Onlyfold AI. All rights reserved.
+          </div>
+        </footer>
+      </div>
+    </x-dc>
+    <script
+      type="text/x-dc"
+      data-dc-script
+      data-props='{"mobile":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":1700}}'
+    >
+      class Component extends DCLogic {
+        renderVals() {
+          const open = (this.state && this.state.open !== undefined) ? this.state.open : 0;
+          const F = [
+            ['Will this get my WhatsApp number banned?', "Onlyfold AI runs on Meta's official WhatsApp Business Platform and follows its messaging rules. Delivery still depends on consent, message quality and your account's standing, so no provider can promise a number is never restricted."],
+            ['How fast does it go live?', 'Usually 12 to 24 hours from kickoff.'],
+            ['Which languages does it speak?', 'English, Hindi and Hinglish. It replies in whichever one your lead writes in.'],
+            ['Do I need technical skills to set it up?', 'No. Our team connects your lead sources, sets up your WhatsApp number and trains the AI on your offers during onboarding.'],
+            ['Will the AI say the wrong thing to my leads?', 'It answers only from the products, prices and FAQs we set up together, inside guardrails you approve. Anything it is unsure about goes to your team.'],
+            ['How is this different from AiSensy, Wati or Meta’s free AI?', 'Those are broadcast and inbox tools. Onlyfold AI runs your sales pipeline: it qualifies, follows up and hands hot leads to your reps.'],
+            ['We already have a CRM. Why Onlyfold AI?', 'Onlyfold sits between your lead sources and your CRM. It does the qualifying and chasing, so only sales-ready leads reach it.']
+          ];
+          const faq = F.map((f, i) => {
+            const on = i === open;
+            return { q: f[0], a: f[1], open: on, exp: on ? 'true' : 'false', sign: on ? '−' : '+', iconBg: on ? '#22332e' : 'rgba(34,51,46,.06)', iconInk: on ? '#fff' : '#22332e', toggle: () => this.setState({ open: on ? -1 : i }) };
+          });
+          const mob = !!this.props.mobile;
+          const L = mob
+            ? { secPad: '64px 20px 72px', faqCols: '1fr', faqGap: '24px', h2S: '32px', h2L: '38px', qH: '56px', qP: '14px 16px', qS: '16px', aP: '0 16px 16px', aS: '15px', ctaPad: '80px 20px 72px', ctaS: '36px', ctaL: '41px', ctaSubS: '17px', ctaSubL: '25px', btnFlex: '1 1 100%', footPad: '0 20px 32px', colGap: '40px' }
+            : { secPad: '120px 24px', faqCols: '4fr 7fr', faqGap: '64px', h2S: '48px', h2L: '54px', qH: '64px', qP: '18px 22px', qS: '18px', aP: '0 22px 20px', aS: '16px', ctaPad: '128px 24px', ctaS: '56px', ctaL: '60px', ctaSubS: '19px', ctaSubL: '28px', btnFlex: '0 0 auto', footPad: '0 24px 40px', colGap: '72px' };
+          faq.forEach(f => Object.assign(f, { qH: L.qH, qP: L.qP, qS: L.qS, aP: L.aP, aS: L.aS }));
+          return { ...L, faq: faq };
+        }
+      }
+    </script>
+  </body>
+</html>

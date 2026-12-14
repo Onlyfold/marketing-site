@@ -1,20 +1,33 @@
 import Link from "next/link";
-import { NavDropdown } from "./NavDropdown";
-import type { NavItem } from "./site-header.types";
+import { cn } from "@/lib/cn";
 import { NAV_LINK_CLASS } from "./nav-link-styles";
+import { headerLabels } from "./site-header.content";
+import type { NavItem } from "./site-header.types";
 
-export function DesktopNav({ items }: { readonly items: readonly NavItem[] }) {
+/**
+ * Section links centred in the bar. Shown from `lg`; fades out (and leaves the tab order)
+ * while the bar is a pill, fading back in after the bar has widened.
+ */
+export function DesktopNav({
+  items,
+  isStuck,
+}: {
+  readonly items: readonly NavItem[];
+  readonly isStuck: boolean;
+}) {
   return (
-    <nav aria-label="Primary" className="hidden items-center gap-8 lg:flex">
-      {items.map((item) =>
-        item.kind === "menu" ? (
-          <NavDropdown key={item.id} {...item} />
-        ) : (
-          <Link key={item.label} href={item.href} className={NAV_LINK_CLASS}>
-            {item.label}
-          </Link>
-        ),
+    <nav
+      aria-label={headerLabels.primaryNav}
+      className={cn(
+        "absolute left-1/2 hidden -translate-x-1/2 gap-1.5 transition-[opacity,visibility] delay-300 duration-400 ease-base lg:flex",
+        isStuck && "invisible opacity-0 delay-0 duration-250",
       )}
+    >
+      {items.map((item) => (
+        <Link key={item.label} href={item.href} className={NAV_LINK_CLASS}>
+          {item.label}
+        </Link>
+      ))}
     </nav>
   );
 }

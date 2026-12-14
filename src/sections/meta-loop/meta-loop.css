@@ -1,0 +1,15 @@
+@theme {
+  /* An event row sliding in when the Meta toggle flips */
+  --animate-meta-in: meta-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  @keyframes meta-in {
+    from {
+      opacity: 0;
+      transform: translateX(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}

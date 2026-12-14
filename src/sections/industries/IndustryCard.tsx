@@ -1,15 +1,80 @@
-import type { IndustryContent } from "./industries.content";
+import { cn } from "@/lib/cn";
+import type { Industry } from "./industries.types";
 
-export function IndustryCard({ name, icon }: IndustryContent) {
+interface IndustryCardProps {
+  readonly industry: Industry;
+  readonly selected: boolean;
+  /** Progress bar width (percent), or `null` when the tour is not running. */
+  readonly progress: number | null;
+  readonly onPick: () => void;
+}
+
+/**
+ * One industry as a toggle button: icon, name and moment. The selected card turns forest and,
+ * while the tour runs, fills a sage bar along its bottom edge.
+ */
+export function IndustryCard({
+  industry,
+  selected,
+  progress,
+  onPick,
+}: IndustryCardProps) {
   return (
-    <li className="flex flex-col items-center gap-4 rounded-xl border border-light-grey bg-white px-6 py-8 text-center shadow-card transition-all duration-300 ease-base hover:-translate-y-[5px] hover:border-electric-blue/10 hover:shadow-card-hover below-xs:px-4 below-xs:py-6">
+    <button
+      type="button"
+      aria-pressed={selected}
+      onClick={onPick}
+      className={cn(
+        "relative flex min-h-24 cursor-pointer items-start gap-3.5 overflow-hidden rounded-card p-[18px] text-left transition-[translate,background-color] duration-250 hover:-translate-y-[3px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-deep below-md:flex-[0_0_264px] below-md:snap-start",
+        selected
+          ? "bg-forest shadow-industry-card"
+          : "bg-white ring-1 ring-forest/12 ring-inset",
+      )}
+    >
       <span
         aria-hidden="true"
-        className="flex h-12 w-12 items-center justify-center rounded-lg bg-electric-blue/5 text-2xl text-electric-blue"
+        className={cn(
+          "grid size-10 flex-none place-items-center rounded-lg",
+          selected ? "bg-sage/16 text-sage" : "bg-green/12 text-green-deep",
+        )}
       >
-        {icon}
+        <svg width="20" height="20" viewBox="0 0 24 24">
+          <path
+            d={industry.icon}
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
       </span>
-      <h3 className="text-base font-semibold text-core-navy">{name}</h3>
-    </li>
+      <span className="flex flex-col gap-1">
+        <span
+          className={cn(
+            "text-[17px] font-semibold",
+            selected ? "text-white" : "text-forest",
+          )}
+        >
+          {industry.name}
+        </span>
+        <span
+          className={cn(
+            "text-sm/5",
+            selected ? "text-white/75" : "text-forest/68",
+          )}
+        >
+          {industry.moment}
+        </span>
+      </span>
+      <span
+        aria-hidden="true"
+        className={cn(
+          "absolute bottom-0 left-0 h-[3px] bg-sage transition-[width] duration-750 ease-linear",
+          progress === null && "opacity-0",
+        )}
+        style={{ width: `${selected ? (progress ?? 0) : 0}%` }}
+      />
+    </button>
   );
 }
