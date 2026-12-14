@@ -6,7 +6,7 @@ export const privacyContent: LegalPageContent = {
   title: "Privacy Policy",
   metaTitle: "Privacy Policy",
   metaDescription:
-    "Learn how Onlyfold AI collects, uses, and protects business and messaging data across Onlyfold's WhatsApp automation and CRM platform.",
+    "Learn how Onlyfold AI collects, uses, and protects business and messaging data across its WhatsApp automation and CRM platform.",
   effectiveDate: "November 5, 2026",
   lastUpdated: "November 5, 2026",
   backLink: {
@@ -14,7 +14,7 @@ export const privacyContent: LegalPageContent = {
     href: siteConfig.links.home,
   },
   operatorNotice:
-    'Onlyfold ("we", "us", or "our") is a conversational AI sales and customer-support platform operated by Onlyfold AI.',
+    'Onlyfold AI ("Onlyfold", "we", "us", or "our") is a conversational AI sales and customer-support platform.',
   internalLegalComment:
     "TODO: Internal legal review to verify exact controller/processor classification under applicable jurisdictions",
   introduction: [
@@ -92,7 +92,7 @@ export const privacyContent: LegalPageContent = {
       heading: "3. Relationship with Meta and the WhatsApp Business Platform",
       paragraphs: [
         "Onlyfold integrates with Meta's official WhatsApp Business Platform (including WhatsApp Business Cloud API and On-Premises API) to transmit and receive business messages.",
-        "Onlyfold is an independent software application developed by Onlyfold AI. We do not represent ourselves as an official Meta 'verified partner' or endorsed 'Tech Provider' unless and until such designation has been formally vetted, approved, and granted by Meta Platforms, Inc.",
+        "Onlyfold AI is an independent software application. We do not represent ourselves as an official Meta 'verified partner' or endorsed 'Tech Provider' unless and until such designation has been formally vetted, approved, and granted by Meta Platforms, Inc.",
         "Customer businesses own, retain, and control their WhatsApp business assets, phone numbers, and end-customer relationships. Each customer business remains solely responsible for:",
       ],
       listItems: [

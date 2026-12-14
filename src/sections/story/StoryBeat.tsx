@@ -189,7 +189,7 @@ export function StoryBeat({ beat, heading, visual }: StoryBeatProps) {
           data-story-visual
           aria-hidden="true"
           className={cn(
-            "flex items-center justify-center lg:h-[600px] story-pin:invisible story-pin:col-start-2 story-pin:row-span-4 story-pin:row-start-1 story-pin:h-[calc(600px*var(--story-fit,1))] story-pin:translate-y-[18px] story-pin:scale-[0.97] story-pin:opacity-0 story-pin:transition-[opacity,translate,scale,visibility] story-pin:duration-500 story-pin-phone:col-start-1 story-pin-phone:row-span-1 story-pin-phone:row-start-3 story-pin-phone:h-full story-pin-phone:min-h-0 story-pin-phone:items-center-safe story-pin-phone:overflow-clip story-pin-phone:data-cropped:mask-fade-bottom",
+            "flex items-center justify-center lg:h-[600px] story-pin:invisible story-pin:col-start-2 story-pin:row-span-4 story-pin:row-start-1 story-pin:h-[calc(600px*var(--story-fit,1))] story-pin:translate-y-[18px] story-pin:scale-[0.97] story-pin:opacity-0 story-pin:transition-[opacity,translate,scale,visibility] story-pin:duration-500 story-pin-phone:col-start-1 story-pin-phone:row-span-1 story-pin-phone:row-start-3 story-pin-phone:h-full story-pin-phone:min-h-0 story-pin-phone:items-center-safe story-pin-phone:data-cropped:overflow-clip story-pin-phone:data-cropped:mask-fade-bottom",
             VISUAL_ON[step],
           )}
         >

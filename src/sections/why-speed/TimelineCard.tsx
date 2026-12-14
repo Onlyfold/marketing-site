@@ -11,7 +11,10 @@ interface TimelineCardProps {
   readonly step: number;
 }
 
-/** One ending of the night: rows that land one by one, then the outcome. */
+/**
+ * One ending of the night: every row shows faded from the start (so the card never sits empty)
+ * and lights up as the race reaches it, then the outcome.
+ */
 export function TimelineCard({
   tone,
   title,
@@ -57,8 +60,8 @@ export function TimelineCard({
             <li
               key={row.time}
               className={cn(
-                "grid grid-cols-[96px_20px_1fr] items-start gap-3 pb-[18px] transition-[opacity,translate] duration-400 motion-reduce:transition-none below-md:grid-cols-[64px_12px_1fr] below-md:gap-2.5",
-                shown ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0",
+                "grid grid-cols-[96px_20px_1fr] items-start gap-3 pb-[18px] transition-opacity duration-400 motion-reduce:transition-none below-md:grid-cols-[64px_12px_1fr] below-md:gap-2.5",
+                shown ? "opacity-100" : "opacity-25",
               )}
             >
               <span
@@ -96,7 +99,7 @@ export function TimelineCard({
         className={cn(
           "mt-1.5 rounded-xl px-4 py-3.5 text-[15px] font-semibold transition-opacity duration-500 motion-reduce:transition-none",
           night ? "bg-mint text-mint-ink" : "bg-forest/5 text-forest/80",
-          outcomeVisible(step) ? "opacity-100" : "opacity-0",
+          outcomeVisible(step) ? "opacity-100" : "opacity-25",
         )}
       >
         {outcome}

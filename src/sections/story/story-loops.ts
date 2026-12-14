@@ -4,7 +4,7 @@
  * and as the server's first render.
  */
 
-/** Beat 2: one tick every 800ms; typing, five messages, chips, a ~3s hold, restart. */
+/** Beat 2: one tick every 800ms; first message, typing, four more, chips, a ~4s hold, restart. */
 export const CHAT_LOOP = { ticks: 11, intervalMs: 800 } as const;
 
 /** Beat 3: one tick every 650ms; drop in, buzz, ring, call, clear, restart. */
@@ -34,7 +34,7 @@ export function captureSyncDelay(fields: number): number {
 }
 
 /** First tick at which the "Hot lead" and "Qualified" chips show. */
-const CHIPS_FROM = 7;
+const CHIPS_FROM = 6;
 
 /** Sideways offset (px) of the buzzing notification, by tick; it rests at 0 after. */
 const BUZZ_PX = [0, 0, -4, 4, -2, 0] as const;
@@ -47,7 +47,10 @@ export interface ChatFrame {
   readonly chips: boolean;
 }
 
-/** The chat at `tick`: tick 0 is empty, then typing, then one message per tick. */
+/**
+ * The chat at `tick`: Rohan's opening message is always there (he wrote first, from the ad),
+ * then typing, then one message per tick.
+ */
 export function chatFrame(
   tick: number | null,
   messages: readonly { readonly from: "in" | "out" }[],
@@ -55,7 +58,7 @@ export function chatFrame(
   const total = messages.length;
   if (tick === null) return { shown: total, typing: null, chips: true };
 
-  const shown = Math.max(0, Math.min(total, tick - 1));
+  const shown = Math.min(total, Math.max(1, tick));
   const typing = tick >= 1 ? (messages[shown]?.from ?? null) : null;
   return { shown, typing, chips: tick >= CHIPS_FROM };
 }

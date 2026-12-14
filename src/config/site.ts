@@ -3,7 +3,8 @@ import { env } from "./env";
 import { whatsAppChatUrl } from "./whatsapp-chat-url";
 
 const contact = {
-  phone: "+917209609521",
+  /** Onlyfold AI's official WhatsApp number: every demo CTA opens a chat with it. */
+  phone: "+15558668845",
   email: "support@onlyfold.com",
 } as const;
 
@@ -25,7 +26,8 @@ export const siteConfig = {
 
   /**
    * Shared destinations used by CTAs across sections.
-   * `demo` is the WhatsApp click-to-chat link every "Book a demo" CTA uses.
+   * `demo` is the WhatsApp click-to-chat link every "Book a demo" CTA (and "Get my leak
+   * report") uses.
    */
   links: {
     home: "/",

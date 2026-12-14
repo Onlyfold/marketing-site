@@ -11,5 +11,4 @@ export const closingCtaContent = {
     label: "Book a free demo",
     href: siteConfig.links.demo,
   } satisfies CtaContent,
-  micro: "Opens WhatsApp",
 } as const;

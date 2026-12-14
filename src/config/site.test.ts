@@ -18,9 +18,10 @@ describe("siteConfig", () => {
     expect(organizationSchema().name).toBe("Onlyfold AI");
     expect(softwareApplicationSchema().name).toBe("Onlyfold AI");
   });
-  it("sends every demo CTA to WhatsApp chat", () => {
+  it("sends every demo CTA to the official WhatsApp number", () => {
+    expect(siteConfig.contact.phone).toBe("+15558668845");
     expect(siteConfig.links.demo).toBe(
-      "https://wa.me/917209609521?text=I'd%20like%20a%20demo%20of%20Onlyfold%20AI",
+      "https://wa.me/15558668845?text=I'd%20like%20a%20demo%20of%20Onlyfold%20AI",
     );
   });
   it("never spells the brand OnlyFold", () => {

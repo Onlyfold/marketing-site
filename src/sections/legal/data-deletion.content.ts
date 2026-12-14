@@ -6,7 +6,7 @@ export const dataDeletionContent: LegalPageContent = {
   title: "User Data Deletion Instructions",
   metaTitle: "Data Deletion Instructions",
   metaDescription:
-    "Step-by-step instructions on how to request the deletion or anonymization of your data from Onlyfold's WhatsApp automation system.",
+    "Step-by-step instructions on how to request the deletion or anonymization of your data from Onlyfold AI's WhatsApp automation system.",
   effectiveDate: "November 5, 2026",
   lastUpdated: "November 5, 2026",
   backLink: {
@@ -14,7 +14,7 @@ export const dataDeletionContent: LegalPageContent = {
     href: siteConfig.links.home,
   },
   operatorNotice:
-    "Onlyfold provides transparent mechanisms for users, customers, and data subjects to request the permanent deletion or anonymization of personal and business data processed through our systems.",
+    'Onlyfold AI ("Onlyfold", "we", "us", or "our") provides transparent mechanisms for users, customers, and data subjects to request the permanent deletion or anonymization of personal and business data processed through our systems.',
   introduction: [
     "In accordance with Meta Platform policies, applicable data privacy regulations, and our commitment to user rights, you may request the deletion of data associated with your interactions with Onlyfold.",
     "Below are the documented, verified instructions for submitting a data deletion request.",
