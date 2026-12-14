@@ -6,7 +6,7 @@ import { Section } from "@/components/ui/Section";
 import { closingCtaContent } from "./closing-cta.content";
 
 export function ClosingCta() {
-  const { title, body, cta, micro } = closingCtaContent;
+  const { title, body, cta } = closingCtaContent;
 
   return (
     <Section
@@ -37,7 +37,6 @@ export function ClosingCta() {
               {cta.label}
             </Button>
           </div>
-          <p className="mt-4 text-[14px] text-white/62">{micro}</p>
         </RevealOnScroll>
       </Container>
     </Section>
