@@ -58,9 +58,14 @@ export function buildMetadata(options?: MetadataOptions): Metadata {
           },
         }
       : { index: false, follow: false },
-    ...(env.googleSiteVerification
-      ? { verification: { google: env.googleSiteVerification } }
-      : {}),
+    verification: {
+      ...(env.googleSiteVerification
+        ? { google: env.googleSiteVerification }
+        : {}),
+      ...(env.bingSiteVerification
+        ? { other: { "msvalidate.01": env.bingSiteVerification } }
+        : {}),
+    },
   };
 }
 

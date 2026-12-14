@@ -4,6 +4,7 @@ import type { Metadata, Viewport } from "next";
 import { DM_Sans } from "next/font/google";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
 import { env } from "@/config/env";
+import { siteConfig } from "@/config/site";
 import {
   buildMetadata,
   viewport as siteViewport,
@@ -24,7 +25,7 @@ export const viewport: Viewport = siteViewport;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={dmSans.variable}>
+    <html lang={siteConfig.language} className={dmSans.variable}>
       <body>
         <SmoothScrollProvider>{children}</SmoothScrollProvider>
         {/* Vercel-hosted scripts; skipped elsewhere so local production runs stay error-free. */}

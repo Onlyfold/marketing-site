@@ -20,9 +20,26 @@ export const siteConfig = {
   tagline: "Your AI sales rep on WhatsApp.",
   description:
     "Your AI sales rep on WhatsApp. It replies in seconds, qualifies in minutes and follows up until they buy, so your team only talks to buyers.",
-  locale: "en_US",
+  /** Open Graph locale and BCP 47 language: the site is written for India. */
+  locale: "en_IN",
+  language: "en-IN",
 
   contact,
+
+  /**
+   * Plain facts about the company and product for search engines and AI assistants
+   * (Organization JSON-LD and /llms.txt). Keep every line true to what the page says.
+   */
+  about: {
+    summary:
+      "Onlyfold AI is an AI sales and customer-support system on Meta's official WhatsApp Business Platform for businesses that sell in chat. It replies to every new lead in seconds, qualifies them in about two minutes, follows up until they buy and hands sales-ready leads to the team with a summary.",
+    audience:
+      "Teams that get leads from Meta ads, Google, JustDial or their website and close them on WhatsApp, mainly in India.",
+    languages: ["English", "Hindi", "Hinglish"],
+    areaServed: { code: "IN", name: "India" },
+    setup:
+      "Done for you: the Onlyfold team connects lead sources, sets up the WhatsApp number and trains the AI on your offers. Usually live 12 to 24 hours from kickoff.",
+  },
 
   /**
    * Shared destinations used by CTAs across sections.

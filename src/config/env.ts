@@ -25,4 +25,6 @@ export const env = {
     !process.env.VERCEL_ENV || process.env.VERCEL_ENV === "production",
   /** Google Search Console ownership token; omitted from the page when unset. */
   googleSiteVerification: process.env.GOOGLE_SITE_VERIFICATION,
+  /** Bing Webmaster Tools token (Bing also feeds ChatGPT search); omitted when unset. */
+  bingSiteVerification: process.env.BING_SITE_VERIFICATION,
 } as const;

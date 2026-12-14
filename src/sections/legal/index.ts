@@ -9,3 +9,4 @@ export type {
   LegalSubSection,
   LegalContactNotice,
 } from "./legal.types";
+export { parseLegalDate } from "./legal-date";
