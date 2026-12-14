@@ -33,7 +33,9 @@ export function IndustryChat({ industry, stage, labels }: IndustryChatProps) {
           </span>
         </div>
 
-        <div className="flex min-h-[300px] flex-col gap-2.5 bg-wa-wallpaper p-[18px] text-[15px]/[21px] text-wa-ink">
+        {/* Holds the finished chat's height from the start, so the page below never jumps as
+            messages arrive; on phones that is the longest industry's chat (264px at 320px). */}
+        <div className="flex min-h-[300px] flex-col gap-2.5 bg-wa-wallpaper p-[18px] text-[15px]/[21px] text-wa-ink below-md:min-h-[264px]">
           {stage.question && (
             <div className={cn(BUBBLE, "self-start bg-white")}>
               {industry.question}
