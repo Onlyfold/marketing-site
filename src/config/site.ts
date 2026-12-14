@@ -26,17 +26,12 @@ export const siteConfig = {
 
   /**
    * Shared destinations used by CTAs across sections.
-   * `demo` is the WhatsApp click-to-chat link every "Book a demo" CTA uses; `leakReport` opens
-   * the same chat for the "Get my leak report" offer. Each pre-fills the visitor's first
-   * message, written as the buyer would say it, so sending it is one tap.
+   * `demo` is the WhatsApp click-to-chat link every "Book a demo" CTA (and "Get my leak
+   * report") uses.
    */
   links: {
     home: "/",
     demo: whatsAppChatUrl(contact.phone, "I'd like a demo of Onlyfold AI"),
-    leakReport: whatsAppChatUrl(
-      contact.phone,
-      "Hi! I'd like my free leak report: how many leads we lose after 7 PM.",
-    ),
     story: "#story",
     industries: "#industries",
     metaLoop: "#meta-loop",

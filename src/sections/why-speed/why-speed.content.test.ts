@@ -25,9 +25,9 @@ describe("why-speed content", () => {
       expect(Object.keys(stat)).toEqual(["value", "text"]);
   });
 
-  it("links the leak report to its own WhatsApp message", () => {
+  it("links the leak report to the WhatsApp demo", () => {
     expect(cta.label).toBe("Get my leak report");
-    expect(cta.href).toBe(siteConfig.links.leakReport);
+    expect(cta.href).toBe(siteConfig.links.demo);
   });
 
   it("tells one Tuesday night in four rows per ending", () => {

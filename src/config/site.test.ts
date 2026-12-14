@@ -20,9 +20,6 @@ describe("siteConfig", () => {
   });
   it("sends every demo CTA to the official WhatsApp number", () => {
     expect(siteConfig.contact.phone).toBe("+15558668845");
-    for (const link of [siteConfig.links.demo, siteConfig.links.leakReport]) {
-      expect(link.startsWith("https://wa.me/15558668845?text=")).toBe(true);
-    }
     expect(siteConfig.links.demo).toBe(
       "https://wa.me/15558668845?text=I'd%20like%20a%20demo%20of%20Onlyfold%20AI",
     );
