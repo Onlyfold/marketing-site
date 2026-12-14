@@ -37,7 +37,12 @@ const VISUAL_SIZE: Record<StoryStep, readonly [number, number]> = {
 };
 /** The phones' full height, to tell whether the narrow stage crops them. */
 const PHONE_HEIGHT = 600;
-/** Vertical room kept for the header pill and breathing space around the visual. */
+/**
+ * Vertical room kept for the header pill and breathing space around the visual (80px each
+ * side). Where the screen has more to spare, the wide stage's bottom padding (up to 80px) lifts
+ * the content up to 40px above centre, so less dark space shows above it as the story scrolls
+ * in under the logo strip; its top never comes nearer than 80px to the screen top.
+ */
 const HEADER_ROOM = 160;
 
 const REDUCED = "(prefers-reduced-motion: reduce)";
@@ -272,7 +277,7 @@ export function StoryScroller({ children }: { readonly children: ReactNode }) {
       ref={stage}
       data-beat={beat}
       data-ground={ground}
-      className="group/story relative story-pin:flex story-pin:h-svh story-pin:items-center story-pin:overflow-hidden story-pin:bg-ink story-pin:transition-colors story-pin:duration-450 story-pin:data-[ground=1]:bg-story-1 story-pin:data-[ground=2]:bg-story-2 story-pin:data-[ground=3]:bg-story-3 story-pin:data-[ground=4]:bg-story-4 story-pin-phone:items-stretch"
+      className="group/story relative story-pin:flex story-pin:h-svh story-pin:items-center story-pin:overflow-hidden story-pin:bg-ink story-pin:transition-colors story-pin:duration-450 story-pin:data-[ground=1]:bg-story-1 story-pin:data-[ground=2]:bg-story-2 story-pin:data-[ground=3]:bg-story-3 story-pin:data-[ground=4]:bg-story-4 story-pin:lg:pb-[clamp(0px,calc(100svh-760px),80px)] story-pin-phone:items-stretch"
     >
       {/* Pinned only: one glow that drifts and turns green with the ground. */}
       <div

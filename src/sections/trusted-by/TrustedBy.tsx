@@ -8,7 +8,7 @@ export function TrustedBy() {
     <section
       aria-label={trustedByContent.regionLabel}
       data-header-theme="night"
-      className="flex flex-col items-center gap-10 bg-ink px-5 py-22.5 below-md:gap-7 below-md:px-0 below-md:pt-14 below-md:pb-16"
+      className="flex flex-col items-center gap-10 bg-ink px-5 pt-22.5 pb-14 below-md:gap-7 below-md:px-0 below-md:pt-14 below-md:pb-16"
     >
       <Eyebrow className="text-center leading-[19px] below-md:text-xs">
         {trustedByContent.label}
