@@ -32,10 +32,7 @@ export const siteConfig = {
    */
   links: {
     home: "/",
-    demo: whatsAppChatUrl(
-      contact.phone,
-      "Hi! I'd like a free demo of Onlyfold AI. Show me how it replies to my leads on WhatsApp.",
-    ),
+    demo: whatsAppChatUrl(contact.phone, "I'd like a demo of Onlyfold AI"),
     leakReport: whatsAppChatUrl(
       contact.phone,
       "Hi! I'd like my free leak report: how many leads we lose after 7 PM.",

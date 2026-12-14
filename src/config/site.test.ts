@@ -23,7 +23,9 @@ describe("siteConfig", () => {
     for (const link of [siteConfig.links.demo, siteConfig.links.leakReport]) {
       expect(link.startsWith("https://wa.me/15558668845?text=")).toBe(true);
     }
-    expect(siteConfig.links.demo).toContain("free%20demo%20of%20Onlyfold%20AI");
+    expect(siteConfig.links.demo).toBe(
+      "https://wa.me/15558668845?text=I'd%20like%20a%20demo%20of%20Onlyfold%20AI",
+    );
   });
   it("never spells the brand OnlyFold", () => {
     expect(JSON.stringify(siteConfig)).not.toContain("OnlyFold");
