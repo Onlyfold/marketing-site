@@ -12,8 +12,24 @@ export default function manifest(): MetadataRoute.Manifest {
     // Copy of --color-ink in theme.css; metadata cannot read CSS vars.
     theme_color: "#151e1c",
     icons: [
-      { src: "/icon.ico", sizes: "16x16 32x32 48x48", type: "image/x-icon" },
-      { src: "/apple-icon", sizes: "180x180", type: "image/png" },
+      { src: "/favicon.ico", sizes: "16x16 32x32 48x48", type: "image/x-icon" },
+      { src: "/icon.svg", sizes: "any", type: "image/svg+xml" },
+      {
+        src: "/images/brand/onlyfold-icon-192.png",
+        sizes: "192x192",
+        type: "image/png",
+      },
+      {
+        src: "/images/brand/onlyfold-icon-512.png",
+        sizes: "512x512",
+        type: "image/png",
+      },
+      {
+        src: "/images/brand/onlyfold-icon-maskable-512.png",
+        sizes: "512x512",
+        type: "image/png",
+        purpose: "maskable",
+      },
     ],
   };
 }
