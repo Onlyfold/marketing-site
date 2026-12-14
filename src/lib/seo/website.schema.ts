@@ -8,7 +8,7 @@ export function websiteSchema(): JsonLdNode {
     "@id": schemaIds.website,
     name: siteConfig.name,
     url: siteConfig.url,
-    inLanguage: "en",
+    inLanguage: siteConfig.language,
     publisher: { "@type": "Organization", "@id": schemaIds.organization },
   };
 }
@@ -20,7 +20,7 @@ export function webPageSchema(): JsonLdNode {
     url: siteConfig.url,
     name: siteConfig.title,
     description: siteConfig.description,
-    inLanguage: "en",
+    inLanguage: siteConfig.language,
     isPartOf: { "@type": "WebSite", "@id": schemaIds.website },
     about: { "@type": "SoftwareApplication", "@id": schemaIds.software },
     primaryImageOfPage: {

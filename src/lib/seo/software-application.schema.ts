@@ -7,9 +7,11 @@ export function softwareApplicationSchema(): JsonLdNode {
     "@type": "SoftwareApplication",
     "@id": schemaIds.software,
     name: siteConfig.name,
-    description: siteConfig.description,
+    description: siteConfig.about.summary,
     applicationCategory: "BusinessApplication",
+    applicationSubCategory: "AI sales assistant on WhatsApp",
     operatingSystem: "Web",
+    inLanguage: siteConfig.about.languages,
     url: siteConfig.url,
     publisher: { "@type": "Organization", "@id": schemaIds.organization },
   };

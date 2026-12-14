@@ -177,7 +177,7 @@ section, `<h3>` inside.
 ## SEO
 
 - Metadata: `src/lib/seo/build-metadata.ts` from `siteConfig` (canonical, OG, Twitter, robots
-  directives, Search Console verification). Route files in `src/app/` generate the OG/Twitter
+  directives, Google and Bing verification, `en-IN`). Route files in `src/app/` generate the OG/Twitter
   images (1200×630, DM Sans fetched from Google Fonts at build, falls back to the default font),
   manifest, robots and sitemap. The favicon, `icon.svg`, `apple-icon.png` and the manifest PNGs are
   static exports of the design system's **Avatars and app icons** group (sage mark on ink); replace
@@ -186,6 +186,13 @@ section, `<h3>` inside.
   `SoftwareApplication` from `src/lib/seo/`, plus the section-owned `faq.schema.ts`,
   which reads the same content the page renders. Shared descriptions come from `siteConfig`, so
   schema can never drift from copy.
+- `siteConfig.about` holds the plain company facts (summary, audience, languages, India, setup)
+  that the Organization/SoftwareApplication JSON-LD and `/llms.txt` read. `/llms.txt`
+  (`src/app/llms.txt/route.ts`, built by `src/lib/seo/llms-txt.ts`) is the brief for AI assistants:
+  facts, industries and the FAQ, from the same content the page renders. Change the facts there,
+  never in the route.
+- Sitemap: the home page has no `lastModified` (a build time would claim a change on every
+  deploy); legal pages use their printed "Last Updated" date.
 - Previews are `noindex` + `Disallow: /` automatically (`VERCEL_ENV !== "production"`).
 - `next/image`: use `preload` (not the deprecated `priority`) and a real `sizes`; keep source
   PNGs unchanged — the optimizer serves AVIF/WebP.
@@ -196,6 +203,7 @@ section, `<h3>` inside.
 | ------------------------------------------------------- | ----------------- | ------------------------------------------------------------------- |
 | `NEXT_PUBLIC_SITE_URL`                                  | Vercel production | Canonical origin for metadata, sitemap, JSON-LD (no trailing slash) |
 | `GOOGLE_SITE_VERIFICATION`                              | Vercel production | Optional Search Console token                                       |
+| `BING_SITE_VERIFICATION`                                | Vercel production | Optional Bing Webmaster Tools token (`msvalidate.01`)               |
 | `VERCEL`, `VERCEL_ENV`, `VERCEL_PROJECT_PRODUCTION_URL` | set by Vercel     | Analytics gating, preview `noindex`, URL fallback                   |
 
 Vercel preset **Next.js**, no `vercel.json`, no custom build settings. `www` ↔ apex redirect is
