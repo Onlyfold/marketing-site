@@ -37,7 +37,7 @@ describe("story content", () => {
     expect(alertContent.clock).toBe("9:06");
     expect(alert?.outcome).toContain("9:30 PM");
     expect(alertContent.summary).toContain("9:30 PM");
-    expect(followup?.time).toBe("Wed → Fri");
+    expect(followup?.time).toBe("Tue, 9:32 PM");
     expect(followup?.outcome).toBe("Booked: Goa, 4 nights, ₹48,000.");
   });
 

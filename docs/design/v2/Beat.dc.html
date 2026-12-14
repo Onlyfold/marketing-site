@@ -991,7 +991,7 @@
             1: { bg: '#162622', fg: '#fff', acc: '#8fd3b4', accSoft: 'rgba(143,211,180,.14)', glow: '#8fd3b4', glowLeft: '550px', time: 'Tue, 9:02 PM', title: '9 PM. Rohan taps your ad.', body: 'Every lead, from every source, gets a WhatsApp reply in seconds.', outcome: 'Replied in 3 seconds.' },
             2: { bg: '#1f3630', fg: '#fff', acc: '#8fd3b4', accSoft: 'rgba(143,211,180,.14)', glow: '#8fd3b4', glowLeft: '568px', time: 'Tue, 9:04 PM', title: 'Qualified like your best rep would.', body: 'Budget, dates, group size. In English, Hindi or Hinglish.', outcome: 'Qualified in 2 minutes.' },
             3: { bg: '#2c4a42', fg: '#fff', acc: '#8fd3b4', accSoft: 'rgba(143,211,180,.16)', glow: '#8fd3b4', glowLeft: '488px', time: 'Tue, 9:06 PM', title: 'Your rep gets buyers, not noise.', body: 'A hot-lead alert with a summary and the best time to call.', outcome: 'Called back by 9:30 PM.' },
-            4: { bg: '#dce6e0', fg: '#22332e', acc: '#2e6b57', accSoft: 'rgba(46,139,106,.12)', glow: '#2e8b6a', glowLeft: '520px', time: 'Wed → Fri', title: 'Followed up until he pays.', body: 'Nudges, reminders, the payment link. On time, every time.', outcome: 'Booked: Goa, 4 nights, ₹48,000.' }
+            4: { bg: '#dce6e0', fg: '#22332e', acc: '#2e6b57', accSoft: 'rgba(46,139,106,.12)', glow: '#2e8b6a', glowLeft: '520px', time: 'Tue, 9:32 PM', title: 'Paid before he puts his phone down.', body: 'Itinerary, a nudge, Neha’s call, the payment link. All in 30 minutes.', outcome: 'Booked: Goa, 4 nights, ₹48,000.' }
           };
           const t = T[n] || T[1];
           const dots = [1, 2, 3, 4].map(i => ({ w: i === n ? '40px' : '16px', c: i <= n ? t.acc : (n === 4 ? 'rgba(34,51,46,.2)' : 'rgba(255,255,255,.2)') }));
@@ -1000,9 +1000,9 @@
           const fields = [['Budget', '₹45–50K'], ['Travellers', '4 adults'], ['Dates', '24–28 Jan'], ['Language', 'Hinglish']].map((f, i) => ({ k: f[0], v: f[1], d: 's' + (i + 2) }));
           const steps = [
             { title: 'Itinerary + brochure sent', when: 'Tue · 9:05 PM', chip: 'Read', d: 's1' },
-            { title: 'Nudge: “Your dates are still free”', when: 'Wed · 10:00 AM', chip: 'Replied', d: 's2' },
-            { title: 'Neha called Rohan back', when: 'Thu · 6:30 PM', chip: 'Done', d: 's3' },
-            { title: 'Payment link sent', when: 'Fri · 11:00 AM', chip: 'Paid', d: 's4' }
+            { title: 'Nudge: “Your dates are still free”', when: 'Tue · 9:15 PM', chip: 'Replied', d: 's2' },
+            { title: 'Neha called Rohan back', when: 'Tue · 9:28 PM', chip: 'Done', d: 's3' },
+            { title: 'Payment link sent', when: 'Tue · 9:31 PM', chip: 'Paid', d: 's4' }
           ];
           const tk = (this.state && this.state.t !== undefined) ? this.state.t : 99;
           const done = tk >= 99;
