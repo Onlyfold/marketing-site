@@ -51,17 +51,6 @@ export const whySpeedContent = {
       },
     ] satisfies readonly TimelineRow[],
     outcome: "Lead lost. Ad money spent anyway.",
-    /** Phones: both endings side by side, so each line is cut to fit half the screen. */
-    compact: {
-      title: "Your team",
-      rows: [
-        { time: "9:02 PM", text: "Rohan asks “price?”" },
-        { time: "9:10 PM", text: "Asks two rival agents", tone: "bad" },
-        { time: "9:15 PM", text: "A rival quotes first", tone: "bad" },
-        { time: "Wed 11:30 AM", text: "“Already booked”", tone: "bad" },
-      ] satisfies readonly TimelineRow[],
-      outcome: "Lead lost",
-    },
   },
   withOnlyfold: {
     title: "With Onlyfold AI",
@@ -79,16 +68,6 @@ export const whySpeedContent = {
       },
     ] satisfies readonly TimelineRow[],
     outcome: "Booked: Goa, 4 nights, ₹48,000.",
-    compact: {
-      title: "Onlyfold AI",
-      rows: [
-        { time: "9:02 PM", text: "Replied in 3 seconds" },
-        { time: "9:04 PM", text: "Budget and dates confirmed" },
-        { time: "9:06 PM", text: "Neha gets the hot lead" },
-        { time: "9:30 PM", text: "Payment link sent" },
-      ] satisfies readonly TimelineRow[],
-      outcome: "Booked: ₹48,000",
-    },
   },
   /*
    * Study sources (kept here, not on the page):

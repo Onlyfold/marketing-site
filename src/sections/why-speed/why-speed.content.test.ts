@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { siteConfig } from "@/config/site";
 import { whySpeedContent } from "./why-speed.content";
-import type { TimelineRow } from "./why-speed.types";
 
 const { heading, stats, cta, without, withOnlyfold, race } = whySpeedContent;
 
@@ -36,19 +35,5 @@ describe("why-speed content", () => {
     expect(withOnlyfold.rows).toHaveLength(4);
     expect(withOnlyfold.rows[0]?.time).toBe("Tue 9:02 PM");
     expect(race.slowLabels).toHaveLength(8);
-  });
-
-  it("keeps the phone versions in step with the full timelines", () => {
-    for (const ending of [without, withOnlyfold]) {
-      const rows: readonly TimelineRow[] = ending.rows;
-      const compact: readonly TimelineRow[] = ending.compact.rows;
-      expect(compact).toHaveLength(rows.length);
-      compact.forEach((row, index) => {
-        const full = rows[index];
-        // Same moment (the phone drops the weekday only on the first night) and same tone.
-        expect(full?.time.endsWith(row.time)).toBe(true);
-        expect(row.tone ?? "neutral").toBe(full?.tone ?? "neutral");
-      });
-    }
   });
 });

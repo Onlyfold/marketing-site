@@ -15,7 +15,6 @@ import {
   stepAtTick,
 } from "./speed-race";
 import { TimelineCard } from "./TimelineCard";
-import { TwoEndings } from "./TwoEndings";
 import type { whySpeedContent } from "./why-speed.content";
 
 interface SpeedRaceProps {
@@ -62,7 +61,7 @@ export function SpeedRace({ race, without, withOnlyfold }: SpeedRaceProps) {
     <div ref={ref} {...handlers}>
       <div
         aria-hidden="true"
-        className="mt-11 grid grid-cols-[150px_1fr_120px] items-center gap-x-[18px] gap-y-3.5 rounded-card bg-white px-6 py-5 ring-1 ring-forest/10 ring-inset below-md:mt-7 below-md:grid-cols-[84px_1fr_56px] below-md:gap-x-2.5 below-md:gap-y-3 below-md:rounded-card-md below-md:px-3.5 below-md:py-3.5"
+        className="mt-11 grid grid-cols-[150px_1fr_120px] items-center gap-x-[18px] gap-y-3.5 rounded-card bg-white px-6 py-5 ring-1 ring-forest/10 ring-inset below-md:grid-cols-[84px_1fr_56px] below-md:gap-x-2.5 below-md:p-4"
       >
         <span className="text-sm font-semibold text-forest/80">
           {race.slowName}
@@ -95,18 +94,9 @@ export function SpeedRace({ race, without, withOnlyfold }: SpeedRaceProps) {
         </span>
       </div>
 
-      {/* Two full cards from `md`; on phones the short side-by-side version, so the race and
-          both endings fit on one screen. */}
-      <div className="mt-5 grid grid-cols-2 gap-5 below-md:hidden">
+      <div className="mt-5 grid grid-cols-2 gap-5 below-md:mt-3.5 below-md:grid-cols-1 below-md:gap-3.5">
         <TimelineCard tone="without" {...without} step={shown} />
         <TimelineCard tone="with" {...withOnlyfold} step={shown} />
-      </div>
-      <div className="mt-2.5 hidden below-md:block">
-        <TwoEndings
-          without={without.compact}
-          withOnlyfold={withOnlyfold.compact}
-          step={shown}
-        />
       </div>
     </div>
   );
