@@ -8,13 +8,13 @@ export const logoContent: Record<
 > = {
   night: {
     src: "/images/brand/onlyfold-logo-white.svg",
-    width: 1044,
+    width: 970,
     height: 202,
     alt,
   },
   day: {
     src: "/images/brand/onlyfold-logo-forest.svg",
-    width: 1044,
+    width: 970,
     height: 202,
     alt,
   },

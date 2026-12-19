@@ -56,7 +56,7 @@ export function LegalLayout({ content }: LegalLayoutProps) {
               id={section.id}
               className="border-t border-line pt-8"
             >
-              <h2 className="mb-4 text-xl font-bold text-forest md:text-2xl">
+              <h2 className="mb-4 text-xl font-medium text-forest md:text-2xl">
                 {section.heading}
               </h2>
 
@@ -80,7 +80,7 @@ export function LegalLayout({ content }: LegalLayoutProps) {
                 <div className="mt-6 space-y-6">
                   {section.subSections.map((sub) => (
                     <div key={sub.heading}>
-                      <h3 className="mb-2 text-lg font-semibold text-forest">
+                      <h3 className="mb-2 text-lg font-medium text-forest">
                         {sub.heading}
                       </h3>
                       <div className="space-y-2 text-base leading-relaxed text-forest/80">
@@ -124,7 +124,7 @@ export function LegalLayout({ content }: LegalLayoutProps) {
 
         {/* Contact Information Box */}
         <div className="mt-12 rounded-xl border border-line bg-mist p-6">
-          <h3 className="mb-2 text-lg font-bold text-forest">
+          <h3 className="mb-2 text-lg font-medium text-forest">
             {content.contactNotice.heading}
           </h3>
           <p className="mb-3 text-sm text-forest/80">

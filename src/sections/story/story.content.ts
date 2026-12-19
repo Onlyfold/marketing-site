@@ -122,6 +122,7 @@ export const captureContent = {
 /** Beat 2: the WhatsApp chat in which Onlyfold AI qualifies Rohan. */
 export const chatContent = {
   business: "Sunset Holidays",
+  businessInitials: "SH",
   status: "Business account",
   messages: [
     { from: "in", text: "Hi, I saw your Goa package on Instagram" },
