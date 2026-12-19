@@ -38,7 +38,7 @@ before grepping.
 | Reset + globals         | `src/styles/base.css`, `utilities.css`        | Preflight replacement; `below-lg`/`below-md` variants; `header-day` variant                                                                                                    |
 | Library code            | `src/lib/`                                    | `cn`, `css-vars`, `animations/` (GSAP entry, reveal presets, hooks), `seo/` (metadata + JSON-LD builders)                                                                      |
 | Shared types            | `src/types/links.ts`, `content.ts`            | `Href`, `SectionId`, `ImageAsset`, `CtaContent`, …                                                                                                                             |
-| Static assets           | `public/images/`                              | `brand/` (logo and mark SVGs, manifest icons), `lead-sources/`                                                                                                                 |
+| Static assets           | `public/images/`                              | `brand/` (logo and mark SVGs, manifest icons, `onlyfold-email-logo.png` for Gmail signatures: keep its URL), `lead-sources/`                                                   |
 
 Section folder anatomy (`src/sections/industries/` and `src/sections/why-speed/` are good examples):
 
