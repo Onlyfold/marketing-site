@@ -6,7 +6,7 @@ import { CHAT_LOOP, chatFrame } from "../story-loops";
 import { chatContent } from "../story.content";
 import { useStoryLoop } from "../use-story-loop";
 
-const { business, status, messages, chips } = chatContent;
+const { business, businessInitials, status, messages, chips } = chatContent;
 
 const SIDE = {
   in: "self-start bg-white",
@@ -27,7 +27,9 @@ export function QualifyChat() {
     <div className="h-[600px] w-[330px] flex-none rounded-phone bg-phone-frame p-2.5 shadow-story-phone below-md:[zoom:0.82] story-pin:[zoom:1]">
       <div className="flex h-full flex-col overflow-hidden rounded-screen bg-wa-wallpaper">
         <div className="flex items-center gap-2.5 bg-wa-header px-4 pt-9 pb-3 text-white">
-          <span className="size-[34px] flex-none rounded-pill bg-sage" />
+          <span className="grid size-[34px] flex-none place-items-center rounded-pill bg-sage text-[13px] font-semibold text-ink">
+            {businessInitials}
+          </span>
           <span>
             <span className="block text-[15px] font-semibold">{business}</span>
             <span className="block text-[11px] opacity-80">{status}</span>

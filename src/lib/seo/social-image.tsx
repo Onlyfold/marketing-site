@@ -27,7 +27,8 @@ async function brandLogoDataUrl(): Promise<string> {
 export async function renderSocialImage(): Promise<ImageResponse> {
   const { highlighted, rest } = heroContent.headline;
   const headline = `${highlighted}${rest}`;
-  const eyebrow = trustBadgeLabels.whatsapp;
+  // Uppercased here, not in CSS: the font subset below only holds the letters it is given.
+  const eyebrow = trustBadgeLabels.whatsapp.toUpperCase();
   const description = siteConfig.description;
 
   const [logo, medium] = await Promise.all([
@@ -61,7 +62,7 @@ export async function renderSocialImage(): Promise<ImageResponse> {
       }}
     >
       {/* eslint-disable-next-line @next/next/no-img-element -- Satori renders plain <img> */}
-      <img src={logo} alt="" width={254} height={49} />
+      <img src={logo} alt="" width={235} height={49} />
 
       <div style={{ display: "flex", flexDirection: "column", gap: 28 }}>
         <div
@@ -70,7 +71,6 @@ export async function renderSocialImage(): Promise<ImageResponse> {
             fontWeight: 500,
             letterSpacing: 4,
             color: COLORS.sage,
-            textTransform: "uppercase",
           }}
         >
           {eyebrow}

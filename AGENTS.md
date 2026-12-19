@@ -180,7 +180,8 @@ section, `<h3>` inside.
   directives, Google and Bing verification, `en-IN`). Route files in `src/app/` generate the OG/Twitter
   images (1200×630, DM Sans fetched from Google Fonts at build, falls back to the default font),
   manifest, robots and sitemap. The favicon, `icon.svg`, `apple-icon.png` and the manifest PNGs are
-  static exports of the design system's **Avatars and app icons** group (sage mark on ink); replace
+  static exports of the design system's **Avatars and app icons** group (sage mark on ink), and the
+  wordmark SVGs (DM Sans 600, outlined) of its **Logos** group; replace
   them from there, never redraw them.
 - JSON-LD is one `@graph` composed in `page.tsx`: `Organization`, `WebSite`, `WebPage`,
   `SoftwareApplication` from `src/lib/seo/`, plus the section-owned `faq.schema.ts`,
